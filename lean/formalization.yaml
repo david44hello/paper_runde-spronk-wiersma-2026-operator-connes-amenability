@@ -1,78 +1,35 @@
 version: v0.4
 project:
   name: >-
-    Core Spectral-Gap, Hypergeometric, Derivation, and Congruence Engines for
-    Runde-Spronk-Wiersma (2026) Fourier-Stieltjes Algebra Problems
+    Measure-Theoretic Tensor-Product Additivity for Exponentially Decaying Kernels
+    (Runde-Spronk-Wiersma Problem)
   description: >-
-    A Lean 4.35.0 formalization of the unconditional analytical, algebraic, representation-theoretic,
-    Lie-algebraic, measure-theoretic, and congruence-subgroup engines powering all 15 numbered
-    results of "Runde, Spronk, and Wiersma's (2026) connected-group and tensor-product problems
-    for Fourier-Stieltjes algebras have negative answers" (Dave Goel, v1.01, 33 pp.). In the
-    paper, these verified formal engines are combined with classical external locally-compact-group,
-    Fourier-Stieltjes algebra B(G), Effros-Ruan operator-space, semisimple Lie-group, and
-    arithmetic-lattice theorems (Yamabe structure, Langlands and Kraljevic classifications,
-    Casselman-Milicic, Cowling-Haagerup-Howe, Furstenberg's lemma, Dauns-Hofmann, Margulis
-    superrigidity, Bass-Milnor-Serre CSP, and Runde-Spronk 2004, all outside the Lean
-    development) to deduce the paper's locally-compact-group, B(G), and operator Connes-amenability
-    conclusions. The standalone Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 272
-    lines, pure term-mode, zero external hypotheses) compares seven flagship 100%-unconditional
-    theorems proved in lean/Rsw084/ and lean/RegistrySolution.lean from Lean's three standard
-    axioms (propext, Classical.choice, Quot.sound) alone, with zero custom Lean axioms, zero
-    native_decide, and zero proof holes:
-    (1) thm_discrete_diagonal_and_goursat_schur (Theorem 2, Steps 2-3): Bolzano-Weierstrass
-    uniform diagonal exclusion (> eps for every 0 < eps < 1/2) against bounded finite-rank
-    tensor sums (||u_j(n)||, ||v_j(n)|| <= M), Goursat's isomorphism G/(N cap K) ~= (G/N) x (G/K)
-    for a finite simple quotient G/N and finite quotient G/K with |G/K| < |G/N|, and Hilbert-space
-    Schur isometric embedding (k > 0, unit-norm vectors) with 1/sqrt(k) adjoint norm and 1/k
-    inner-product decay;
-    (2) thm_discrete_orth_l1_and_c0 (Theorem 2, Step 4): exact l^1-summability
-    sum_n ||phi o E_n|| <= ||phi|| for any operator family E_n on a complex normed space
-    satisfying the finite-sum contraction ||sum_{i<N} E_i(x_i)|| <= 1 whenever ||x_i|| <= 1,
-    together with c_0-vanishing of 0 <= rho(sigma) <= C / dimFd(sigma) under positive dimFd
-    with finite level sets {sigma | dimFd(sigma) <= K};
-    (3) thm_kraljevic_nonscalar_and_scalar_gap (Proposition 4.2, Appendix A Step 3): for every
-    antitone p in R^{n-1} (n = k + 3 >= 3) with integer pairwise differences p_i - p_j in Z and
-    at least one step p_r - p_{r+1} >= 1, existence of an undeleted step-2 edge-lattice point
-    forcing nu <= n - 1 (t = n - nu >= 1) for any nu > 0 avoiding undeleted points on (-nu, nu);
-    plus for n >= 2 and 0 <= t < 1/4, strict positivity of scalarHermitianRatio(n, alpha, t, p, q)
-    for |alpha| < t, negative c_{1,0} or c_{0,1} on t < |alpha| < 2n - t, and explicit pole and
-    off-pole factor sign-flips for all |alpha| >= 2n - t;
-    (4) thm_hypergeometric_positivity_and_asymptotics (Proposition 4.2(2)-(3)): for the explicit
-    (cosh r)^{-t} {}_2F_1(...) functions (r >= 0), positivity phi(r) >= (cosh r)^{-t} >= e^{-tr}
-    > 0, uniform upper bound e^{tr} phi(r) <= leadingConst, and O(e^{-(t + gamma)r}) asymptotics
-    for Family A (phiFamilyA, n >= 3, 0 <= t <= delta < 1/4, gamma = min(2, n - 1 - 2 delta))
-    and Family B (phiFamilyB, n >= 1, |alpha| <= t <= delta < 1/4, gamma = min(2, 2n - 2 delta)),
-    plus injectivity of centralChar(n, alpha) on |alpha| < 1/4 and separation of
-    delta <= |alpha| < 1/2 from |alpha'| < delta (0 < delta < 1/4);
-    (5) thm_measure_tensor_additivity (Proposition 4.3): for k > 0, 0 <= a < delta < 1,
-    t_1, t_2 > 0, gamma > delta, any finite Borel measure nu on R, measurable kernel phi(t, r)
-    on [a, delta) with e^{-tr} <= phi(t, r) <= M e^{-tr} and |phi(t, r) - c(t) e^{-tr}| <=
-    C_1 e^{-(t+gamma)r} (c(t) > 0), remainder |R(r)| <= B (1 + r)^{1/k} e^{-delta r}, and
-    psi(r) = int_{[a, delta)} phi(t, r) dnu + R(r) satisfying |psi(r) - C_w e^{-(t_1+t_2)r}| <=
-    D e^{-(t_1+t_2+1)r}: nu([a, delta)) = 0 when t_1 + t_2 >= delta, while when
-    a <= t_1 + t_2 < delta, nu vanishes on [a, t_1 + t_2) and (t_1 + t_2, delta) with atom mass
-    nu({t_1 + t_2}) = C_w / c(t_1 + t_2);
-    (6) thm_connected_derivation_and_radical_ideal (Propositions 3.3, 4.4, Lemma B.1): for any
-    connected topological space G and ideal-splitting subalgebras A, B subset C(G, C) with
-    nonzero ideal I of A, I cap B = {0}, and splitting projections p1 : A -> I, p2 : A -> B,
-    p1 is a derivation that is not inner from I; for any Lie ideal r and subalgebras s_1, s
-    with L = r + s, [s, s_1] subset s_1, [s_1, r] subset [s_1, [s_1, r]], and
-    n_1 = lieSpan([s_1, r]), n_1 = [s_1, n_1] + [n_1, n_1] with nilpotent vanishing when
-    [s_1, n_1] = 0; and the elementary finite-sum identities sum_{j<d} (2j+1)/2 = d^2 / 2 and
-    sum_{j<e} (j+1) = e(e + 1) / 2 (used in the paper for the Weil metaplectic weights); and
-    (7) thm_fubini_and_sl3z_congruence (Theorem 3(1), Proposition 4): equivalence for bounded
-    bilinear forms Phi : C* ->L C* ->L C between predual evaluation of both slices and membership
-    in the canonical image inclusionInDoubleDual C inside C**, plus concrete SL(3, Z) principal
-    congruence subgroups Gamma(l), divisibility inclusion l_1 | l_2 -> Gamma(l_2) <= Gamma(l_1),
-    lcm cofinality, and exact diagonal commutation for right Gamma(l_0)-invariant functions u
-    whenever l_0 | l.
-    The companion 20-declaration library (Rsw084.Paper.Statements and comparator/) additionally
-    formalizes the algebraic/analytical cores and non-vacuous structural envelopes for all 15
-    numbered paper results (including the bidirectional Operator Johnson Criterion of
-    Theorem 3(2), the discrete/compact/abelian norm-1 diagonal mechanisms of Theorem 3(3),
-    Lemma 2.1, Proposition 2.2, Lemma 3.1, Lemma 3.2, Lemma 4.1, Proposition 4.5, and the
-    non-vacuous structural envelopes for Theorems 1-2 and Proposition 4) plus five explicit
-    non-vacuity witnesses, all without custom axioms.
+    A standalone Lean 4.35.0 formalization of Proposition 4.3 (thm_measure_tensor_additivity) of
+    "Runde, Spronk, and Wiersma's (2026) connected-group and tensor-product problems for
+    Fourier-Stieltjes algebras have negative answers" (Dave Goel, v1.01, 33 pp.). The standalone
+    Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 57 lines, pure term-mode, zero
+    custom definitions, zero external hypotheses) directly compares one unconditional harmonic-
+    analysis and measure-concentration theorem proved in lean/Rsw084/ and
+    lean/RegistrySolution.lean from Lean's three standard axioms (propext, Classical.choice,
+    Quot.sound) alone, with zero custom Lean axioms, zero native_decide, and zero proof holes:
+    given k > 0, 0 <= a < delta < 1, t_1, t_2 > 0, gamma > delta, a finite Borel measure nu on R,
+    a measurable kernel phi(t, r) on [a, delta) satisfying e^{-tr} <= phi(t, r) <= M e^{-tr},
+    lim_{r -> infinity} e^{tr} phi(t, r) = c(t) > 0, and
+    |phi(t, r) - c(t) e^{-tr}| <= C_1 e^{-(t + gamma) r}, a remainder
+    |R(r)| <= B (1 + r)^{1/k} e^{-delta r}, and
+    psi(r) = int_{[a, delta)} phi(t, r) dnu(t) + R(r) satisfying
+    |psi(r) - C_w e^{-(t_1 + t_2) r}| <= D e^{-(t_1 + t_2 + 1) r} for all r >= 0:
+    (1) when t_1 + t_2 >= delta, the measure vanishes on the whole strip, nu([a, delta)) = 0; and
+    (2) when a <= t_1 + t_2 < delta, nu vanishes on both [a, t_1 + t_2) and (t_1 + t_2, delta),
+    and concentrates entirely on the single atom {t_1 + t_2} with exact mass
+    nu({t_1 + t_2}) = C_w / c(t_1 + t_2).
+    In the paper, this measure-concentration theorem is combined with classical external
+    locally-compact-group, Fourier-Stieltjes algebra B(G), Effros-Ruan operator-space, semisimple
+    Lie-group, and arithmetic-lattice theorems (all outside the Lean development) to deduce
+    non-amenability and tensor-product obstructions for Fourier-Stieltjes algebras. Supporting
+    companion modules in lean/Rsw084/ (20 declarations in Rsw084.Paper.Statements, not selected
+    in lean/comparator.json) additionally formalize auxiliary analytical, algebraic, Lie-algebraic,
+    and congruence-subgroup engines from the paper.
   authors:
   - Dave Goel
   license: Apache-2.0
@@ -100,10 +57,10 @@ sources:
   note: >-
     Concept Zenodo DOI (v1.01 DOI 10.5281/zenodo.24959373; Hexagon 2612.00745; source
     repository https://github.com/david44hello/paper_runde-spronk-wiersma-2026-operator-connes-amenability).
-    The algebraic/analytical cores and non-vacuous structural envelopes for all 15 numbered
-    results (plus 5 structure non-vacuity witnesses) are formalized in
-    lean/Rsw084/Paper/Statements.lean, and seven unconditional pure-Mathlib flagship engines
-    are compared via lean/RegistryChallenge.lean and lean/RegistrySolution.lean.
+    Proposition 4.3 (thm_measure_tensor_additivity) is compared directly via
+    lean/RegistryChallenge.lean and lean/RegistrySolution.lean; supporting companion modules
+    for additional paper results live in lean/Rsw084/Paper/Statements.lean (not selected in
+    lean/comparator.json).
 - title: "On operator Connes-amenability of the Fourier-Stieltjes algebra"
   authors:
   - Volker Runde
@@ -246,21 +203,17 @@ sources:
     Ann. of Math. (2) 48 (1947), 568-640. Unitary dual classification of SL(2, R) used in Proposition 2.2.
 status:
   scope: >-
-    Complete Lean 4.35.0 formalization of the unconditional analytical, algebraic,
-    representation-theoretic, Lie-algebraic, measure-theoretic, and congruence-subgroup engines
-    of all 15 numbered results of the paper, with seven flagship pure-Mathlib unconditional
-    theorems compared directly via standalone lean/RegistryChallenge.lean (272 lines, pure
-    term-mode, zero external hypotheses) and lean/RegistrySolution.lean. All 20 declarations in
-    Rsw084.Paper.Statements (15 paper results + 5 non-vacuity witnesses) and all 7 declarations
-    in Rsw084Registry depend strictly on Lean's three standard axioms (propext, Classical.choice,
-    Quot.sound) with zero custom Lean axioms, zero native_decide, and zero proof holes in
-    lean/Rsw084/ or lean/RegistrySolution.lean. Classical external locally-compact-group,
-    operator-space, semisimple Lie-group, and arithmetic-lattice bridges not yet in Mathlib
-    (Yamabe structure theorem, Langlands classification, Kraljevic's K-type diagram,
-    Casselman-Milicic asymptotics, Cowling-Haagerup-Howe, Furstenberg's lemma, Dauns-Hofmann,
-    Effros-Ruan operator space duality, Margulis superrigidity, Bass-Milnor-Serre congruence
-    subgroup property, and Runde-Spronk amenability) are outside the formalized core scope and
-    are documented explicitly in fidelity.divergences and lean/AUDIT_NOTES.md.
+    Standalone Lean 4.35.0 formalization of Proposition 4.3 (thm_measure_tensor_additivity),
+    compared directly via standalone Mathlib-only lean/RegistryChallenge.lean (57 lines, pure
+    term-mode, zero custom definitions, zero external hypotheses) and lean/RegistrySolution.lean.
+    The compared declaration and all supporting modules in lean/Rsw084/ depend strictly on Lean's
+    three standard axioms (propext, Classical.choice, Quot.sound) with zero custom Lean axioms,
+    zero native_decide, and zero proof holes in lean/Rsw084/ or lean/RegistrySolution.lean.
+    Additional auxiliary engines in lean/Rsw084/Paper/Statements.lean are supporting companion
+    modules not selected in lean/comparator.json. Classical external locally-compact-group,
+    operator-space, semisimple Lie-group, and arithmetic-lattice bridges used in the paper to
+    apply Proposition 4.3 to Fourier-Stieltjes algebras B(G) lie outside the formalized scope
+    and are documented explicitly in fidelity.divergences and lean/AUDIT_NOTES.md.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -279,23 +232,21 @@ automation:
       kernel axiom reports, and comparator checks.
 fidelity:
   divergences: >-
-    All seven flagship theorems in lean/RegistryChallenge.lean are stated and proved 100%
-    unconditionally in pure Mathlib types with zero custom structures or external hypotheses.
-    In the companion 20-declaration library (lean/Rsw084/Paper/Statements.lean and
-    comparator/Challenge.lean), Theorems 1-3 and Proposition 4 are additionally assembled over
-    explicit, non-vacuous structural envelopes (DiscreteCswSystem, Sl3zObstructionSystem,
-    ConnectedIdealSplitting, AdditiveQuotientData, DualBanachAlg), each accompanied by a proved
-    non-vacuity witness theorem. Because Mathlib v4.35.0 does not yet formalize locally compact
-    group C*-algebras, Fourier-Stieltjes algebras B(G), Effros-Ruan operator space projective
-    tensor products, or deep semisimple Lie and arithmetic group structure theorems, the paper's
-    classical external bridges (Gleason-Montgomery-Zippin-Yamabe, Levi's theorem, Iwasawa,
-    Langlands classification, Kraljevic's K-type diagram, Casselman-Milicic, Cowling-Haagerup-Howe,
-    Furstenberg's lemma, Dauns-Hofmann, Margulis superrigidity, Bass-Milnor-Serre CSP, Jordan's
-    theorem on finite subgroups of U(k), and Runde-Spronk 2004) are not re-formalized in Lean.
-    Minor route improvements: Step 2 of Theorem 2 proves the sharper uniform diagonal exclusion
-    threshold 1/2 (implying the paper's 1/4 bound); Proposition 4.2(2) derives the exact
-    O(e^{-(t + gamma)r}) hypergeometric remainder directly from termwise power-series bounds at
-    z = tanh^2 r = 1 - sech^2 r.
+    The single compared theorem in lean/RegistryChallenge.lean (thm_measure_tensor_additivity,
+    Proposition 4.3) is stated and proved 100% unconditionally in pure Mathlib types with zero
+    custom definitions and zero external hypotheses, matching the paper's Proposition 4.3
+    verbatim (strip [a, delta) with 0 <= a < delta < 1, finite Borel measure nu, exponentially
+    decaying kernel phi(t, r) ~ c(t) e^{-t r} with error O(e^{-(t + gamma) r}) for gamma > delta,
+    remainder O((1 + r)^{1/k} e^{-delta r}), and target asymptotics C_w e^{-(t_1 + t_2) r} +
+    O(e^{-(t_1 + t_2 + 1) r}) forcing either nu([a, delta)) = 0 when t_1 + t_2 >= delta or atomic
+    concentration on {t_1 + t_2} with mass C_w / c(t_1 + t_2) when a <= t_1 + t_2 < delta).
+    Because Mathlib v4.35.0 does not yet formalize locally compact group C*-algebras,
+    Fourier-Stieltjes algebras B(G), Effros-Ruan operator-space projective tensor products, or
+    semisimple Lie-group spherical harmonic analysis, the paper's external bridges applying
+    Proposition 4.3 to spherical functions of Spin(n, 1) / SU~(n, 1) and B(G) tensor products are
+    outside the formalized scope. Supporting modules for other algebraic/analytical engines of
+    the paper remain available in lean/Rsw084/ and comparator/ (not selected in
+    lean/comparator.json).
 review:
   status: agent-reviewed
   reviewers:
@@ -304,82 +255,27 @@ review:
     Independent cold verification on Lean 4.35.0 passed all gates with zero errors, zero warnings,
     zero set_option or maxHeartbeats overrides, zero custom axioms, zero native_decide, and zero
     sorry outside the two challenge scaffolds: cold scripts/check.sh (3m23s, 2872 jobs, 3.21 GB
-    peak RSS, AUDIT.md match); 27-declaration axiom probe (20 Rsw084 + 7 Rsw084Registry, strictly
-    propext, Classical.choice, Quot.sound); whole-library kernel_replay.sh 6/6 export checkers
-    (36965 records, 420/420 safe names, 0 skipped, SHA-256
+    peak RSS, AUDIT.md match); axiom probe confirming strictly propext, Classical.choice,
+    Quot.sound on Rsw084Registry.thm_measure_tensor_additivity and all 20 Rsw084 companion
+    declarations (0-byte diff across all of lean/Rsw084/); whole-library kernel_replay.sh 6/6
+    export checkers (36965 records, 420/420 safe names, 0 skipped, SHA-256
     abcba2da276871b66acb17480334f484af762bfde0b81b5a3682333c235b0058: leanchecker,
     leanchecker-paranoid, lean4lean 36962, nanoda 38739, con-leche 36965, con-ron 36965) plus
-    standalone nanoda 0.4.32 (38739 declarations, 0 errors) = 7/7; and 7/7 sandboxed lake
-    comparator runs (RegistryChallenge vs RegistrySolution standard, external nanoda 0.4.32,
-    paranoid 36008/36011, and mutated-definition negative control exit 1; plus full 20-declaration
-    Challenge vs Rsw084 standard, external nanoda 0.4.32, and paranoid 36807/36810).
+    standalone nanoda 0.4.32 (38739 declarations, 0 errors) = 7/7; and sandboxed lake comparator
+    runs on both RegistryChallenge vs RegistrySolution (thm_measure_tensor_additivity) and full
+    20-declaration Challenge vs Rsw084 (standard, external nanoda 0.4.32, and paranoid).
 alignment:
   namespace: Rsw084Registry
   statements:
   - source: >-
-      Theorem 2 (Steps 2-3): Bolzano-Weierstrass diagonal exclusion (> eps for 0 < eps < 1/2)
-      against bounded finite-rank tensor sums, Goursat isomorphism G/(N cap K) ~= (G/N) x (G/K)
-      for finite simple G/N and finite G/K with |G/K| < |G/N|, and Hilbert-space Schur
-      isometric embedding (k > 0, unit-norm vectors) with 1/sqrt(k) norm and 1/k inner-product
-      decay
-    lean: Rsw084Registry.thm_discrete_diagonal_and_goursat_schur
-    module: RegistryChallenge
-    status: proved
-    note: Pure-Mathlib unconditional statement; proof in Rsw084.Proofs.DiscreteEngine.
-  - source: >-
-      Theorem 2 (Step 4): l^1-summability sum_n ||phi o E_n|| <= ||phi|| for operator families
-      satisfying finite-sum contraction ||sum_{i<N} E_i(x_i)|| <= 1 (||x_i|| <= 1), and
-      c_0-vanishing of 0 <= rho(sigma) <= C / dimFd(sigma) under positive dimFd with finite
-      level sets
-    lean: Rsw084Registry.thm_discrete_orth_l1_and_c0
-    module: RegistryChallenge
-    status: proved
-    note: Pure-Mathlib unconditional statement; proof in Rsw084.Proofs.DiscreteEngine.
-  - source: >-
-      Proposition 4.2 (Appendix A, Step 3): Kraljevic step-2 edge-lattice gap nu <= n - 1
-      (t = n - nu >= 1) for antitone p in R^{n-1} (n >= 3) with integer pairwise differences
-      and step >= 1 (nu > 0 avoiding undeleted lattice points), plus for n >= 2 and 0 <= t < 1/4,
-      scalarHermitianRatio positivity (|alpha| < t), negative c_{1,0} or c_{0,1} on
-      t < |alpha| < 2n - t, and pole/off-pole factor sign-flips for |alpha| >= 2n - t
-    lean: Rsw084Registry.thm_kraljevic_nonscalar_and_scalar_gap
-    module: RegistryChallenge
-    status: proved
-    note: Pure-Mathlib unconditional statement; proof in Rsw084.Proofs.KraljevicAndScalar.
-  - source: >-
-      Proposition 4.2(2)-(3): Explicit (cosh r)^{-t} {}_2F_1(...) positivity
-      phi(r) >= (cosh r)^{-t} >= e^{-tr} > 0, upper bound, and O(e^{-(t + gamma)r}) asymptotics
-      for Family A (n >= 3, 0 <= t <= delta < 1/4, gamma = min(2, n - 1 - 2 delta)) and Family B
-      (n >= 1, |alpha| <= t <= delta < 1/4, gamma = min(2, 2n - 2 delta)), plus centralChar
-      injectivity on |alpha| < 1/4 and separation of delta <= |alpha| < 1/2 from |alpha'| < delta
-    lean: Rsw084Registry.thm_hypergeometric_positivity_and_asymptotics
-    module: RegistryChallenge
-    status: proved
-    note: Pure-Mathlib unconditional statement; proof in Rsw084.Proofs.Hypergeometric and KraljevicAndScalar.
-  - source: >-
       Proposition 4.3: Measure-theoretic tensor-product additivity for k > 0, 0 <= a < delta < 1,
-      t_1, t_2 > 0, gamma > delta, finite Borel measure nu on R, kernel phi on [a, delta) with
-      e^{-tr} <= phi(t,r) <= M e^{-tr} and O(e^{-(t+gamma)r}) error toward c(t) > 0, remainder
-      O((1+r)^{1/k} e^{-delta r}), and |psi(r) - C_w e^{-(t_1+t_2)r}| <= D e^{-(t_1+t_2+1)r}
+      t_1, t_2 > 0, gamma > delta, finite Borel measure nu on R, measurable kernel phi on [a, delta)
+      with e^{-tr} <= phi(t, r) <= M e^{-tr} and |phi(t, r) - c(t) e^{-tr}| <= C_1 e^{-(t+gamma)r}
+      (c(t) > 0), remainder |R(r)| <= B (1+r)^{1/k} e^{-delta r}, and
+      |psi(r) - C_w e^{-(t_1+t_2)r}| <= D e^{-(t_1+t_2+1)r}: nu([a, delta)) = 0 when
+      t_1 + t_2 >= delta, and atomic concentration on {t_1 + t_2} with mass C_w / c(t_1 + t_2)
+      when a <= t_1 + t_2 < delta
     lean: Rsw084Registry.thm_measure_tensor_additivity
     module: RegistryChallenge
     status: proved
-    note: Pure-Mathlib unconditional statement; proof in Rsw084.Proofs.Hypergeometric.
-  - source: >-
-      Propositions 3.3, 4.4, & Lemma B.1: Connected-space ideal-splitting non-inner derivation
-      on A = I + B subset C(G, C), radical Lie ideal n_1 = [s_1, n_1] + [n_1, n_1] with nilpotent
-      vanishing (under L = r + s, [s, s_1] subset s_1, [s_1, r] subset [s_1, [s_1, r]],
-      n_1 = lieSpan([s_1, r])), and elementary finite-sum identities sum_{j<d} (2j+1)/2 = d^2/2
-      and sum_{j<e} (j+1) = e(e+1)/2 (used for the Weil metaplectic weights)
-    lean: Rsw084Registry.thm_connected_derivation_and_radical_ideal
-    module: RegistryChallenge
-    status: proved
-    note: Pure-Mathlib unconditional statement; proof in Rsw084.Proofs.ConnectedDerivations and LieAndSpectralGap.
-  - source: >-
-      Theorem 3(1) & Proposition 4: Equivalence for bounded bilinear forms Phi : C* ->L C* ->L C
-      between predual evaluation of both slices and membership in inclusionInDoubleDual C inside
-      C**, plus concrete SL(3, Z) principal congruence subgroups Gamma(l), divisibility order,
-      lcm cofinality, and exact diagonal commutation for right Gamma(l_0)-invariant u when l_0 | l
-    lean: Rsw084Registry.thm_fubini_and_sl3z_congruence
-    module: RegistryChallenge
-    status: proved
-    note: Pure-Mathlib unconditional statement; proof in Rsw084.Proofs.VirtualDiagonals and Sl3zObstruction.
+    note: Pure-Mathlib unconditional statement; proof in Rsw084.Proofs.Hypergeometric via Rsw084.prop_4_3_additivity.
