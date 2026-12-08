@@ -1,0 +1,1436 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[top=0.70in,bottom=0.70in,left=0.84in,right=0.84in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{booktabs,array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns}
+\usepackage{xurl}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+
+\definecolor{ProvedGreen}{RGB}{27,120,55}
+\definecolor{PriorGreen}{RGB}{186,228,179}
+\definecolor{ProvedRed}{RGB}{178,24,43}
+\definecolor{PriorRed}{RGB}{244,185,180}
+\definecolor{OpenGray}{RGB}{115,115,115}
+\definecolor{OpenGrayLight}{RGB}{243,243,243}
+\definecolor{CurveBlue}{RGB}{33,102,172}
+\definecolor{CurveBlueLight}{RGB}{224,238,248}
+\definecolor{AccentGold}{RGB}{168,94,0}
+
+\newtheorem{maintheorem}{Theorem}
+\newtheorem{mainproposition}[maintheorem]{Proposition}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\PSU}{\mathrm{PSU}}
+\newcommand{\Spin}{\mathrm{Spin}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\Mp}{\mathrm{Mp}}
+\newcommand{\Ugrp}{\mathrm{U}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Inn}{\operatorname{Inn}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Prim}{\operatorname{Prim}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\nilrad}{\operatorname{nilrad}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\CB}{\mathcal{CB}}
+\newcommand{\cb}{\mathrm{cb}}
+\newcommand{\fd}{\mathrm{fd}}
+\newcommand{\temp}{\mathrm{temp}}
+\newcommand{\sph}{\mathrm{sph}}
+\newcommand{\AP}{\mathrm{AP}}
+\newcommand{\PI}{\mathcal{PI}}
+\newcommand{\LQ}{\mathrm{LQ}}
+\newcommand{\Weil}{\mathrm{Weil}}
+\newcommand{\head}{\mathrm{head}}
+\newcommand{\tail}{\mathrm{tail}}
+\newcommand{\high}{\mathrm{high}}
+\newcommand{\low}{\mathrm{low}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\sspart}{\mathrm{ss}}
+\newcommand{\La}{\mathsf{L}}
+\newcommand{\Ra}{\mathsf{R}}
+\newcommand{\vnot}{\mathbin{\bar{\otimes}}}
+\newcommand{\oph}{\widehat{\otimes}}
+\newcommand{\Map}{\operatorname{Map}}
+
+\title{\bfseries Runde, Spronk, and Wiersma's (2026) connected-group\\ and tensor-product problems for Fourier--Stieltjes\\ algebras have negative answers}
+\author{Dave Goel}
+\date{First version: December 7, 2026. This version (1.01): December 7, 2026.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that the Fourier--Stieltjes algebra $B(G) = C^*(G)^*$ of a connected locally compact group $G$ is operator Connes-amenable if and only if $G$ is amenable, resolving Runde and Spronk's (2004) characterization problem across all connected groups. In particular, $B(\SL(2,\RR))$ is not operator Connes-amenable, answering Problems~5.1 and~5.2 of Runde, Spronk, and Wiersma (2026) in the negative.
+
+We also answer their discrete tensor-product problem (Problem~5.5) in the negative. For a discrete group $G$ with enveloping von Neumann algebra $W^*(G) = C^*(G)^{**}$, let $C_{\sigma,w}(W^*(G)\vnot W^*(G))$ denote the subspace of elements $a$ whose left and right $B(G)$-action maps $u \mapsto u\cdot a$ and $u \mapsto a\cdot u$ (under the dual bimodule action of the Effros--Ruan projective tensor product $B(G)\oph B(G)$) from $B(G)$ into $W^*(G)\vnot W^*(G)$ are weak*-to-weak continuous. We show that $C_{\sigma,w}(W^*(G)\vnot W^*(G))$ strictly contains $C^*(G)\otimes_{\min} C^*(G)$ for $G = \SL(d,\ZZ)$ ($d \ge 3$), and more generally for every finitely generated property~(T) discrete group whose finite-dimensional unitary representations have finite image and which admits infinitely many pairwise non-isomorphic finite simple quotients. This rules out the strategy proposed by Runde, Spronk, and Wiersma for $B(\SL(3,\ZZ))$ and discrete groups with the factorization property. Finally, we establish companion results on operator normal, virtual diagonals---identifying the separately weak*-continuous, jointly completely bounded bilinear forms on $B(G)$ with the Fubini product, proving an operator Johnson criterion, and constructing norm-$1$ diagonals for discrete amenable, compact, and abelian locally compact groups. For $B(\SL(3,\ZZ))$, we also isolate the exact finite-dimensional-kernel obstruction governing congruence-subgroup diagonals.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+In abstract harmonic analysis, Eymard's Fourier algebra $A(G)$ and Fourier--Stieltjes algebra $B(G) = C^*(G)^*$~\cite{Eym64} serve as the non-abelian duals of $L^1(G)$ and the measure algebra $M(G)$ (matching $L^1(\widehat{G})$ and $M(\widehat{G})$ for abelian $G$; see~\cite{KL18}). Classical amenability fits this duality only through operator space and weak*-topological structures: $L^1(G)$ is amenable if and only if $G$ is amenable~\cite{Joh72}, whereas $A(G)$ is Banach-amenable only for almost abelian $G$~\cite{Joh94,FR05}; Ruan~\cite{Rua95} restored the equivalence by proving that $A(G)$ is \emph{operator amenable} if and only if $G$ is amenable. On the dual side, Connes~\cite{Con78} introduced normal cohomology for von Neumann algebras, and Runde~\cite{Run01,Run03,Run20} proved that $M(G)$ is \emph{Connes-amenable} if and only if $G$ is amenable.
+
+For $B(G)$, plain Connes-amenability detects only almost abelian groups~\cite{RU15} and operator amenability on connected groups detects only compact groups~\cite{Spr20}. In 2004, Runde and Spronk~\cite{RS04} defined \emph{operator Connes-amenability} (requiring every weak*-continuous, completely bounded derivation into a normal dual operator bimodule to be inner) and discovered that $B(G)$ is operator Connes-amenable not only for every amenable $G$, but also whenever $C^*(G)$ is residually finite-dimensional---in particular for $\FF_2$. This broke the analogy with $M(G)$, prompted Dales~\cite{Dal04} to ask whether $B(G)$ might be operator Connes-amenable for every locally compact group, and left open for over two decades the problem of characterizing which locally compact groups $G$ have operator Connes-amenable $B(G)$.
+
+\begin{figure}[p]
+\centering
+\vspace*{-0.15in}
+\begin{tikzpicture}[>=Stealth, font=\small]
+
+\node[font=\bfseries\small] at (0, 10.75) {(a) Connected locally compact groups $G$ (Theorem~\ref{thm:connected}; \cite[Problems~5.1 \&~5.2]{RSW26})};
+
+\begin{scope}[shift={(-7.85, 4.35)}]
+  \node[font=\footnotesize\bfseries, fill=OpenGrayLight, draw=OpenGray, text=black!85, rounded corners=2pt, inner sep=3pt] at (3.675, 5.75) {BEFORE (Runde--Spronk 2004; \cite{RSW26})};
+  \fill[PriorGreen] (0,0) rectangle (2.05,4.80);
+  \fill[OpenGrayLight] (2.05,0) rectangle (4.85,4.80);
+  \fill[PriorRed] (4.85,0) rectangle (7.35,2.40);
+  \fill[OpenGrayLight] (4.85,2.40) rectangle (7.35,4.80);
+
+  \draw[black!65, thick] (0,0) rectangle (7.35,4.80);
+  \draw[black!55, thick] (2.05,0) -- (2.05,4.80);
+  \draw[black!45, dashed] (4.85,0) -- (4.85,4.80);
+  \draw[black!45, dashed] (4.85,2.40) -- (7.35,2.40);
+
+  \node[font=\fontsize{6.2}{7.2}\selectfont\bfseries, align=center] at (0.94, -0.50) {Amenable\\(compact Levi)};
+  \node[font=\fontsize{6.2}{7.2}\selectfont\bfseries, align=center] at (3.32, -0.50) {Rank-1 Levi\\[1.5pt]$\SO_0(n,1),\,\widetilde{\SU}(n,1)$};
+  \node[font=\fontsize{5.6}{6.6}\selectfont\bfseries, align=center] at (6.16, -0.50) {Prop.~(T) Levi\\[1.5pt]$\rk_{\RR}\!\ge\!2,\Sp(n,1)\,(n\!\ge\!2),F_{4(-20)}$};
+
+  \draw[black!60, thick] (-0.12, 2.40) -- (0.00, 2.40);
+  \node[font=\fontsize{6.4}{7.3}\selectfont, rotate=90, align=center] at (-0.46, 1.15) {Global Prop.~(T),\\finite $G^{\AP}$};
+  \node[font=\fontsize{6.4}{7.3}\selectfont, rotate=90, align=center] at (-0.46, 3.65) {Infinite $G^{\AP}$, no (T),\\or non-Lie ext.};
+
+  \node[font=\scriptsize\bfseries, text=ProvedGreen!80!black, align=center] at (1.025, 2.75) {Op.\ Connes-\\amenable};
+  \node[font=\scriptsize, text=ProvedGreen!75!black] at (1.025, 1.90) {\cite{RS04}};
+
+  \node[font=\Large\bfseries, text=OpenGray] at (3.45, 3.35) {?};
+  \node[font=\scriptsize, text=OpenGray, align=center] at (3.45, 2.00) {Open\\[2pt]$\SL(2,\RR),\,\SO_0(n,1),$\\[2pt]$\widetilde{\SU}(n,1)$};
+
+  \node[font=\scriptsize\bfseries, text=ProvedRed!85!black, align=center] at (6.10, 1.48) {Fails\\(not op.\ C.-a.)};
+  \node[font=\scriptsize, text=ProvedRed!75!black] at (6.10, 0.65) {\cite[Thm.~3.2]{RSW26}};
+
+  \node[font=\Large\bfseries, text=OpenGray] at (6.10, 4.18) {?};
+  \node[font=\fontsize{6.3}{7.3}\selectfont, text=OpenGray, align=center] at (6.10, 3.12) {Open\\$\SL(3,\RR)\!\times\!\RR$,\\$\SL(3,\RR)\!\times\!\SL(2,\RR)$,\\non-Lie ext.};
+\end{scope}
+
+\draw[->, line width=1.6pt, black!70] (-0.34, 6.75) -- (0.34, 6.75);
+
+\begin{scope}[shift={(0.50, 4.35)}]
+  \node[font=\footnotesize\bfseries, fill=ProvedRed!15, draw=ProvedRed, text=ProvedRed!90!black, rounded corners=2pt, inner sep=3pt] at (3.675, 5.75) {AFTER (This Paper --- Theorem~\ref{thm:connected})};
+
+  \fill[PriorGreen] (0,0) rectangle (2.05,4.80);
+  \fill[ProvedRed!88] (2.05,0) rectangle (4.85,4.80);
+  \fill[PriorRed] (4.85,0) rectangle (7.35,2.40);
+  \fill[ProvedRed!88] (4.85,2.40) rectangle (7.35,4.80);
+
+  \draw[black!75, thick] (0,0) rectangle (7.35,4.80);
+  \draw[black, line width=1.6pt] (2.05,0) -- (2.05,4.80);
+  \draw[white!80, dashed] (4.85,0) -- (4.85,4.80);
+  \draw[white!80, dashed] (4.85,2.40) -- (7.35,2.40);
+
+  \node[font=\fontsize{6.2}{7.2}\selectfont\bfseries, align=center] at (0.94, -0.50) {Amenable\\(compact Levi)};
+  \node[font=\fontsize{6.2}{7.2}\selectfont\bfseries, align=center] at (3.32, -0.50) {Rank-1 Levi\\[1.5pt]$\SO_0(n,1),\,\widetilde{\SU}(n,1)$};
+  \node[font=\fontsize{5.6}{6.6}\selectfont\bfseries, align=center] at (6.16, -0.50) {Prop.~(T) Levi\\[1.5pt]$\rk_{\RR}\!\ge\!2,\Sp(n,1)\,(n\!\ge\!2),F_{4(-20)}$};
+
+  \node[font=\scriptsize\bfseries, text=ProvedGreen!80!black, align=center] at (1.025, 2.75) {Op.\ Connes-\\amenable};
+  \node[font=\scriptsize, text=ProvedGreen!75!black] at (1.025, 1.90) {\cite{RS04}};
+
+  \node[font=\scriptsize\bfseries, text=white, align=center] at (3.45, 3.40) {NEW: Fails\\(not op.\ C.-a.)};
+  \node[font=\fontsize{6.1}{7.1}\selectfont, text=white!95, align=center] at (3.45, 1.75) {All radicals, compact\\kernels, non-type~I,\\infinite centers\\(Props.~\ref{prop:sl2r} \&~\ref{prop:case2})};
+
+  \node[font=\scriptsize\bfseries, text=ProvedRed!85!black, align=center] at (6.10, 1.48) {Fails\\(not op.\ C.-a.)};
+  \node[font=\scriptsize, text=ProvedRed!75!black] at (6.10, 0.65) {\cite[Thm.~3.2]{RSW26}};
+
+  \node[font=\scriptsize\bfseries, text=white, align=center] at (6.10, 4.18) {NEW: Fails\\(not op.\ C.-a.)};
+  \node[font=\fontsize{6.2}{7.1}\selectfont, text=white!95, align=center] at (6.10, 3.05) {Yamabe lift +\\Mautner\\(Prop.~\ref{prop:case1})};
+
+  \node[font=\scriptsize\bfseries, text=black, fill=white, draw=black!75, rounded corners=1.5pt, inner sep=2pt] at (3.15, 5.15) {EXACT WALL: $B(G)$ op.\ C.-a.\ $\iff G$ amenable};
+  \draw[->, black, thick] (2.05, 4.97) -- (2.05, 4.80);
+\end{scope}
+
+\draw[black!25, thick] (-8.15, 3.15) -- (8.15, 3.15);
+
+\begin{scope}[shift={(-8.15, -2.90)}]
+  \node[font=\bfseries\footnotesize, align=center] at (3.85, 5.45) {(b) Discrete $C_{\sigma,w}$ vs.\ $C^*\!\otimes_{\min}\!C^*$\\{\normalfont\scriptsize (Theorem~\ref{thm:discrete}; \cite[Problem~5.5]{RSW26})}};
+
+  \node[font=\scriptsize\bfseries, fill=OpenGrayLight, draw=OpenGray, rounded corners=1.5pt, inner sep=2pt] at (1.75, 4.55) {BEFORE (\cite[Prop.~5.7]{RSW26})};
+  \draw[black!60, thick, rounded corners=3pt, fill=OpenGrayLight] (0.00, 0.65) rectangle (3.50, 4.10);
+  \node[font=\scriptsize, text=black!80] at (1.75, 3.78) {$W^*(G)\vnot W^*(G)$};
+  \draw[OpenGray, thick, dashed, rounded corners=3pt, fill=white] (0.20, 0.88) rectangle (3.30, 3.45);
+  \node[font=\scriptsize\bfseries, text=OpenGray] at (1.75, 3.10) {$C_{\sigma,w} \stackrel{?}{=} C^*\!\otimes_{\min}\!C^*$};
+  \draw[black!65, thick, rounded corners=2pt, fill=white] (0.42, 1.10) rectangle (3.08, 2.55);
+  \node[font=\scriptsize, text=black!85] at (1.75, 2.15) {$C^*(G)\!\otimes_{\min}\!C^*(G)$};
+  \node[font=\fontsize{6.1}{7.0}\selectfont, fill=PriorGreen!85, text=ProvedGreen!85!black, rounded corners=1.5pt, inner sep=1.8pt] at (1.75, 1.50) {$=$ for amenable $G$};
+
+  \draw[->, line width=1.2pt, black!65] (3.62, 2.38) -- (4.08, 2.38);
+
+  \node[font=\scriptsize\bfseries, fill=ProvedRed!15, draw=ProvedRed, text=ProvedRed!90!black, rounded corners=1.5pt, inner sep=2pt] at (5.95, 4.55) {AFTER (Theorem~\ref{thm:discrete})};
+  \draw[black!60, thick, rounded corners=3pt, fill=OpenGrayLight] (4.20, 0.65) rectangle (7.70, 4.10);
+  \node[font=\scriptsize, text=black!80] at (5.95, 3.78) {$W^*(G)\vnot W^*(G)$};
+  \draw[ProvedRed, line width=1.1pt, rounded corners=3pt, fill=ProvedRed!88] (4.35, 0.88) rectangle (7.55, 3.48);
+  \node[font=\scriptsize\bfseries, text=white] at (5.95, 3.16) {NEW: Strict gap $\supsetneq$};
+  \node[font=\fontsize{6.0}{6.9}\selectfont, text=white!95] at (5.95, 2.78) {$\SL(d,\ZZ)$ ($d\!\ge\!3$) \& class};
+  \draw[black!75, thick, rounded corners=2pt, fill=white] (4.58, 1.08) rectangle (7.32, 2.38);
+  \node[font=\scriptsize, text=black!85, align=center] at (5.95, 1.74) {$C^*(G)\!\otimes_{\min}\!C^*(G)$\\{\tiny Rem.~5.6 refuted}};
+
+  \node[font=\fontsize{6.2}{7.1}\selectfont, text=black!80, align=center] at (3.85, 0.15) {Witness: diagonal projection sum (Fig.~\ref{fig:thm2}); Prob.~5.3 crit.\ (Prop.~\ref{prop:sl3z}).};
+\end{scope}
+
+\draw[black!20, dashed] (-0.15, -2.90) -- (-0.15, 2.85);
+
+\begin{scope}[shift={(0.20, -2.90)}]
+  \node[font=\bfseries\footnotesize, align=center] at (3.95, 5.45) {(c) Operator normal, virtual diagonals\\{\normalfont\scriptsize (Theorem~\ref{thm:vdiag}; \cite[Problem~5.8]{RSW26})}};
+
+  \node[font=\scriptsize\bfseries, fill=OpenGrayLight, draw=OpenGray, rounded corners=1.5pt, inner sep=2pt] at (3.48, 4.55) {BEFORE};
+  \node[font=\scriptsize\bfseries, fill=ProvedGreen!15, draw=ProvedGreen, text=ProvedGreen!90!black, rounded corners=1.5pt, inner sep=2pt] at (6.51, 4.55) {AFTER (Thm.~\ref{thm:vdiag})};
+
+  \node[font=\scriptsize\bfseries, anchor=east] at (2.18, 3.72) {Abelian LC $G$};
+  \fill[PriorGreen!75] (2.28, 3.37) rectangle (4.68, 4.07);
+  \draw[black!55] (2.28, 3.37) rectangle (4.68, 4.07);
+  \node[font=\fontsize{6.3}{7.2}\selectfont, text=ProvedGreen!85!black, align=center] at (3.48, 3.72) {Banach norm-$1$~\cite{Run03}};
+  \draw[->, black!55] (4.74, 3.72) -- (5.10, 3.72);
+  \fill[PriorGreen] (5.16, 3.37) rectangle (7.86, 4.07);
+  \draw[black!65] (5.16, 3.37) rectangle (7.86, 4.07);
+  \node[font=\fontsize{6.4}{7.3}\selectfont\bfseries, text=ProvedGreen!85!black] at (6.51, 3.72) {Norm-$1$ (cor.~\cite{Run03})};
+
+  \node[font=\scriptsize\bfseries, anchor=east] at (2.18, 2.84) {Compact $G$};
+  \fill[PriorGreen!75] (2.28, 2.49) rectangle (4.68, 3.19);
+  \draw[black!55] (2.28, 2.49) rectangle (4.68, 3.19);
+  \node[font=\fontsize{6.3}{7.2}\selectfont, text=ProvedGreen!85!black] at (3.48, 2.84) {Exists via~\cite{Rua95}};
+  \draw[->, black!55] (4.74, 2.84) -- (5.10, 2.84);
+  \fill[ProvedGreen!72] (5.16, 2.49) rectangle (7.86, 3.19);
+  \draw[black!70] (5.16, 2.49) rectangle (7.86, 3.19);
+  \node[font=\fontsize{6.4}{7.3}\selectfont\bfseries, text=white] at (6.51, 2.84) {Explicit norm-$1$};
+
+  \node[font=\scriptsize\bfseries, anchor=east, align=right] at (2.18, 1.96) {Discrete\\amenable $G$};
+  \fill[OpenGrayLight] (2.28, 1.61) rectangle (4.68, 2.31);
+  \draw[black!50] (2.28, 1.61) rectangle (4.68, 2.31);
+  \node[font=\scriptsize, text=OpenGray] at (3.48, 1.96) {Open (?)};
+  \draw[->, black!55] (4.74, 1.96) -- (5.10, 1.96);
+  \fill[ProvedGreen!92] (5.16, 1.61) rectangle (7.86, 2.31);
+  \draw[black!70] (5.16, 1.61) rectangle (7.86, 2.31);
+  \node[font=\fontsize{6.6}{7.5}\selectfont\bfseries, text=white] at (6.51, 1.96) {NEW: Norm-$1$};
+
+  \node[font=\scriptsize\bfseries, anchor=east, align=right] at (2.18, 1.08) {$B(\FF_2)$ \&\\$ax\!+\!b$ group};
+  \fill[OpenGrayLight] (2.28, 0.73) rectangle (4.68, 1.43);
+  \draw[black!50] (2.28, 0.73) rectangle (4.68, 1.43);
+  \node[font=\scriptsize, text=OpenGray] at (3.48, 1.08) {Open (?)};
+  \draw[->, black!55] (4.74, 1.08) -- (5.10, 1.08);
+  \fill[OpenGrayLight] (5.16, 0.73) rectangle (7.86, 1.43);
+  \draw[black!55, dashed] (5.16, 0.73) rectangle (7.86, 1.43);
+  \node[font=\fontsize{6.5}{7.4}\selectfont, text=OpenGray, align=center] at (6.51, 1.08) {Open (Prob.~5.8)};
+
+  \node[font=\fontsize{6.3}{7.2}\selectfont, text=black!80, align=center] at (4.10, 0.15) {Also: Fubini predual \& Operator Johnson Criterion.};
+\end{scope}
+
+\begin{scope}[shift={(0, -3.55)}]
+  \fill[PriorGreen] (-7.95, -0.14) rectangle (-7.55, 0.14); \draw[black!60] (-7.95, -0.14) rectangle (-7.55, 0.14);
+  \node[font=\scriptsize, anchor=west] at (-7.47, 0) {Prior known (holds)};
+
+  \fill[ProvedGreen!88] (-4.55, -0.14) rectangle (-4.15, 0.14); \draw[black!70] (-4.55, -0.14) rectangle (-4.15, 0.14);
+  \node[font=\scriptsize, anchor=west] at (-4.07, 0) {\textbf{NEW} (holds)};
+
+  \fill[PriorRed] (-1.85, -0.14) rectangle (-1.45, 0.14); \draw[black!60, densely dashed] (-1.85, -0.14) rectangle (-1.45, 0.14);
+  \node[font=\scriptsize, anchor=west] at (-1.37, 0) {Prior known (fails)};
+
+  \fill[ProvedRed!88] (1.65, -0.14) rectangle (2.05, 0.14); \draw[black!85, very thick] (1.65, -0.14) rectangle (2.05, 0.14);
+  \node[font=\scriptsize, anchor=west] at (2.13, 0) {\textbf{NEW} (fails / disproved)};
+
+  \fill[OpenGrayLight] (5.90, -0.14) rectangle (6.30, 0.14); \draw[black!50] (5.90, -0.14) rectangle (6.30, 0.14);
+  \node[font=\scriptsize, anchor=west] at (6.38, 0) {Open (?)};
+\end{scope}
+
+\end{tikzpicture}
+\caption{Overview of the main results before and after this paper. \textbf{(a)} For connected locally compact groups, Theorem~\ref{thm:connected} closes the entire open region of \cite[Problems~5.1 and~5.2]{RSW26}---including $\SL(2,\RR)$, all rank-one $\SO_0(n,1)$ and $\widetilde{\SU}(n,1)$ Levi factors, non-Lie compact extensions, infinite centers, non-type-I groups, and groups with infinite $G^{\AP}$ or without global property~(T)---establishing the exact equivalence that $B(G)$ is operator Connes-amenable if and only if $G$ is amenable. \textbf{(b)} Theorem~\ref{thm:discrete} disproves \cite[Problem~5.5]{RSW26} for $\SL(d,\ZZ)$ ($d \ge 3$) and a broad class of property~(T) discrete groups, refuting the proof strategy of \cite[Remark~5.6]{RSW26}, while Proposition~\ref{prop:sl3z} isolates the exact finite-dimensional-kernel obstruction for $B(\SL(3,\ZZ))$ (\cite[Problem~5.3]{RSW26}). \textbf{(c)} Theorem~\ref{thm:vdiag} establishes norm-$1$ operator normal, virtual diagonals for discrete amenable groups (new existence), compact groups (explicit norm-$1$ construction complementing~\cite{Rua95}), and abelian locally compact groups (direct corollary of~\cite{Run03}), while $B(\FF_2)$ and non-compact connected solvable groups such as $ax+b$ remain open for \cite[Problem~5.8]{RSW26}.}
+\label{fig:landscape}
+\end{figure}
+
+Recently, Runde, Spronk, and Wiersma~\cite{RSW26} gave the first non-examples: $B(G)$ fails to be operator Connes-amenable when $G$ is non-compact with Kazhdan's property~(T) and finite almost periodic compactification $G^{\AP}$ (the compact group governing all finite-dimensional unitary representations of $G$), or discrete without Kirchberg's factorization property (the diagonal representation $\lambda\cdot\rho$ on $\ell^2(G)$ failing to extend to $C^*(G)\otimes_{\min} C^*(G)$). Their closing section~\cite[\S5]{RSW26} posed sharp open problems: whether $B(\SL(2,\RR))$ is operator Connes-amenable (Problem~5.1); whether $B(G)$ is ever operator Connes-amenable for a non-amenable connected locally compact group $G$ (Problem~5.2); whether $B(\SL(3,\ZZ))$ is operator Connes-amenable (Problem~5.3) and whether the factorization property suffices for discrete groups (Problem~5.4); whether $C_{\sigma,w}(W^*(G)\vnot W^*(G)) = C^*(G)\otimes_{\min} C^*(G)$ for every discrete group $G$ (Problem~5.5, which by~\cite[Remark~5.6]{RSW26} would resolve Problems~5.4 and~5.3); and whether operator Connes-amenability of $B(G)$ is equivalent to admitting an operator normal, virtual diagonal (Problem~5.8).
+
+In this paper, we completely resolve the connected-group problem (settling both Problems~5.1 and~5.2 of~\cite{RSW26}) and answer the discrete tensor-product problem (Problem~5.5) in the negative, while establishing companion structural results on Problems~5.8 and~5.3. Our main results and their contrast with prior work are summarized visually in Figure~\ref{fig:landscape} and in Table~\ref{tab:summary}.
+
+\begin{maintheorem}[Connected locally compact groups; resolution of {\cite[Problems~5.1 \&~5.2]{RSW26}}]\label{thm:connected}
+Let $G$ be a connected locally compact group. Then the Fourier--Stieltjes algebra $B(G)$ is operator Connes-amenable if and only if $G$ is amenable.
+\end{maintheorem}
+
+Theorem~\ref{thm:connected} completely restores the duality between $M(G)$ and $B(G)$ across the entire category of connected locally compact groups, showing that the surprising $\FF_2$ phenomenon of Runde and Spronk~\cite{RS04} is strictly a disconnected/discrete effect. In particular, $B(\SL(2,\RR))$ is not operator Connes-amenable (Problem~5.1), and $B(G)$ fails to be operator Connes-amenable for every non-amenable connected locally compact group $G$ (Problem~5.2), with no assumptions of Lie structure, finite center, type~I structure, trivial radical, or finite almost periodic compactification.
+
+\begin{table}[t]
+\centering
+\caption{Summary of prior status (\cite{RS04,RSW26}) versus the results of this paper.}
+\label{tab:summary}
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.45cm}>{\raggedright\arraybackslash}p{5.55cm}>{\raggedright\arraybackslash}p{6.25cm}@{}}
+\toprule
+\textbf{Problem (\cite[\S5]{RSW26})} & \textbf{Before (Prior Literature)} & \textbf{After (This Paper)} \\
+\midrule
+Connected LC groups\newline (Problems~5.1 \&~5.2) &
+Amenable $G$: holds~\cite{RS04}.\newline
+Global property~(T) with finite $G^{\AP}$: fails~\cite{RSW26}.\newline
+$\SL(2,\RR)$, all rank-$1$ $\SO_0(n,1)/\widetilde{\SU}(n,1)$, infinite $G^{\AP}$, non-global-(T), and non-Lie compact extensions: \textbf{open}. &
+\textbf{Completely solved (Theorem~\ref{thm:connected}):} $B(G)$ is operator Connes-amenable $\iff$ $G$ is amenable (plus a short, direct proof for $\SL(2,\RR)$, Proposition~\ref{prop:sl2r}). \\
+\addlinespace[3pt]
+Discrete $C_{\sigma,w} \stackrel{?}{=} C^*\!\otimes_{\min}\!C^*$\newline (Problem~5.5 / Rem.~5.6) &
+Holds for amenable discrete $G$~\cite[Prop.~5.7]{RSW26}.\newline
+General discrete $G$ (proposed route to Problems~5.4 \&~5.3): \textbf{open}. &
+\textbf{Disproved (Theorem~\ref{thm:discrete}):} $C_{\sigma,w}(W^*(G)\vnot W^*(G)) \supsetneq C^*(G)\otimes_{\min} C^*(G)$ for $\SL(d,\ZZ)$ ($d \ge 3$) and a broad property~(T) class; Remark~5.6 route refuted. \\
+\addlinespace[3pt]
+Operator normal, virtual diagonals\newline (Problem~5.8) &
+Banach norm-$1$ diagonal for $M(\widehat{G})$~\cite{Run03} and Banach criterion~\cite{Run04}; existence for compact $G$ via~\cite{Rua95}.\newline
+Discrete amenable, general amenable LC, and $B(\FF_2)$: \textbf{open}. &
+\textbf{Companion advances (Theorem~\ref{thm:vdiag}):} Fubini predual identification, Operator Johnson Criterion, new norm-$1$ diagonals for discrete amenable $G$ (plus explicit norm-$1$ for compact $G$ and corollary of~\cite{Run03} for abelian LC); $B(\FF_2)$ and $ax+b$ remain open. \\
+\addlinespace[3pt]
+$B(\SL(3,\ZZ))$ and factorization converse\newline (Problems~5.3 \&~5.4) &
+Factorization property necessary~\cite{RSW26}; $B(\SL(3,\ZZ))$ has a weak*-closed operator Connes-amenable subalgebra strictly containing $A(G)$, full algebra \textbf{open}. &
+Remark~5.6 route ruled out (Theorem~\ref{thm:discrete}); exact finite-dimensional-kernel obstruction isolated for the profinite diagonal on $B(\SL(3,\ZZ))$ (Proposition~\ref{prop:sl3z}); Problems~5.3 \&~5.4 remain open. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For a discrete group $G$ with enveloping von Neumann algebra $W^*(G) := C^*(G)^{**}$, the dual of the Effros--Ruan projective tensor product $(B(G)\oph B(G))^* = W^*(G)\vnot W^*(G)$ carries left and right $B(G)$-module actions $\La_a(u) := u\cdot a$ and $\Ra_a(u) := a\cdot u$ determined by $\langle v_1 \otimes v_2,\, u_2\cdot a\cdot u_1 \rangle = \langle (u_1 v_1)\otimes (u_2 v_2),\, a \rangle$. Following~\cite[\S2]{RSW26}, let
+\[
+C_{\sigma,w}\!\bigl(W^*(G)\vnot W^*(G)\bigr) := \bigl\{a \in W^*(G)\vnot W^*(G) : \Ra_a^*(\phi),\,\La_a^*(\phi) \in C^*(G)\ \text{for all } \phi \in (W^*(G)\vnot W^*(G))^*\bigr\}
+\]
+denote the subspace of elements whose left and right $B(G)$-module maps are weak*-to-weak continuous.
+
+\begin{maintheorem}[Disproof of {\cite[Problem~5.5]{RSW26}}]\label{thm:discrete}
+Let $G$ be a finitely generated discrete group with Kazhdan's property~\textup{(T)} such that
+\begin{enumerate}
+\item[\textup{(i)}] every finite-dimensional unitary representation of $G$ has finite image, and
+\item[\textup{(ii)}] $G$ admits an infinite sequence of pairwise non-isomorphic finite simple quotients $\{G_n\}_{n=1}^\infty$.
+\end{enumerate}
+In particular, this holds for $G = \SL(d,\ZZ)$ for every $d \ge 3$. Then
+\[
+C_{\sigma,w}\!\bigl(W^*(G)\vnot W^*(G)\bigr) \;\supsetneq\; C^*(G)\otimes_{\min} C^*(G).
+\]
+\end{maintheorem}
+
+Theorem~\ref{thm:discrete} refutes the proof strategy proposed in~\cite[Remark~5.6]{RSW26} for Problem~5.4 (and in particular for Problem~5.3 on $B(\SL(3,\ZZ))$): even though $G = \SL(d,\ZZ)$ ($d \ge 3$) is residually finite and has the factorization property, the space $C_{\sigma,w}(W^*(G)\vnot W^*(G))$ is strictly larger than $C^*(G)\otimes_{\min} C^*(G)$, witnessed explicitly by the infinite diagonal sum $a = \sum_{n=1}^\infty z_n \otimes z_n$ of minimal central projections $z_n \in C^*(G)$.
+
+\newpage
+\begin{maintheorem}[Operator normal, virtual diagonals; companion to {\cite[Problem~5.8]{RSW26}}]\label{thm:vdiag}
+\leavevmode
+\begin{enumerate}
+\item[\textup{(1)}] \textup{(Fubini predual)} For every locally compact group $G$, under $(B(G)\oph B(G))^* = W^*(G)\vnot W^*(G)$ with normal slice maps $S_u^L(X) := (u \otimes \id)(X)$ and $S_v^R(X) := (\id \otimes v)(X)$, the predual submodule $\CB^2_\sigma(B(G),\CC)$ of separately weak*-continuous, jointly completely bounded bilinear forms equals the Tomiyama--Wassermann--Kraus Fubini product
+\begin{align*}
+\CB^2_\sigma(B(G),\CC)
+&\;=\; \mathcal{F}\bigl(C^*(G), C^*(G);\, W^*(G)\vnot W^*(G)\bigr) \\
+&\;:=\; \bigl\{X \in W^*(G)\vnot W^*(G) : S_u^L(X), S_v^R(X) \in C^*(G)\ \text{for all } u,v \in B(G)\bigr\}.
+\end{align*}
+\item[\textup{(2)}] \textup{(Operator Johnson Criterion)} A completely contractive dual Banach algebra $A$ admits an operator normal, virtual diagonal if and only if $A$ is unital and every weak*-continuous, completely bounded derivation $D : A \to E$ into any dual, unital operator $A$-bimodule $E$ \textup{(}not assumed normal\textup{)} is inner.
+\item[\textup{(3)}] \textup{(Existence of norm-$1$ diagonals)} For every discrete amenable, compact, or abelian locally compact group $G$, $B(G)$ admits an operator normal, virtual diagonal of norm~$1$.
+\end{enumerate}
+\end{maintheorem}
+
+\begin{mainproposition}[$K_{\fd}$-obstruction for $B(\SL(3,\ZZ))$; companion to {\cite[Problem~5.3]{RSW26}}]\label{prop:sl3z}
+Let $G = \SL(3,\ZZ)$, let $\Gamma(\ell) := \ker(\SL(3,\ZZ)\twoheadrightarrow \SL(3,\ZZ/\ell\ZZ))$ for $\ell \in \NN$ with coset transversal $\{g_1, \dots, g_{|G/\Gamma(\ell)|}\}$, and let $K_{\fd} := \ker(\pi_{\fd}) \trianglelefteq C^*(G)$ be the kernel of the direct sum of all finite-dimensional irreducible unitary representations of $G$. Write $\Ra_a(u) := a\cdot u$ and $\La_a(u) := u\cdot a$ for the $B(G)$-module maps from $B(G)$ into $W^*(G)\vnot W^*(G)$, and write $x\cdot u \in C^*(G)$ for the canonical $B(G)$-module action on $C^*(G)$ \textup{(}determined by $\langle v, x\cdot u \rangle = \langle uv, x \rangle$ for $u, v \in B(G)$\textup{)}. Let $\bm{D}_{\fd} \in (W^*(G)\vnot W^*(G))^*$ be any weak*-cluster point of the divisibility-directed net $\{d_\ell\}_{\ell \in (\NN,\mid)}$ of norm-$1$ profinite diagonals $d_\ell := \sum_{r=1}^{|G/\Gamma(\ell)|} \mathbf{1}_{g_r\Gamma(\ell)} \otimes \mathbf{1}_{g_r\Gamma(\ell)} \in B(G)\oph B(G)$, realized along a subnet $\{d_{\ell_\iota}\}$. Then for every $a \in C_{\sigma,w}(W^*(G)\vnot W^*(G))$, the bounded operators
+\[
+X_\ell(a) := \sum_{r=1}^{|G/\Gamma(\ell)|} S^R_{\mathbf{1}_{g_r\Gamma(\ell)}}(a)\cdot \mathbf{1}_{g_r\Gamma(\ell)} \in C^*(G), \qquad
+Y_\ell(a) := \sum_{r=1}^{|G/\Gamma(\ell)|} S^L_{\mathbf{1}_{g_r\Gamma(\ell)}}(a)\cdot \mathbf{1}_{g_r\Gamma(\ell)} \in C^*(G)
+\]
+satisfy $\|X_\ell(a)\|, \|Y_\ell(a)\| \le \|a\|$, and $X_{\ell_\iota}(a) - Y_{\ell_\iota}(a)$ converges weakly in $C^*(G)$ to
+\[
+z(a) := \Ra_a^*(\bm{D}_{\fd}) - \La_a^*(\bm{D}_{\fd}) \;\in\; K_{\fd}.
+\]
+Consequently, $\bm{D}_{\fd}$ restricts to an \emph{operator $C_{\sigma,w}$-virtual diagonal} for $B(\SL(3,\ZZ))$---that is, a functional $\bm{D} \in C_{\sigma,w}(W^*(G)\vnot W^*(G))^*$ satisfying $u\cdot \bm{D} = \bm{D}\cdot u$ for all $u \in B(G)$ and $\bm{D}(m^*(x)) = \langle x, 1_G \rangle$ for all $x \in C^*(G)$, where $m^* : C^*(G) \to W^*(G)\vnot W^*(G)$ is the adjoint of the multiplication $m : B(G)\oph B(G) \to B(G)$ \textup{(}which exists if and only if $B(G)$ is operator Connes-amenable by~\cite[Thm.~2.4]{RSW26}\textup{)}---if and only if $z \equiv 0$ on $C_{\sigma,w}(W^*(G)\vnot W^*(G))$.
+\end{mainproposition}
+
+\paragraph{Overview of the proofs and organization.}
+The heart of our approach to Theorem~\ref{thm:connected} is a quotient-derivation mechanism that requires neither Kazhdan's property~(T) nor finite almost periodic compactification. In Section~\ref{sec:prelim}, we show that any Fell-closed tensor ideal $F \subseteq \widehat{G}$ produces a commutative completely contractive dual quotient $Q_F = B(G)/B_F(G) \cong J_F^*$ (Lemma~\ref{lem:quotient}), and we immediately illustrate the core idea with a short, direct disproof of Problem~5.1 for $G = \SL(2,\RR)$ (Proposition~\ref{prop:sl2r}): excising the tempered dual $\widehat{G}_{\temp}$ turns the complementary series into an open half-interval $(0,1]$, on which the Dauns--Hofmann multiplier for $s \mapsto 1 - s$ induces a nonzero weak*-continuous completely contractive derivation $D : Q \to Q$ because Repka's tensor-product law is additive in the decay exponent $t = 1 - s$.
+
+To extend this principle to \emph{every} non-amenable connected locally compact group $G$, Section~\ref{sec:case1} uses the Gleason--Montgomery--Zippin--Yamabe structure theorem to write $G \cong \varprojlim G_i$ over compact normal kernels $K_i$, fixes a Lie quotient $L = G/K$ with a non-compact simple Levi factor $\widetilde{S}_1$, and constructs a unique Levi lift $\tilde\gamma : \widetilde{S}_1 \to G$ centralizing $K$ (Lemma~\ref{lem:levi-lift}) together with a non-Lie Mautner phenomenon (Lemma~\ref{lem:mautner}). When $\mathfrak{s}_1 := \Lie(\widetilde{S}_1)$ has property~(T) (Case~1, Proposition~\ref{prop:case1}), the representations without $\widetilde{S}_1$-invariant vectors form a clopen tensor ideal splitting $B(G) = I \oplus B(G/N_0)$ (where $N_0 := \overline{\langle\langle \tilde\gamma(\widetilde{S}_1) \rangle\rangle} \trianglelefteq G$ is the closed normal subgroup generated by $\tilde\gamma(\widetilde{S}_1)$), and the projection onto $I$ becomes a non-inner weak*-continuous derivation even when $G^{\AP}$ is infinite.
+
+When $\mathfrak{s}_1$ lacks property~(T) (Case~2, Section~\ref{sec:case2}), $\widetilde{S}_1$ belongs to one of two rank-one families: $\Spin(n,1)$ ($n \ge 3$) or $\widetilde{\SU}(n,1)$ ($n \ge 1$, unifying $\widetilde{\SL}(2,\RR)$ at $n = 1$). Here $\widetilde{S}_1$ can have infinite center $Z \cong \ZZ$, $G$ can carry an arbitrary solvable radical $R$, and $G$ need not be type~I. We replace the tempered ideal by the $k$-th tensor-power ideal $\widetilde{F}_k := \{\pi \in \widehat{G} : (\pi \circ \tilde\gamma)^{\otimes k} \prec \lambda_{\widetilde{S}_1}\}$ (where $\lambda_{\widetilde{S}_1}$ is the left regular representation of $\widetilde{S}_1$; Lemma~\ref{lem:Fk}), classify the complementary slow dual $\Omega_k$ of $\widetilde{S}_1$ as a Hausdorff cone $\{(\alpha, t) : |\alpha| \le t < \rho/k\}$ (with $\rho$ the half-sum of positive restricted roots; Proposition~\ref{prop:slow-dual}), prove exact additivity of the decay exponent $t$ under tensor products (Proposition~\ref{prop:additivity}), establish a uniform $\widetilde{S}_1$-spectral gap annihilating the radical commutator subgroup $N_G$ on $\widehat{G}\setminus \widetilde{F}_k$ (Proposition~\ref{prop:spectral-gap}), and descend via CCR factor representations to a Dauns--Hofmann derivation on $Q_k$ without assuming $G$ is type~I (Proposition~\ref{prop:case2}). The detailed Kraljevi\'c--Langlands classification proof of Proposition~\ref{prop:slow-dual} (including the Langlands-quotient notation $J(\sigma_\alpha^{\sph}, \rho - t)$) and the Furstenberg--Weil nilpotent induction proof of Proposition~\ref{prop:spectral-gap} are deferred to Appendices~\ref{app:slow-dual} and~\ref{app:spectral-gap}. Sections~\ref{sec:discrete} and~\ref{sec:companions} prove Theorem~\ref{thm:discrete}, Theorem~\ref{thm:vdiag}, and Proposition~\ref{prop:sl3z}, and Section~\ref{sec:discussion} closes with a discussion of the remaining discrete frontier, Conjecture~\ref{conj:csigmaw}, and an open direction for Problem~5.8.
+
+\section{Preliminaries and a direct disproof for \texorpdfstring{$\SL(2,\RR)$}{SL(2,R)}}\label{sec:prelim}
+
+We follow the terminology of~\cite[\S2]{RSW26} and~\cite{ER00}. A \emph{completely contractive dual Banach algebra} is a dual operator space $A = (A_*)^*$ equipped with an associative multiplication $m : A \oph A \to A$ from the Effros--Ruan operator space projective tensor product that is completely contractive and separately $\sigma(A, A_*)$-continuous. A \emph{dual operator $A$-bimodule} is a dual operator space $E = (E_*)^*$ whose predual $E_*$ is a completely bounded operator $A$-bimodule (so that for each fixed $a \in A$, the dual actions $x \mapsto a\cdot x$ and $x \mapsto x\cdot a$ are weak*-continuous on $E$); it is \emph{normal} if, in addition, for every $x \in E$ the maps $a \mapsto a\cdot x$ and $a \mapsto x\cdot a$ are weak*-continuous from $A$ to $E$~\cite[Def.~2.1]{RSW26}. The algebra $A$ is \emph{operator Connes-amenable} if every weak*-continuous, completely bounded derivation $D : A \to E$ into every normal, dual operator $A$-bimodule $E$ is inner~\cite[Def.~2.2]{RSW26}.
+
+For a locally compact group $G$, $B(G) = C^*(G)^*$ is a commutative completely contractive dual Banach algebra with predual $C^*(G)$ and enveloping von Neumann algebra $W^*(G) = C^*(G)^{**}$. We write $\Sigma_G$ for the class of continuous unitary representations of $G$ and $\widehat{G}$ for the unitary dual endowed with the Fell topology. For $\pi \in \Sigma_G$, $A_\pi$ and $B_\pi = (\ker\pi)^\perp$ denote the norm-closed and weak*-closed linear spans of the matrix coefficients $\pi_{\xi,\eta}(s) = \langle \pi(s)\xi, \eta \rangle$ ($\xi, \eta \in \mathcal{H}_\pi$). We write $\sigma \prec \pi$ for Fell weak containment ($\ker\pi \subseteq \ker\sigma$ in $C^*(G)$), $\sigma \sim \pi$ for weak equivalence ($\ker\pi = \ker\sigma$), and $\supp(\pi) := \{\tau \in \widehat{G} : \tau \prec \pi\}$ for the support of $\pi$ in $\widehat{G}$.
+
+\begin{lemma}[Weak*-closed ideal quotients]\label{lem:quotient}
+Let $F \subseteq \widehat{G}$ be a Fell-closed subset that is a tensor ideal \textup{(}that is, $\pi \in F$ and $\sigma \in \Sigma_G$ imply $\supp(\pi \otimes \sigma) \subseteq F$\textup{)}. Set $J_F := \bigcap_{\pi \in F} \ker(\pi) \trianglelefteq C^*(G)$ and $B_F(G) := J_F^\perp \subseteq B(G)$. Then:
+\begin{enumerate}
+\item[\textup{(1)}] $B_F(G)$ is a weak*-closed ideal of $B(G)$.
+\item[\textup{(2)}] The quotient $Q_F := B(G)/B_F(G) \cong J_F^*$ is a commutative completely contractive dual Banach algebra, and the quotient map $q : B(G) \twoheadrightarrow Q_F$ is a weak*-continuous complete quotient algebra homomorphism.
+\item[\textup{(3)}] If $B(G)$ is operator Connes-amenable, then $Q_F$ is operator Connes-amenable; in particular, every weak*-continuous, completely bounded derivation $D : Q_F \to Q_F$ vanishes identically.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Because $J_F$ is a closed two-sided ideal of $C^*(G)$, $B_F(G) = J_F^\perp$ is weak*-closed and equals $B_{\pi_F}$, where $\pi_F := \bigoplus_{\pi \in F} \pi$. For any $\sigma \in \Sigma_G$, since $\pi_F \otimes \sigma = \bigoplus_{\pi \in F} (\pi \otimes \sigma)$ and each $\supp(\pi \otimes \sigma) \subseteq F$, we have $\ker(\pi_F \otimes \sigma) = \bigcap_{\pi \in F} \ker(\pi \otimes \sigma) \supseteq \bigcap_{\pi \in F} \bigcap_{\tau \in \supp(\pi\otimes\sigma)} \ker(\tau) \supseteq J_F$. Hence $\pi_F \otimes \sigma \prec \pi_F$. For $u \in A_{\pi_F}$ and $v \in A_\sigma$, we have $uv \in A_{\pi_F \otimes \sigma} \subseteq B_{\pi_F} = B_F(G)$, and separate weak*-continuity of multiplication in $B(G)$ yields $B_F(G) \cdot B(G) \subseteq B_F(G)$.
+
+(2) By operator space duality for closed subspaces~\cite[\S4.2]{ER00}, $Q_F = C^*(G)^*/J_F^\perp \cong J_F^*$ completely isometrically and weak*-homeomorphically. For each $u \in B(G)$, left multiplication $M_u : B(G) \to B(G)$ ($v \mapsto uv$) is weak*-continuous, hence $M_u = T_u^*$ for a completely bounded map $T_u : C^*(G) \to C^*(G)$; since $M_u(B_F(G)) \subseteq B_F(G)$, we have $T_u(J_F) \subseteq J_F$, so left multiplication by $q(u)$ on $Q_F$ equals $(T_u|_{J_F})^*$ and is weak*-continuous. To verify complete contractivity of $m_{Q_F} : Q_F \oph Q_F \to Q_F$, use the bilinear characterization of the operator space projective tensor product~\cite[Thm.~7.1.4]{ER00}: given matrices $[x_{ij}] \in M_r(Q_F)$ and $[y_{kl}] \in M_s(Q_F)$ of norm $< 1$, the complete quotient map $q : B(G) \twoheadrightarrow Q_F$ admits lifts $[\tilde{x}_{ij}] \in M_r(B(G))$ and $[\tilde{y}_{kl}] \in M_s(B(G))$ of norm $< 1$, whence $\|[m_{Q_F}(x_{ij}, y_{kl})]\| = \|[q(m(\tilde{x}_{ij}, \tilde{y}_{kl}))]\| \le \|[m(\tilde{x}_{ij}, \tilde{y}_{kl})]\| \le \|[\tilde{x}_{ij}]\|\,\|[\tilde{y}_{kl}]\| < 1$. Thus $\|m_{Q_F}\|_{\cb} \le 1$.
+
+(3) Any normal, dual operator $Q_F$-bimodule $E$ becomes a normal, dual operator $B(G)$-bimodule via $q$, and any weak*-continuous, completely bounded derivation $D : Q_F \to E$ pulls back to a weak*-continuous, completely bounded derivation $D \circ q : B(G) \to E$. If $D \circ q$ is inner via $x \in E$, then $D(q(u)) = q(u)\cdot x - x\cdot q(u)$ is inner. Taking $E = Q_F$, commutativity of $Q_F$ forces every inner derivation $Q_F \to Q_F$ to vanish identically.
+\end{proof}
+
+Although Problem~5.1 of~\cite{RSW26} is a special case of Theorem~\ref{thm:connected}, we first record a short, direct proof that displays the derivation mechanism of Section~\ref{sec:case2} in its purest form.
+
+\begin{proposition}[Negative resolution of {\cite[Problem~5.1]{RSW26}}]\label{prop:sl2r}
+The Fourier--Stieltjes algebra $B(\SL(2,\RR))$ is not operator Connes-amenable.
+\end{proposition}
+
+\begin{proof}
+Let $G = \SL(2,\RR)$ and let $\lambda : C^*(G) \twoheadrightarrow C^*_r(G)$ be the left regular representation. By Fell's absorption principle ($\tau \prec \lambda \implies \tau \otimes \sigma \prec \lambda \otimes \sigma \sim \lambda$), the tempered dual $F := \widehat{G}_{\temp} = \supp(\lambda)$ is a Fell-closed tensor ideal in $\widehat{G}$. By Lemma~\ref{lem:quotient}, $Q := B(G)/B_\lambda(G) \cong (\ker\lambda)^*$ is a commutative completely contractive dual Banach algebra, and it suffices to exhibit a nonzero, weak*-continuous, completely contractive derivation $D : Q \to Q$.
+
+By Bargmann's classification~\cite{Bar47} and Harish-Chandra's theorem~\cite{HC53} ($C^*(\SL(2,\RR))$ is CCR/liminal), $\widehat{\ker\lambda} = \widehat{G} \setminus \widehat{G}_{\temp}$ consists precisely of the trivial representation $1_G$ and the spherical complementary series $\{\mathcal{C}_s : s \in (0,1)\}$, parameterized so that the spherical function $\phi_s(a_r) = \langle \mathcal{C}_s(a_r) e_s, e_s \rangle$ at $a_r := \diag(e^{r/2}, e^{-r/2})$ satisfies $\phi_s(a_r) \asymp e^{-(1-s)r/2}$ as $r \to +\infty$ (setting $\mathcal{C}_1 := 1_G$, $\phi_1 \equiv 1$). Every $\mathcal{C}_s$ ($s \in (0,1]$) has a $1$-dimensional $\SO(2)$-invariant subspace, and $s \mapsto \phi_s$ is continuous in the topology of uniform convergence on compacta; conversely, if $\mathcal{C}_{s_\iota} \to \mathcal{C}_s$ in $\widehat{\ker\lambda}$, averaging approximating positive-definite sums over $\SO(2) \times \SO(2)$ forces $\phi_{s_\iota} \to \phi_s$ uniformly on compacta, whence pairing the radial Casimir operator $\Omega$ against a smooth $\SO(2)$-bi-invariant test function $\psi \in C_c^\infty(G)$ with $\int_G \phi_s\psi \neq 0$ (so $\int_G \phi_{s_\iota}(\Omega\psi) = \frac{s_\iota^2 - 1}{4}\int_G \phi_{s_\iota}\psi$) forces $s_\iota \to s$ (the boundary limits---the discrete series $\mathcal{D}_2^\pm$ as $s \to 1^-$ and the spherical unitary principal series $\mathcal{P}^{+,0}$ as $s \to 0^+$---all lie in $\widehat{G}_{\temp}$ and are excised). Thus the relative Fell topology yields a homeomorphism
+\[
+\Prim(\ker\lambda) \;\cong\; \widehat{\ker\lambda} \;=\; \{\mathcal{C}_s : s \in (0,1]\} \;\cong\; (0,1].
+\]
+Define $f \in C_b((0,1])$ by $f(s) := 1 - s \in [0,1)$. By the Dauns--Hofmann theorem~\cite[Cor.~4.4.8]{Ped79}, there exists a central multiplier $z_f \in Z(M(\ker\lambda))$ with $\|z_f\| = \|f\|_\infty = 1$ such that $\mathcal{C}_s(z_f x) = (1 - s)\,\mathcal{C}_s(x)$ for all $x \in \ker\lambda$ and $s \in (0,1]$. Left multiplication $M_{z_f} : \ker\lambda \to \ker\lambda$ ($x \mapsto z_f x$) is a complete contraction, so its adjoint $D := (M_{z_f})^* : Q \to Q$ is weak*-continuous and completely contractive ($\|D\|_{\cb} \le 1$), acting on every $u \in q(A_{\mathcal{C}_s})$ by $D(u) = (1 - s)\,u$.
+
+By Repka's tensor product theorem~\cite[Thm.~7.2]{Rep78}, for all $s_1, s_2 \in (0,1)$,
+\[
+\mathcal{C}_{s_1} \otimes \mathcal{C}_{s_2} \;\cong\; \begin{cases}
+\mathcal{C}_{s_1 + s_2 - 1} \;\oplus\; (\text{tempered}) & \text{if } s_1 + s_2 > 1, \\
+(\text{tempered}) & \text{if } s_1 + s_2 \le 1,
+\end{cases}
+\]
+while if $s_1 = 1$ or $s_2 = 1$, $\mathcal{C}_1 \otimes \mathcal{C}_s = 1_G \otimes \mathcal{C}_s \cong \mathcal{C}_s$ trivially. Setting $t_j := 1 - s_j \in [0,1)$, for all $s_1, s_2 \in (0,1]$, $u \in q(A_{\mathcal{C}_{s_1}})$, and $v \in q(A_{\mathcal{C}_{s_2}})$:
+\begin{itemize}
+\item if $t_1 + t_2 < 1$, then $uv \in q(A_{\mathcal{C}_{1-(t_1+t_2)}})$, so $D(uv) = (t_1 + t_2) uv = (t_1 u) v + u (t_2 v) = D(u) v + u D(v)$;
+\item if $t_1 + t_2 \ge 1$, then $uv = 0$ in $Q$, so $D(uv) = 0 = (t_1 + t_2) uv = D(u) v + u D(v)$.
+\end{itemize}
+Since $\widehat{\ker\lambda}$ separates points of $\ker\lambda$, the bipolar theorem implies that $\mathcal{S} := \operatorname{span}\bigcup_{s \in (0,1]} q(A_{\mathcal{C}_s})$ is weak*-dense in $Q = (\ker\lambda)^*$. By weak*-continuity of $D$ and separate weak*-continuity of multiplication in $Q$, the derivation identity $D(uv) = D(u)v + u D(v)$ extends from $\mathcal{S} \times \mathcal{S}$ to all of $Q \times Q$. Finally, for any $s \in (0,1)$, $\mathcal{C}_s \not\prec \lambda$ ensures $q(A_{\mathcal{C}_s}) \neq \{0\}$, so picking $0 \neq u \in q(A_{\mathcal{C}_s})$ yields $D(u) = (1 - s) u \neq 0$. By Lemma~\ref{lem:quotient}(3), $B(\SL(2,\RR))$ is not operator Connes-amenable.
+\end{proof}
+
+\section{Connected groups: structural lift, non-Lie Mautner, and property~(T) Levi factors}\label{sec:case1}
+
+Let $G$ be any non-amenable connected locally compact group. By the Gleason--Montgomery--Zippin--Yamabe structure theorem~\cite[\S4.6]{MZ55}, there exists a downward-directed family $\{K_i\}_{i \in \mathcal{I}}$ of compact normal subgroups of $G$ with $\bigcap_{i \in \mathcal{I}} K_i = \{e_G\}$ such that every quotient $G_i := G / K_i$ is a connected real Lie group and $G \cong \varprojlim_i G_i$. Fix one index $i_0 \in \mathcal{I}$, set $K := K_{i_0} \trianglelefteq G$ (compact normal), $L := G / K$ (a connected non-amenable real Lie group), and $\pi_K : G \twoheadrightarrow L$. Restricting to indices $i \in \mathcal{I}$ with $K_i \subseteq K$, we retain $G \cong \varprojlim_i G_i$ with compact Lie normal subgroups $\overline{K}_i := K / K_i \trianglelefteq G_i$ satisfying $G_i / \overline{K}_i \cong L$.
+
+Let $R \trianglelefteq L$ be the solvable radical of $L$. Because $L$ is non-amenable and $R$ is amenable, the connected semisimple Lie group $L/R$ is non-compact. By Levi's theorem, $L = R \cdot S$ for a connected semisimple Lie subgroup $S \subseteq L$ with $\Lie(S) = \mathfrak{s}_1 \oplus \mathfrak{s}'$, where $\mathfrak{s}_1$ is a non-compact simple real Lie ideal of $\Lie(S)$ and $\mathfrak{s}'$ is the sum of the remaining simple ideals of $\Lie(S)$. Let $\widetilde{S}_1$ be the simply connected simple real Lie group with Lie algebra $\mathfrak{s}_1$, and let $\gamma_L : \widetilde{S}_1 \to S \subseteq L$ be the canonical continuous homomorphism.
+
+\begin{lemma}[Unconditional Levi lift centralizing $K$]\label{lem:levi-lift}
+There exists a unique continuous homomorphism $\tilde\gamma : \widetilde{S}_1 \to G$ such that $\pi_K \circ \tilde\gamma = \gamma_L$. Moreover, $\tilde\gamma(\widetilde{S}_1)$ commutes elementwise with $K$.
+\end{lemma}
+
+\begin{proof}
+Fix any $i \in \mathcal{I}$ with $K_i \subseteq K$, and pull back the Lie group extension $1 \to \overline{K}_i \to G_i \to L \to 1$ along $\gamma_L : \widetilde{S}_1 \to L$ to obtain a Lie group extension $1 \to \overline{K}_i \to E_i \xrightarrow{p_i} \widetilde{S}_1 \to 1$ with $\overline{K}_i$ compact normal in $E_i$. Because $p_i(E_i^\circ)$ is an open subgroup of the connected group $\widetilde{S}_1$, we have $p_i(E_i^\circ) = \widetilde{S}_1$, with compact Lie kernel $\overline{K}_i' := E_i^\circ \cap \overline{K}_i$ and Lie algebra extension $0 \to \mathfrak{k}_i \to \Lie(E_i^\circ) \to \mathfrak{s}_1 \to 0$.
+
+For any compact Lie group $H$ (such as $\overline{K}_i$), the identity component $\Aut(H)^\circ$ of its automorphism group is compact~\cite[Thm.~1]{Iwa49}: $\Aut(H)^\circ$ acts trivially on the finite group $H/H^\circ$, maps into the compact group $\Aut(H^\circ)^\circ = \Inn(H^\circ)$, and any $\psi$ in the kernel fixes $H^\circ$ pointwise and satisfies $\psi(h) = c_\psi(h) h$ for a $1$-cocycle $c_\psi \in Z^1(H/H^\circ, Z(H^\circ)) \subseteq \Map(H/H^\circ, Z(H^\circ))$, which is compact. The adjoint action of $\Lie(E_i^\circ)$ on the ideal $\mathfrak{k}_i$ factors through the compact Lie algebra $\Lie(\Aut(\overline{K}_i)^\circ)$; because $\mathfrak{s}_1$ is a non-compact simple real Lie algebra, it admits no nonzero Lie algebra homomorphism into any compact Lie algebra, so $[\mathfrak{s}_1, \mathfrak{k}_i] = 0$, and Levi's theorem yields an ideal splitting $\Lie(E_i^\circ) = \mathfrak{k}_i \oplus \mathfrak{s}_1$. This Lie-algebra lift $\mathfrak{s}_1 \hookrightarrow \Lie(E_i^\circ)$ is unique: under the ideal splitting $\Lie(E_i^\circ) = \mathfrak{k}_i \oplus \mathfrak{s}_1$, the $\mathfrak{k}_i$-component of any Lie-algebra lift $\mathfrak{s}_1 \to \mathfrak{k}_i \oplus \mathfrak{s}_1$ is itself a Lie homomorphism $\mathfrak{s}_1 \to \mathfrak{k}_i$, hence zero. Since $\widetilde{S}_1$ is simply connected, it integrates to a unique continuous homomorphism $\sigma_i : \widetilde{S}_1 \to E_i^\circ \subseteq E_i$ lifting $\id_{\widetilde{S}_1}$, and thus to a unique continuous lift $\tilde\gamma_i : \widetilde{S}_1 \to G_i$ of $\gamma_L$. Moreover, the conjugation homomorphism $\widetilde{S}_1 \to \Aut(\overline{K}_i)^\circ$ is trivial because $\Aut(\overline{K}_i)^\circ$ is compact and $\widetilde{S}_1$ is connected non-compact simple, so $\tilde\gamma_i(\widetilde{S}_1)$ centralizes $\overline{K}_i$ elementwise.
+
+By uniqueness of $\tilde\gamma_i$ at every level $i$, the family $\{\tilde\gamma_i\}$ is automatically compatible with all transition maps $G_j \to G_i$ ($K_j \subseteq K_i$), defining a unique continuous lift $\tilde\gamma := \varprojlim_i \tilde\gamma_i : \widetilde{S}_1 \to G$ centralizing $K = \varprojlim_i \overline{K}_i$ elementwise.
+\end{proof}
+
+\begin{lemma}[Non-Lie Mautner phenomenon]\label{lem:mautner}
+Let $N_0 := \overline{\langle\langle \tilde\gamma(\widetilde{S}_1) \rangle\rangle} \trianglelefteq G$ be the closed normal subgroup of $G$ generated by $\tilde\gamma(\widetilde{S}_1)$. For every unitary representation $\pi \in \Sigma_G$ and every vector $v \in \mathcal{H}_\pi$ fixed by $\tilde\gamma(\widetilde{S}_1)$, we have $\pi(n)v = v$ for all $n \in N_0$.
+\end{lemma}
+
+\begin{proof}
+Let $H_v := \{g \in G : \pi(g)v = v\}$ (a closed subgroup containing $\tilde\gamma(\widetilde{S}_1)$), set
+\[
+E_1 := \bigl\{x \in G : \text{there is a net } (s_\iota) \text{ in } \widetilde{S}_1 \text{ with } \tilde\gamma(s_\iota) x \tilde\gamma(s_\iota)^{-1} \to e_G\bigr\},
+\]
+and let $M := \overline{\langle \tilde\gamma(\widetilde{S}_1), E_1 \rangle}$. By strong-operator continuity of $\pi$, for every $x \in E_1$,
+\[
+\|\pi(x)v - v\| = \|\pi(\tilde\gamma(s_\iota))(\pi(x)v - v)\| = \|\pi(\tilde\gamma(s_\iota) x \tilde\gamma(s_\iota)^{-1}) v - v\| \longrightarrow 0,
+\]
+so $E_1 \subseteq H_v$ and therefore $M \subseteq H_v$.
+
+Fix any $i \in \mathcal{I}$ with $K_i \subseteq K$, let $q_i : G \twoheadrightarrow G_i = G/K_i$, and decompose $\Lie(G_i) = \mathfrak{r}_i \rtimes (\mathfrak{s}_1 \oplus \mathfrak{s}'_i)$, where $\mathfrak{r}_i = \rad(\Lie(G_i))$ and the semisimple Levi complement $\mathfrak{s}'_i$ absorbs the compact semisimple ideal $\mathfrak{k}_{i,\sspart}$ of $\Lie(\overline{K}_i)$. Write $\mathfrak{r}_i = \mathfrak{r}_{i,0} \oplus \mathfrak{r}_{i,+}$, where $\mathfrak{r}_{i,0} := \mathfrak{z}_{\mathfrak{r}_i}(\mathfrak{s}_1)$ and $\mathfrak{r}_{i,+} := [\mathfrak{s}_1, \mathfrak{r}_i]$. The Lie subalgebra $\mathfrak{n}_i := \langle \mathfrak{s}_1, \mathfrak{r}_{i,+} \rangle_{\Lie}$ is an ideal of $\Lie(G_i)$: $[\mathfrak{s}_1, \mathfrak{n}_i] \subseteq \mathfrak{n}_i$; $[\mathfrak{s}'_i, \mathfrak{s}_1] = 0$ preserves $\mathfrak{r}_{i,+}$; $[\mathfrak{r}_i, \mathfrak{s}_1] = \mathfrak{r}_{i,+}$; and by the Jacobi identity, $[\mathfrak{r}_{i,0}, [\mathfrak{s}_1, \mathfrak{r}_i]] \subseteq [\mathfrak{s}_1, [\mathfrak{r}_{i,0}, \mathfrak{r}_i]] \subseteq \mathfrak{r}_{i,+}$. Let $H_i \trianglelefteq G_i$ be the connected analytic normal subgroup of $G_i$ with Lie algebra $\mathfrak{n}_i$. Since $H_i$ is normal in $G_i$ and contains $q_i(\tilde\gamma(\widetilde{S}_1))$, the closed normal closure $N_i^* := \overline{\langle\langle q_i(\tilde\gamma(\widetilde{S}_1)) \rangle\rangle} = \overline{q_i(N_0)}$ satisfies $N_i^* \subseteq \overline{H_i}$.
+
+Let $\mathfrak{a}_1 \subset \mathfrak{s}_1$ be a maximal $\RR$-split Cartan subalgebra. Every nontrivial irreducible $\mathfrak{s}_1$-submodule of $\mathfrak{r}_{i,+}$ is spanned by $\Ad(\widetilde{S}_1)$-translates of nonzero $\mathfrak{a}_1$-weight vectors $Y \in \mathfrak{r}_{i,+}$ satisfying $[H, Y] = -\lambda Y$ for some $H \in \mathfrak{a}_1$ and $\lambda > 0$. For any such $Y$ and every $s \in \RR$, we also have $[H, sY] = -\lambda(sY)$; pick a lift $x(s) \in G$ with $q_i(x(s)) = \exp(sY)$ and set $x_t(s) := \tilde\gamma(\exp(tH))\, x(s)\, \tilde\gamma(\exp(-tH)) \in G$ ($t \ge 0$). Then $q_i(x_t(s)) = \exp(e^{-\lambda t} sY) \to e_{G_i}$ as $t \to +\infty$. Because $q_i : G \twoheadrightarrow G_i$ is proper (having compact kernel $K_i$), the net $\{x_t(s)\}_{t \ge 0}$ eventually lies in a compact subset of $G$ and therefore has a cluster point $k_0(s) \in K_i \subseteq K$ along a convergent subnet $(t_\iota) \to +\infty$. By Lemma~\ref{lem:levi-lift}, $\tilde\gamma(\widetilde{S}_1)$ commutes with $k_0(s) \in K$, so $x'(s) := k_0(s)^{-1} x(s)$ satisfies $q_i(x'(s)) = \exp(sY)$ and
+\[
+\tilde\gamma(\exp(t_\iota H))\, x'(s)\, \tilde\gamma(\exp(-t_\iota H)) = k_0(s)^{-1} x_{t_\iota}(s) \longrightarrow e_G,
+\]
+whence $x'(s) \in E_1 \subseteq M$ and thus $\exp(sY) \in q_i(M)$ for all $s \in \RR$. Because $M$ is closed and $K_i$ is compact, $M\cdot K_i = q_i^{-1}(q_i(M))$ is closed in $G$, so $q_i(M)$ is a closed subgroup of the Lie group $G_i$ containing $\{\exp(sY) : s \in \RR\}$, giving $Y \in \Lie(q_i(M))$. Since $M$ is invariant under conjugation by $\tilde\gamma(\widetilde{S}_1)$, $\Lie(q_i(M))$ is $\Ad(q_i(\tilde\gamma(\widetilde{S}_1)))$-invariant and hence contains $\mathfrak{s}_1$ and every nontrivial irreducible $\mathfrak{s}_1$-submodule of $\mathfrak{r}_{i,+}$, so $\mathfrak{n}_i \subseteq \Lie(q_i(M))$. Therefore $H_i \subseteq q_i(M)$, and closedness of $q_i(M)$ yields $N_i^* \subseteq \overline{H_i} \subseteq q_i(M)$, i.e., $N_0 \subseteq M\cdot K_i$ for every $i$. Since $M$ is closed and $\{K_i\}$ is a downward-directed family of compact subgroups with $\bigcap_i K_i = \{e_G\}$, compactness yields $N_0 \subseteq \bigcap_i (M\cdot K_i) = M \subseteq H_v$.
+\end{proof}
+
+\begin{proposition}[Theorem~\ref{thm:connected}, Case~1: property~\textup{(T)} Levi factor]\label{prop:case1}
+Suppose the non-compact simple Levi ideal $\mathfrak{s}_1$ of $L = G/K$ has Kazhdan's property~\textup{(T)} \textup{(}that is, $\rk_{\RR}(\mathfrak{s}_1) \ge 2$, $\mathfrak{s}_1 \cong \mathfrak{sp}(n,1)$ for $n \ge 2$, or $\mathfrak{s}_1 \cong \mathfrak{f}_{4(-20)}$\textup{)}. Then $B(G)$ is not operator Connes-amenable.
+\end{proposition}
+
+\begin{proof}
+By~\cite[Thm.~3.5.4]{BHV08}, the universal cover $\widetilde{S}_1$ has Kazhdan's property~(T) (even when $Z(\widetilde{S}_1)$ is infinite). Moreover, $\widetilde{S}_1$ is minimally almost periodic because every Lie algebra homomorphism $\mathfrak{s}_1 \to \mathfrak{u}(d)$ vanishes. Define
+\[
+\widetilde{F} := \bigl\{\pi \in \widehat{G} : \pi \circ \tilde\gamma \text{ has no nonzero } \widetilde{S}_1\text{-invariant vector}\bigr\} \subseteq \widehat{G}.
+\]
+\emph{Clopenness of $\widetilde{F}$.} If $\pi \in \overline{\widetilde{F}}$, then $\pi \prec \bigoplus_{\rho \in \widetilde{F}} \rho$, so $\pi \circ \tilde\gamma \prec \bigoplus_{\rho \in \widetilde{F}} (\rho \circ \tilde\gamma)$. Because $\widetilde{S}_1$ has property~(T) and no summand $\rho \circ \tilde\gamma$ has a nonzero invariant vector, $1_{\widetilde{S}_1} \not\prec \bigoplus_{\rho \in \widetilde{F}} (\rho \circ \tilde\gamma)$, forcing $\pi \in \widetilde{F}$. Thus $\widetilde{F}$ is Fell-closed in $\widehat{G}$. Conversely, if $\pi \in \widehat{G}\setminus \widetilde{F}$, Lemma~\ref{lem:mautner} gives a nonzero $N_0$-invariant vector in $\mathcal{H}_\pi$; because $N_0 \trianglelefteq G$ is normal and $\pi$ is irreducible, $\pi(N_0) = \{1\}$. Thus $\widehat{G}\setminus \widetilde{F} = \widehat{G/N_0}$ is also Fell-closed in $\widehat{G}$.
+
+\emph{Tensor-ideal property and $C^*$-direct sum.} For any $\pi \in \widetilde{F}$, $\pi \circ \tilde\gamma$ has no nonzero finite-dimensional subrepresentation (since $\widetilde{S}_1$ is minimally almost periodic and $\pi \circ \tilde\gamma$ has no nonzero invariant vector). For any $\sigma \in \Sigma_G$, $(\pi \otimes \sigma) \circ \tilde\gamma$ has no nonzero $\widetilde{S}_1$-invariant vector: any such vector gives a nonzero Hilbert--Schmidt intertwiner $T : \overline{\mathcal{H}_\sigma} \to \mathcal{H}_\pi$, whose compact positive operator $TT^* \neq 0$ commutes with $(\pi \circ \tilde\gamma)(\widetilde{S}_1)$ and hence yields a finite-dimensional subrepresentation of $\pi \circ \tilde\gamma$, impossible. Every $\rho \in \supp(\pi \otimes \sigma)$ satisfies $\rho \circ \tilde\gamma \prec (\pi \otimes \sigma) \circ \tilde\gamma$, whence $1_{\widetilde{S}_1} \not\prec \rho \circ \tilde\gamma$ by property~(T), so $\rho \in \widetilde{F}$. Thus $\widetilde{F}$ is a clopen tensor ideal in $\widehat{G}$.
+
+Set $J_1 := \bigcap_{\pi \in \widehat{G/N_0}} \ker(\pi)$ and $J_2 := \bigcap_{\pi \in \widetilde{F}} \ker(\pi)$ in $C^*(G)$. Then $J_1 \cap J_2 = \{0\}$, and the closed two-sided ideal $J_1 + J_2$ equals $C^*(G)$ (otherwise some primitive ideal $\ker\pi$, $\pi \in \widehat{G}$, would contain $J_1 + J_2$, forcing $\pi \in \overline{\widehat{G/N_0}} \cap \overline{\widetilde{F}} = \widehat{G/N_0} \cap \widetilde{F} = \emptyset$). Hence $C^*(G) = J_1 \oplus J_2$ with $J_2 \cong C^*(G/N_0)$, and by duality
+\[
+B(G) = I \oplus B(G/N_0), \qquad I := J_1^* = B_{\widetilde{F}}(G),
+\]
+where $I$ is a weak*-closed, weak*-complemented ideal of $B(G)$, nonzero because $N_0 \supseteq \tilde\gamma(\widetilde{S}_1) \neq \{e_G\}$ implies $\widehat{G/N_0} \subsetneq \widehat{G}$.
+
+\emph{Non-inner derivation.} Let $p_1 : B(G) \twoheadrightarrow I$ ($u + w \mapsto u$) and $p_2 : B(G) \twoheadrightarrow B(G/N_0)$ ($u + w \mapsto w$) be the weak*-continuous, completely contractive projections (adjoints of the inclusions $J_1, J_2 \hookrightarrow C^*(G)$). Equip the dual operator space $E := I = J_1^*$ with the normal dual operator $B(G)$-bimodule actions
+\[
+(u + w)\cdot x := (u + w)x, \qquad x\cdot (u + w) := xw \qquad \bigl(u \in I,\ w \in B(G/N_0),\ x \in I\bigr).
+\]
+Both actions are completely contractive and separately weak*-continuous because $p_2$ is a weak*-continuous complete contraction and multiplication in $B(G)$ is separately weak*-continuous. For any $u_1, u_2 \in I$ and $w_1, w_2 \in B(G/N_0)$, since $I$ is an ideal and $w_1 w_2 \in B(G/N_0)$,
+\[
+p_1\bigl((u_1 + w_1)(u_2 + w_2)\bigr) = u_1 u_2 + u_1 w_2 + w_1 u_2 = (u_1 + w_1)\cdot p_1(u_2 + w_2) + p_1(u_1 + w_1)\cdot (u_2 + w_2),
+\]
+so $\widetilde{D} := p_1 : B(G) \to E$ is a weak*-continuous, completely contractive derivation. If $\widetilde{D}$ were inner via some $x \in I$, then every $u \in I$ would satisfy $u = \widetilde{D}(u) = u\cdot x - x\cdot 0 = ux$. Since $I \neq \{0\}$, we have $x \neq 0$, and taking $u = x$ yields $x^2 = x$. Because $x \in B(G) \subseteq C(G)$ is a continuous $\{0,1\}$-valued function on the connected group $G$, $x = 1_G \in B(G/N_0)$, contradicting $I \cap B(G/N_0) = \{0\}$. Hence $B(G)$ is not operator Connes-amenable.
+\end{proof}
+
+\section{Connected groups with rank-one Levi factors}\label{sec:case2}
+
+If $G$ is a non-amenable connected locally compact group not covered by Proposition~\ref{prop:case1}, then by the classification of real simple Lie algebras the non-compact simple Levi ideal $\mathfrak{s}_1$ of $L = G/K$ is isomorphic to $\mathfrak{so}(n,1)$ ($n \ge 3$) or $\mathfrak{su}(n,1)$ ($n \ge 1$; recall $\mathfrak{so}(2,1) \cong \mathfrak{sl}_2(\RR) \cong \mathfrak{su}(1,1)$). Thus $\widetilde{S}_1$ belongs to one of two unified rank-one families:
+
+\begin{itemize}
+\item \textbf{Family~A ($\widetilde{S}_1 = \Spin(n,1)$, $n \ge 3$):} Maximal compact subgroup $\widetilde{K}_1 = K_0 = \Spin(n)$ (compact, simply connected), finite center $Z := Z(\widetilde{S}_1) = \{\pm 1\}$, and adjoint quotient $\dot{G} := \widetilde{S}_1/Z \cong \SO_0(n,1)$. Normalize $A = \{a_r = \exp(rH) : r \in \RR\}$ so that the simple positive restricted root satisfies $\beta_0(a_r) = e^r$ (multiplicity $n - 1$), with minimal parabolic $\widetilde{P} = \widetilde{M} A U$ where $\widetilde{M} := Z_{\widetilde{K}_1}(A) = \Spin(n - 1)$ (compact). Then $\rho = \frac{n-1}{2} \ge 1$, $2\rho = n - 1 \in \ZZ_{\ge 2}$, and the Haar density on $\widetilde{K}_1 A^+ \widetilde{K}_1 / Z$ is $(\sinh r)^{n-1}\,dr \asymp e^{2\rho r}\,dr$. We set $\omega_0 := \mathbf{1}_{K_0}$.
+
+\item \textbf{Family~B ($\widetilde{S}_1 = \widetilde{\SU}(n,1)$, $n \ge 1$, unifying $\widetilde{\SL}(2,\RR) \cong \widetilde{\SU}(1,1)$ at $n = 1$):} In $\SU(n,1)$ preserving $\diag(I_n, -1)$, the maximal compact subgroup is $K_{\SU} = \{\diag(u, (\det u)^{-1}) : u \in \Ugrp(n)\} \cong \Ugrp(n)$. Its universal cover is $\widetilde{K}_1 = K_0 \times \RR$ with $K_0 := \SU(n)$ compact ($K_0 = \{1\}$ for $n = 1$), covering $K_{\SU}$ via $(g,\theta) \mapsto \diag(e^{i\theta/n} g, e^{-i\theta})$ ($g \in \SU(n)$, $\theta \in \RR$), which at $n = 1$ reads $(1,\theta) \mapsto \diag(e^{i\theta}, e^{-i\theta}) \in \SU(1,1)$. An element $(g,\theta) \in \widetilde{K}_1$ lies in the center $Z := Z(\widetilde{S}_1)$ if and only if $e^{i\theta/n} g = e^{-i\theta} I_n$, i.e., $g = e^{-i\theta(n+1)/n} I_n \in Z(\SU(n))$ and $\theta \in \frac{2\pi}{n+1}\ZZ$. Hence, for all $n \ge 1$ uniformly, $Z = \langle z_0 \rangle \cong \ZZ \subset Z(K_0) \times \RR$ is generated by
+\[
+z_0 \;=\; \Bigl(e^{-2\pi i/n} I_n,\; \frac{2\pi}{n+1}\Bigr) \;\in\; Z(K_0) \times \RR
+\]
+(at $n = 1$, $z_0 = (1,\pi)$ maps to $-I_2 \in Z(\SU(1,1))$), with compact quotient $K_1 := \widetilde{K}_1/Z$ and adjoint quotient $\dot{G} := \widetilde{S}_1/Z \cong \PSU(n,1)$ (at $n = 1$, $\PSU(1,1) \cong \PSL(2,\RR)$). For each $\alpha \in \RR$, define the $1$-dimensional $\widetilde{K}_1$-character
+\[
+\omega_\alpha := \mathbf{1}_{K_0} \boxtimes \chi_\alpha, \qquad \omega_\alpha(g,\theta) := e^{i\alpha\theta} \qquad (g \in K_0,\ \theta \in \RR),
+\]
+which evaluates on $z_0$ uniformly for all $n \ge 1$ to $\omega_\alpha(z_0) = e^{\frac{2\pi i \alpha}{n+1}}$ (at $n = 1$, $e^{i\pi\alpha}$). Because $\alpha \mapsto e^{\frac{2\pi i \alpha}{n+1}}$ has period $n + 1 \ge 2$, its restriction to $(-\frac{1}{4}, \frac{1}{4})$ is a homeomorphism onto an open arc of $S^1 = \widehat{Z}$; hence any signed parameter $\alpha \in (-\frac{1}{4}, \frac{1}{4})$ is uniquely and continuously determined by the central character on $Z$.
+
+Normalize $A = \{a_r : r \in \RR\}$ as the $\SU(1,1)$-boost $\bigl(\begin{smallmatrix} \cosh r & \sinh r \\ \sinh r & \cosh r \end{smallmatrix}\bigr)$ in the $(n, n+1)$-block, so that the short positive root has $\beta_0(a_r) = e^r$ (multiplicity $2(n-1)$) and the long positive root has $2\beta_0(a_r) = e^{2r}$ (multiplicity $1$). Then $\rho = n \ge 1$, $2\rho = 2n \in \ZZ_{\ge 2}$, and the Haar density on $\widetilde{K}_1 A^+ \widetilde{K}_1 / Z$ is $(\sinh r)^{2n-1}\cosh r\,dr \asymp e^{2\rho r}\,dr$. The centralizer $\widetilde{M} := Z_{\widetilde{K}_1}(A) \subset \widetilde{K}_1$ is $\widetilde{M} = Z \cong \ZZ$ for $n = 1$, and for $n \ge 2$ the connected group
+\[
+\widetilde{M} = \Bigl\{\bigl(\diag(e^{i\theta\frac{n+1}{n(n-1)}} u_0,\, e^{-i\theta\frac{n+1}{n}}),\,\theta\bigr) : u_0 \in \SU(n-1),\ \theta \in \RR\Bigr\} \cong \SU(n-1) \times \RR
+\]
+(for $n = 2$, $\widetilde{M} \cong \RR$), containing $Z$ centrally.
+\end{itemize}
+
+In both families, $\rho \ge 1$ and $2\rho \in \ZZ_{\ge 2}$. We write $\Xi_{\dot{G}}$ for the Harish-Chandra spherical function on $\dot{G} = \widetilde{S}_1/Z$, satisfying $\Xi_{\dot{G}}(a_r) \le C_0(1 + r) e^{-\rho r}$ for all $r \ge 0$ (where $C_0 > 0$ depends only on $\dot{G}$). Whereas Proposition~\ref{prop:sl2r} used Bargmann's parameter $s \in (0,1]$ (with $s = 1$ at $1_G$), throughout this section we parameterize directly by the leading $A^+$-decay exponent $t \in [0,\delta)$ (with $t = 0$ at $1_{\widetilde{S}_1}$), so that tensor-product additivity reads simply $t_1 + t_2$.
+
+\subsection{The \texorpdfstring{$k$}{k}-th tensor-power ideal, Godement mod \texorpdfstring{$Z$}{Z}, and Cowling--Haagerup--Howe bound}\label{subsec:Fk}
+
+For any integer $k \ge 1$, set $\delta_k := \rho/k$ and define
+\[
+F_k(\widetilde{S}_1) := \bigl\{\tau \in \widehat{\widetilde{S}_1} : \tau^{\otimes k} \prec \lambda_{\widetilde{S}_1}\bigr\} \subseteq \widehat{\widetilde{S}_1}, \qquad
+\widetilde{F}_k := \bigl\{\pi \in \widehat{G} : (\pi \circ \tilde\gamma)^{\otimes k} \prec \lambda_{\widetilde{S}_1}\bigr\} \subseteq \widehat{G}.
+\]
+
+\begin{lemma}[Tensor-power ideal, Godement mod $Z$, and uniform Cowling--Haagerup--Howe bound]\label{lem:Fk}
+\leavevmode
+\begin{enumerate}
+\item[\textup{(1)}] For every $k \ge 1$, $F_k(\widetilde{S}_1) \subseteq \widehat{\widetilde{S}_1}$ and $\widetilde{F}_k \subseteq \widehat{G}$ are Fell-closed tensor ideals, so $B_{\widetilde{F}_k}(G) := (\bigcap_{\pi \in \widetilde{F}_k} \ker\pi)^\perp$ is a weak*-closed ideal of $B(G)$.
+\item[\textup{(2)}] \textup{(Godement mod $Z$)} Let $v \in B(\widetilde{S}_1)$ be a positive-definite function with central character $\chi$ on $Z$ \textup{(}$v(xz) = \chi(z) v(x)$ for $x \in \widetilde{S}_1, z \in Z$\textup{)} such that $|v| \in L^2(\dot{G})$. Then its GNS representation $\pi_v$ satisfies $\pi_v \prec \lambda_{\widetilde{S}_1}$.
+\item[\textup{(3)}] \textup{(Herz--Cowling--Haagerup--Howe uniform decay bound)} Let $\sigma \in \Sigma_{\widetilde{S}_1}$ satisfy $\sigma \prec \lambda_{\widetilde{S}_1}$ and have central character $\chi$ on $Z$. If $\eta \in \mathcal{H}_\sigma$ is a unit vector in a $d_W$-dimensional $\widetilde{K}_1$-invariant subspace $W \subseteq \mathcal{H}_\sigma$ \textup{(}not necessarily irreducible\textup{)}, then
+\[
+\bigl|\langle \sigma(g)\eta, \eta \rangle\bigr| \;\le\; d_W\,\Xi_{\dot{G}}(gZ) \qquad (\forall\, g \in \widetilde{S}_1),
+\]
+and in particular $|\langle \sigma(g)\eta, \eta \rangle| \le \Xi_{\dot{G}}(gZ)$ when $d_W = 1$. Consequently, for every $\tau \in F_k(\widetilde{S}_1)$ and every unit vector $\xi \in \mathcal{H}_\tau$ in a $1$-dimensional \textup{(}resp.\ $d$-dimensional\textup{)} $\widetilde{K}_1$-invariant subspace,
+\[
+\bigl|\langle \tau(g)\xi, \xi \rangle\bigr| \;\le\; \Xi_{\dot{G}}(gZ)^{1/k} \qquad \bigl(\text{resp.\ } \le d\,\Xi_{\dot{G}}(gZ)^{1/k}\bigr) \qquad (\forall\, g \in \widetilde{S}_1),
+\]
+and in particular $|\langle \tau(a_r)\xi, \xi \rangle| \le C_0^{1/k}(1 + r)^{1/k} e^{-\delta_k r}$ \textup{(}resp.\ $\le d\,C_0^{1/k}(1 + r)^{1/k} e^{-\delta_k r}$\textup{)} for all $r \ge 0$.
+\item[\textup{(4)}] \textup{(Membership threshold)} For $\tau \in \widehat{\widetilde{S}_1}$, if every $\widetilde{K}_1$-finite matrix coefficient of $\tau$ is $O(e^{-tr})$ with $t > \delta_k$, then $\tau \in F_k(\widetilde{S}_1)$; conversely, if $\tau$ has a nonzero $\widetilde{K}_1$-finite matrix coefficient decaying as $c\,e^{-tr} + o(e^{-tr})$ \textup{(}$c \neq 0$\textup{)} with $t < \delta_k$, then $\tau \notin F_k(\widetilde{S}_1)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Let $\pi \in \overline{\widetilde{F}_k} \subseteq \widehat{G}$ and fix a unit vector $\xi_0 \in \mathcal{H}_\pi$. Set $I := \bigcap_{\tau \in \widetilde{F}_k} \ker(\tau) \trianglelefteq C^*(G)$. Since $\ker(\pi) \supseteq I$, the pure state $\psi_0(c) := \langle \pi(c)\xi_0, \xi_0 \rangle$ vanishes on $I$ and defines a nonzero extreme point of the weak*-compact quasi-state space $Q(C^*(G)/I)$. Because $\bigoplus_{\tau \in \widetilde{F}_k} \tau$ is faithful on $C^*(G)/I$, every self-adjoint $x \in C^*(G)/I$ satisfies $\sup_{\psi \in P_{\widetilde{F}_k}\cup\{0\}} \psi(x) = \|x_+\| = \sup_{\phi \in Q(C^*(G)/I)} \phi(x)$, where $P_{\widetilde{F}_k} := \{\langle \tau(\cdot)\eta, \eta \rangle : \tau \in \widetilde{F}_k,\ \eta \in \mathcal{H}_\tau,\ \|\eta\| = 1\}$. By Hahn--Banach separation, $Q(C^*(G)/I) = \overline{\operatorname{co}}^{w^*}(P_{\widetilde{F}_k}\cup\{0\})$, so Milman's converse to the Krein--Milman theorem~\cite[Thm.~3.4.10]{Dix77} (see also~\cite[Thm.~F.2.5]{BHV08}) yields a net $(\pi_\iota)$ in $\widetilde{F}_k$ and unit vectors $\eta_\iota \in \mathcal{H}_{\pi_\iota}$ such that $\psi_\iota(c) := \langle \pi_\iota(c)\eta_\iota, \eta_\iota \rangle \to \psi_0(c)$ for every $c \in C^*(G)$.
+
+For any $f, h \in L^1(G)$ and $g \in G$, writing $(\lambda_g f)(x) := f(g^{-1}x)$, we have $\pi_\iota(h)^*\pi_\iota(g)\pi_\iota(f) = \pi_\iota(h^* * \lambda_g f)$, so
+\[
+\bigl\langle \pi_\iota(g)\,\pi_\iota(f)\eta_\iota,\, \pi_\iota(h)\eta_\iota \bigr\rangle = \psi_\iota(h^* * \lambda_g f), \qquad
+\bigl\langle \pi(g)\,\pi(f)\xi_0,\, \pi(h)\xi_0 \bigr\rangle = \psi_0(h^* * \lambda_g f).
+\]
+Because $g \mapsto h^* * \lambda_g f$ is norm-continuous from $G$ into $C^*(G)$, its image on any compact subset $C \subseteq G$ is norm-compact; since $\|\psi_\iota\| = \|\psi_0\| = 1$, pointwise convergence $\psi_\iota \to \psi_0$ is uniform on norm-compact subsets, so $\langle \pi_\iota(g)\pi_\iota(f)\eta_\iota, \pi_\iota(h)\eta_\iota \rangle \to \langle \pi(g)\pi(f)\xi_0, \pi(h)\xi_0 \rangle$ uniformly on compacta of $G$ simultaneously inside the same representation $\pi_\iota$.
+
+By irreducibility of $\pi$, $\mathcal{D}_0 := \pi(L^1(G))\xi_0$ is dense in $\mathcal{H}_\pi$, so its $k$-fold algebraic tensor product $\mathcal{D}_0^{\otimes_{\alg} k}$ is dense in $\mathcal{H}_\pi^{\otimes k}$. For any finite sum $w = \sum_{a=1}^M \xi_{a,1} \otimes \dots \otimes \xi_{a,k}$ with $\xi_{a,j} = \pi(f_{a,j})\xi_0$ ($f_{a,j} \in L^1(G)$), set $\eta_{\iota,a,j} := \pi_\iota(f_{a,j})\eta_\iota$ and $w_\iota := \sum_{a=1}^M \eta_{\iota,a,1} \otimes \dots \otimes \eta_{\iota,a,k} \in \mathcal{H}_{\pi_\iota}^{\otimes k}$. Because $\tilde\gamma : \widetilde{S}_1 \to G$ preserves compact sets and every factor is uniformly bounded by $\|f_{a,j}\|_1 \|f_{b,j}\|_1$,
+\[
+\bigl\langle (\pi_\iota \circ \tilde\gamma)^{\otimes k}(s)\, w_\iota, w_\iota \bigr\rangle
+= \sum_{a,b=1}^M \prod_{j=1}^k \bigl\langle \pi_\iota(\tilde\gamma(s))\eta_{\iota,a,j}, \eta_{\iota,b,j} \bigr\rangle
+\longrightarrow \bigl\langle (\pi \circ \tilde\gamma)^{\otimes k}(s)\, w, w \bigr\rangle
+\]
+uniformly on compacta of $\widetilde{S}_1$ (with no cross-terms between distinct $\pi_\iota$'s), and $\|w_\iota\|^2 \to \|w\|^2$ at $s = e_{\widetilde{S}_1}$. For every $f \in C_c(\widetilde{S}_1)$, integrating against $f^* * f$ and using $(\pi_\iota \circ \tilde\gamma)^{\otimes k} \prec \lambda_{\widetilde{S}_1}$ yields
+\[
+\bigl\|(\pi \circ \tilde\gamma)^{\otimes k}(f)w\bigr\|^2 = \lim_\iota \bigl\|(\pi_\iota \circ \tilde\gamma)^{\otimes k}(f) w_\iota\bigr\|^2 \le \lim_\iota \|\lambda_{\widetilde{S}_1}(f)\|^2 \|w_\iota\|^2 = \|\lambda_{\widetilde{S}_1}(f)\|^2 \|w\|^2.
+\]
+By density of $\mathcal{D}_0^{\otimes_{\alg} k}$ and $C_c(\widetilde{S}_1)$, $\|(\pi \circ \tilde\gamma)^{\otimes k}(c)\| \le \|\lambda_{\widetilde{S}_1}(c)\|$ for all $c \in C^*(\widetilde{S}_1)$, so $\pi \in \widetilde{F}_k$. Taking $G = \widetilde{S}_1$ and $\tilde\gamma = \id_{\widetilde{S}_1}$ shows that $F_k(\widetilde{S}_1)$ is Fell-closed.
+
+For the tensor-ideal property, if $\pi \in \widetilde{F}_k$ and $\sigma \in \Sigma_G$, then every $\tau \in \supp(\pi \otimes \sigma)$ satisfies $\tau \prec \pi \otimes \sigma$; pullback along $\tilde\gamma$ and $k$-th tensor powers preserve weak containment~\cite[Prop.~F.3.2]{BHV08}, so $(\tau \circ \tilde\gamma)^{\otimes k} \prec (\pi \circ \tilde\gamma)^{\otimes k} \otimes (\sigma \circ \tilde\gamma)^{\otimes k} \prec \lambda_{\widetilde{S}_1} \otimes (\sigma \circ \tilde\gamma)^{\otimes k} \sim \lambda_{\widetilde{S}_1}$ by Fell's absorption principle, giving $\tau \in \widetilde{F}_k$ (and identically for $F_k(\widetilde{S}_1)$). Lemma~\ref{lem:quotient}(1) shows that $B_{\widetilde{F}_k}(G)$ is a weak*-closed ideal of $B(G)$.
+
+(2) Define the Hilbert space
+\[
+\mathcal{H}_\chi := \Bigl\{u \in L^2_{\loc}(\widetilde{S}_1) : u(xz) = \overline{\chi(z)}\, u(x)\ (\forall\, z \in Z),\ \int_{\dot{G}} |u|^2\,d\dot{x} < \infty\Bigr\},
+\]
+with left-translation representation $(T_g^\chi u)(x) := u(g^{-1}x)$, which is unitarily equivalent to $\Ind_Z^{\widetilde{S}_1}(\chi)$. Because $Z$ is abelian (hence amenable), $\chi \prec \lambda_Z$, so $T^\chi \cong \Ind_Z^{\widetilde{S}_1}(\chi) \prec \Ind_Z^{\widetilde{S}_1}(\lambda_Z) = \lambda_{\widetilde{S}_1}$. Let $C_c(\dot{G}, \chi) \subseteq \mathcal{H}_\chi$ be the dense subspace of continuous functions $u$ with $u(xz) = \overline{\chi(z)}u(x)$ whose support is compact modulo $Z$. Every $u \in C_c(\dot{G},\chi)$ lifts to a function $\tilde{u} \in C_c(\widetilde{S}_1)$ via $u(x) = \sum_{z \in Z} \tilde{u}(xz)\chi(z)$ (using a compactly supported cutoff summing to $1$ on $Z$-orbits over $\supp(u)$). For $u \in C_c(\dot{G},\chi)$, define $(R_v u)(x) := \int_{\dot{G}} u(xy)v(y)\,d\dot{y}$. Since $u(xyz)v(yz) = u(xy)v(y)$, the integrand descends to $\dot{G}$, and Young's inequality on the unimodular group $\dot{G}$ gives $\|R_v u\|_2 \le \|u\|_1 \|v\|_2 < \infty$. Substituting $w = xy$ and unfolding $u$ via $\tilde{u} \in C_c(\widetilde{S}_1)$ yields
+\[
+\langle R_v u, u \rangle_{\mathcal{H}_\chi} = \iint_{\dot{G}\times\dot{G}} v(x^{-1}w) u(w) \overline{u(x)}\,d\dot{w}\,d\dot{x} = \iint_{\widetilde{S}_1\times\widetilde{S}_1} v(x^{-1}w)\tilde{u}(w)\overline{\tilde{u}(x)}\,dw\,dx \;\ge\; 0
+\]
+by positive-definiteness of $v$. Moreover, every $T_g^\chi$ preserves $C_c(\dot{G},\chi)$ and commutes with $R_v$, hence commutes strongly with the unique Friedrichs self-adjoint extension $\overline{R}_v \ge 0$ and with $S := \overline{R}_v^{1/2}$ ($C_c(\dot{G},\chi) \subseteq \operatorname{Dom}(S)$). Choosing a symmetric approximate identity $\{h_j\} \subset C_c^+(\widetilde{S}_1)$ ($\int h_j = 1$) and setting $u_j(x) := \sum_{z \in Z} h_j(xz)\chi(z) \in C_c(\dot{G},\chi)$ and $\psi_j := S u_j \in \mathcal{H}_\chi$, we get
+\[
+\langle T_g^\chi \psi_j, \psi_j \rangle_{\mathcal{H}_\chi} = \langle T_g^\chi R_v u_j, u_j \rangle_{\mathcal{H}_\chi} = \iint_{\dot{G}\times\dot{G}} v(x^{-1}gw) u_j(w)\overline{u_j(x)}\,d\dot{w}\,d\dot{x} \longrightarrow v(g)
+\]
+uniformly on compacta of $\widetilde{S}_1$. Hence $\pi_v \prec T^\chi \prec \lambda_{\widetilde{S}_1}$.
+
+(3) We prove the bound directly from the single positive-definite function $v(g) := \langle \sigma(g)\eta, \eta \rangle$ via Plancherel disintegration on the discrete abelian center $Z$ and a Schmidt decomposition on $W$. Decompose the $d_W$-dimensional $\widetilde{K}_1$-invariant subspace $W = \bigoplus_{\kappa} W_\kappa$ into pairwise non-isomorphic $\widetilde{K}_1$-isotypic components, where $W_\kappa \cong V_\kappa \otimes \CC^{m_\kappa}$ with $V_\kappa$ irreducible of dimension $d_\kappa$ and $\sum_\kappa m_\kappa d_\kappa = d_W$ (note every $V_\kappa$ has central character $\chi$ on $Z$). Write $\eta = \sum_\kappa \eta_\kappa$ with $\eta_\kappa \in W_\kappa$. By the singular-value (Schmidt) decomposition of $\eta_\kappa \in V_\kappa \otimes \CC^{m_\kappa}$, choose an orthonormal basis $\{e_1^{(\kappa)}, \dots, e_{d_\kappa}^{(\kappa)}\}$ of $V_\kappa$ so that $\eta_\kappa \in \operatorname{span}\{e_1^{(\kappa)}, \dots, e_{r_\kappa}^{(\kappa)}\} \otimes \CC^{m_\kappa}$, where $r_\kappa \le \min(d_\kappa, m_\kappa) \le m_\kappa$. Denote the matrix coefficients of $V_\kappa$ in this basis by $\omega_{li}^{(\kappa)}(k) = \langle V_\kappa(k) e_i^{(\kappa)}, e_l^{(\kappa)} \rangle$ ($\omega_{li}^{(\kappa)}(kz) = \chi(z)\omega_{li}^{(\kappa)}(k)$).
+
+Fix a relatively compact Borel fundamental section $\mathcal{F}_K \subset \widetilde{K}_1$ of $K_1 = \widetilde{K}_1/Z$ (meeting each $Z$-coset uniquely, with compact closure $\overline{\mathcal{F}_K} \subset \widetilde{K}_1$ and normalized Haar measure $dk$ transferred from $K_1$). The minimal $\widetilde{K}_1$-projections
+\[
+P_{ii}^{(\kappa)} := d_\kappa \int_{\mathcal{F}_K} \overline{\omega_{ii}^{(\kappa)}(k)}\,\sigma(k)\,dk \qquad (1 \le i \le r_\kappa)
+\]
+are pairwise orthogonal across all $(\kappa, i)$ by Schur orthogonality on $K_1$, and $P_\eta := \sum_\kappa \sum_{i=1}^{r_\kappa} P_{ii}^{(\kappa)}$ satisfies $P_\eta \eta = \eta$.
+
+Because $\sigma \prec \lambda_{\widetilde{S}_1}$, the function $v(g) = \langle \sigma(g)\eta, \eta \rangle$ is a uniform-on-compacts limit of finite sums $v_\iota(g) = \sum_j \langle \lambda_{\widetilde{S}_1}(g) f_{\iota,j}, f_{\iota,j} \rangle$ with $f_{\iota,j} \in C_c(\widetilde{S}_1)$ and $\sum_j \|f_{\iota,j}\|_2^2 \le 1$. By Plancherel on the discrete abelian group $Z$ (with normalized Haar measure $d\psi$ on compact $\widehat{Z}$), define $f_{\iota,j}^\psi(x) := \sum_{z \in Z} f_{\iota,j}(xz)\psi(z) \in \mathcal{H}_\psi$ and the finite measure $d\mu_\iota(\psi) := \sum_j \|f_{\iota,j}^\psi\|_{\mathcal{H}_\psi}^2 d\psi$ on $\widehat{Z}$ (with $\mu_\iota(\widehat{Z}) \le 1$). Then
+\[
+v_\iota(g) = \int_{\widehat{Z}} \sum_j \langle T_g^\psi f_{\iota,j}^\psi, f_{\iota,j}^\psi \rangle_{\mathcal{H}_\psi}\,d\psi.
+\]
+Evaluating at $g = z \in Z$ gives $\int_{\widehat{Z}} \psi(z)\,d\mu_\iota(\psi) = v_\iota(z) \to \chi(z)$, so $\mu_\iota \xrightarrow{w^*} \delta_\chi$ on $\widehat{Z}$. Because $\widetilde{K}_1 = K_0 \times \RR$ (or compact in Family~A), twisting all $V_\kappa$ simultaneously by the same $\RR$-character shift extends them continuously on a neighborhood $W_0 \ni \chi$ in $\widehat{Z}$ to pairwise non-isomorphic $d_\kappa$-dimensional irreducible representations $V_\kappa^\psi$ of $\widetilde{K}_1$ with $V_\kappa^\psi|_Z = \psi\cdot I_{d_\kappa}$ and matrix coefficients $\omega_{li}^{(\kappa),\psi}$. Let $h_\chi(k) := \sum_\kappa \sum_{i=1}^{r_\kappa} d_\kappa \omega_{ii}^{(\kappa)}(k)$ and $h_\psi(k) := \sum_\kappa \sum_{i=1}^{r_\kappa} d_\kappa \omega_{ii}^{(\kappa),\psi}(k)$. Given $\varepsilon > 0$, shrink $W_0 \ni \chi$ so that $|h_\psi(k) - h_\chi(k)| < \varepsilon$ for all $\psi \in W_0$ and $k \in \overline{\mathcal{F}_K}$.
+
+Averaging $v_\iota(k_1^{-1} g k_2)$ against $h_\chi(k_1)\overline{h_\chi(k_2)}$ over $\mathcal{F}_K \times \mathcal{F}_K$ converges to $\langle \sigma(g) P_\eta \eta, P_\eta \eta \rangle = v(g)$. On $\widehat{Z}\setminus W_0$, the averaged integral is bounded by $\|h_\chi\|_\infty^2 \mu_\iota(\widehat{Z}\setminus W_0) \to 0$. On $W_0$, replacing $h_\chi$ by $h_\psi$ introduces error $O(\varepsilon)$ uniformly in $\iota$, and produces the projection $P_\eta^\psi = \sum_{\kappa,i} P_{ii}^{(\kappa),\psi}$ on $\mathcal{H}_\psi$, where the $P_{ii}^{(\kappa),\psi}$ remain pairwise orthogonal because the $V_\kappa^\psi$ are pairwise non-isomorphic. Setting $w_{j,\kappa,i,l} := d_\kappa \int_{\mathcal{F}_K} \overline{\omega_{li}^{(\kappa),\psi}(k)}\,T_k^\psi f_{\iota,j}^\psi\,dk$ ($1 \le l \le d_\kappa$), Schur orthogonality on $K_1$ gives $\|w_{j,\kappa,i,l}\|_{\mathcal{H}_\psi} = \|w_{j,\kappa,i,i}\|_{\mathcal{H}_\psi} = \|P_{ii}^{(\kappa),\psi} f_{\iota,j}^\psi\|_{\mathcal{H}_\psi}$, and makes $\tilde{w}_{j,\kappa,i}(x) := (\sum_{l=1}^{d_\kappa} |w_{j,\kappa,i,l}(x)|^2)^{1/2} \in L^2(\dot{G})$ left-$K_1$-invariant with $\|\tilde{w}_{j,\kappa,i}\|_2^2 = d_\kappa \|P_{ii}^{(\kappa),\psi} f_{\iota,j}^\psi\|_{\mathcal{H}_\psi}^2$ and $|P_{ii}^{(\kappa),\psi} f_{\iota,j}^\psi(x)| \le \tilde{w}_{j,\kappa,i}(x)$. By Herz majorization and the Cowling--Haagerup--Howe Gelfand-pair bound $\|P_{K_1}\lambda_{\dot{G}}(gZ)P_{K_1}\| \le \Xi_{\dot{G}}(gZ)$~\cite[Thm.~1]{CHH88} on the finite-center group $\dot{G}$, for any $(\kappa,i)$ and $(\kappa',i')$,
+\[
+\bigl|\langle T_g^\psi P_{ii}^{(\kappa),\psi} f_{\iota,j}^\psi,\, P_{i'i'}^{(\kappa'),\psi} f_{\iota,j}^\psi \rangle_{\mathcal{H}_\psi}\bigr| \;\le\; \langle \lambda_{\dot{G}}(gZ)\tilde{w}_{j,\kappa,i},\, \tilde{w}_{j,\kappa',i'} \rangle_{L^2(\dot{G})} \;\le\; \Xi_{\dot{G}}(gZ)\,\|\tilde{w}_{j,\kappa,i}\|_2\,\|\tilde{w}_{j,\kappa',i'}\|_2.
+\]
+Summing over all $(\kappa,i)$ and $(\kappa',i')$ and applying Cauchy--Schwarz with orthogonality of $\{P_{ii}^{(\kappa),\psi}\}$ yields
+\begin{align*}
+\bigl|\langle T_g^\psi P_\eta^\psi f_{\iota,j}^\psi,\, P_\eta^\psi f_{\iota,j}^\psi \rangle_{\mathcal{H}_\psi}\bigr|
+&\;\le\; \Xi_{\dot{G}}(gZ)\Bigl(\sum_\kappa \sum_{i=1}^{r_\kappa} \sqrt{d_\kappa}\,\|P_{ii}^{(\kappa),\psi} f_{\iota,j}^\psi\|_{\mathcal{H}_\psi}\Bigr)^2 \\
+&\;\le\; \Bigl(\sum_\kappa r_\kappa d_\kappa\Bigr)\Xi_{\dot{G}}(gZ)\,\|P_\eta^\psi f_{\iota,j}^\psi\|_{\mathcal{H}_\psi}^2
+\;\le\; d_W\,\Xi_{\dot{G}}(gZ)\,\|f_{\iota,j}^\psi\|_{\mathcal{H}_\psi}^2,
+\end{align*}
+since $\sum_\kappa r_\kappa d_\kappa \le \sum_\kappa m_\kappa d_\kappa = d_W$. Integrating over $W_0$ and letting $\iota \to \infty$ and then $\varepsilon \to 0^+$ yields $|v(g)| \le d_W\,\Xi_{\dot{G}}(gZ)$. Applying this to $\sigma = \tau^{\otimes k} \prec \lambda_{\widetilde{S}_1}$ and $\eta = \xi^{\otimes k} \in V^{\otimes k}$ ($\dim V^{\otimes k} = d^k$) and taking $k$-th roots gives the stated bound for $\tau \in F_k(\widetilde{S}_1)$.
+
+(4) If every $\widetilde{K}_1$-finite matrix coefficient of $\tau$ is $O(e^{-tr})$ with $t > \delta_k = \rho/k$, then for every finite linear combination $w = \sum_a \xi_{a,1} \otimes \dots \otimes \xi_{a,k}$ of pure tensors of $\widetilde{K}_1$-finite vectors in $\mathcal{H}_\tau^{\otimes k}$, the positive-definite function $v_w(g) := \langle \tau^{\otimes k}(g)w, w \rangle$ has central character $\chi_\tau^k$ and satisfies $|v_w(a_r)| = O(e^{-ktr}) \in L^2(\dot{G})$ (since $2kt > 2\rho$). By Part~(2), $\pi_{v_w} \prec \lambda_{\widetilde{S}_1}$; by density of such $w$, $\tau^{\otimes k} \prec \lambda_{\widetilde{S}_1}$, so $\tau \in F_k(\widetilde{S}_1)$. Conversely, if $\tau$ has a $\widetilde{K}_1$-finite matrix coefficient $u(g) = \langle \tau(g)\xi_1, \xi_2 \rangle$ decaying as $u(a_r) = c\,e^{-tr} + o(e^{-tr})$ ($c \neq 0$) with $t < \delta_k$, then by polarization $u^k = \langle \tau^{\otimes k}(\cdot)\xi_1^{\otimes k}, \xi_2^{\otimes k} \rangle$ is a linear combination of four positive-definite matrix coefficients in finite-dimensional $\widetilde{K}_1$-subspaces; if $\tau \in F_k(\widetilde{S}_1)$, Part~(3) would force $|u(a_r)^k| = O((1 + r) e^{-\rho r})$, contradicting $|u(a_r)^k| \asymp e^{-ktr}$ with $kt < \rho$.
+\end{proof}
+
+\subsection{The slow-representation cone and exact tensor-product additivity}\label{subsec:additivity}
+
+For any integer $k \ge 4\rho + 2$, set $\delta := \delta_k = \rho/k < \frac{1}{4}$ (recall $\rho \ge 1$, so $\delta < \frac{1}{4} < 1 \le \rho$), $\Omega_k := \widehat{\widetilde{S}_1}\setminus F_k(\widetilde{S}_1)$, and define the parameter domain
+\[
+\mathcal{D}_k := \begin{cases}
+\{0\} \times [0,\delta) & \text{in Family~A } (\Spin(n,1),\ n \ge 3), \\
+\{(\alpha, t) \in \RR^2 : |\alpha| \le t < \delta\} & \text{in Family~B } (\widetilde{\SU}(n,1),\ n \ge 1).
+\end{cases}
+\]
+
+\begin{proposition}[Slow-representation classification, hypergeometric positivity, and Fell homeomorphism]\label{prop:slow-dual}
+Fix any integer $k \ge 4\rho + 2$ \textup{(}$\delta := \rho/k < \frac{1}{4}$\textup{)}.
+\begin{enumerate}
+\item[\textup{(1)}] \textup{(Exhaustive classification \& boundary inclusion)} Every $\tau \in \Omega_k = \widehat{\widetilde{S}_1}\setminus F_k(\widetilde{S}_1)$ has a $1$-dimensional $\omega_\alpha$-isotypic subspace \textup{(}with $\alpha = 0$ in Family~A, and signed $\alpha \in (-\delta,\delta)$ uniquely determined by $\chi_\tau(z_0) = e^{\frac{2\pi i \alpha}{n+1}}$ in Family~B\textup{)}. Moreover, $\Omega_k$ is in canonical bijection $\Phi : \mathcal{D}_k \xrightarrow{\sim} \Omega_k$, $(\alpha, t) \mapsto \sigma_{\alpha,t}$, consisting of:
+\begin{itemize}
+\item in Family~A: $1_{\widetilde{S}_1}$ at $(0,0)$ and the spherical complementary series $\mathcal{C}_t$ for $t \in (0,\delta)$;
+\item in Family~B: $1_{\widetilde{S}_1}$ at $(0,0)$, the quasi-spherical complementary series $\mathcal{C}_{\alpha,t}$ for $|\alpha| < t < \delta$, the scalar holomorphic Wallach representations $L(s)$ on the ray $(\alpha,t) = (-s, s)$ \textup{(}$0 < s < \delta$\textup{)}, and the scalar anti-holomorphic Wallach representations $\overline{L(s)}$ on the ray $(\alpha,t) = (+s, s)$ \textup{(}$0 < s < \delta$\textup{)}.
+\end{itemize}
+Every non-$K_0$-spherical irreducible unitary representation of $\widetilde{S}_1$ has leading $A^+$-exponent $t \ge 1 > \delta$ and lies in $F_k(\widetilde{S}_1)$; likewise, every boundary representation $\sigma_{\alpha,\delta}$ \textup{(}$|\alpha| \le \delta$\textup{)} lies in $F_k(\widetilde{S}_1)$.
+
+\item[\textup{(2)}] \textup{(Hypergeometric positivity)} For every $(\alpha, t)$ with $|\alpha| \le t \le \delta$ \textup{(}$\alpha = 0$ in Family~A\textup{)}, letting $e_{\alpha,t} \in \mathcal{H}_{\sigma_{\alpha,t}}$ be a unit vector in the $1$-dimensional $\omega_\alpha$-isotypic subspace, its spherical function $\phi_{\alpha,t}(g) := \langle \sigma_{\alpha,t}(g) e_{\alpha,t}, e_{\alpha,t} \rangle$ satisfies $\phi_{\alpha,t}(k_1 a_r k_2) = \omega_\alpha(k_1)\,\phi_{\alpha,t}(a_r)\,\omega_\alpha(k_2)$ \textup{(}$k_1, k_2 \in \widetilde{K}_1$\textup{)} and is given on $r \ge 0$ by
+\begin{align*}
+\phi_{0,t}(a_r) &= (\cosh r)^{-t}\,{}_2F_1\!\Bigl(\frac{t}{2},\,\frac{t+1}{2};\,\frac{n}{2};\,\tanh^2 r\Bigr) && \text{\textup{(Family~A: $\Spin(n,1)$, $n \ge 3$)}}, \\
+\phi_{\alpha,t}(a_r) &= (\cosh r)^{-t}\,{}_2F_1\!\Bigl(\frac{t-|\alpha|}{2},\,\frac{t+|\alpha|}{2};\,n;\,\tanh^2 r\Bigr) && \text{\textup{(Family~B: $\widetilde{\SU}(n,1)$, $n \ge 1$)}}.
+\end{align*}
+Every Taylor coefficient of the ${}_2F_1$ series is $\ge 0$ with constant term~$1$, so $\phi_{\alpha,t}(a_r) \ge (\cosh r)^{-t} \ge e^{-tr} > 0$ for all $r \ge 0$. By Gauss's summation formula \textup{(}$c - a - b = \rho - t > \frac{3}{4}$\textup{)},
+\[
+\phi_{\alpha,t}(a_r) = c(\alpha,t)\,e^{-tr} + O\!\bigl(e^{-(t+\gamma)r}\bigr), \qquad c(\alpha,t) > 0, \quad \gamma := \min(2,\, 2\rho - 2\delta) > 1 > \delta.
+\]
+
+\item[\textup{(3)}] \textup{(Relative Fell homeomorphism)} The bijection $\Phi : \mathcal{D}_k \xrightarrow{\sim} \Omega_k$ is a homeomorphism onto $\Omega_k = \widehat{\widetilde{S}_1}\setminus F_k(\widetilde{S}_1)$ with the relative Fell topology. In particular, $\Omega_k$ is Hausdorff, the map $(\alpha, t) : \Omega_k \to \mathcal{D}_k$ is Fell-continuous, and every net $\tau_m \in \widehat{\widetilde{S}_1}\setminus F_m(\widetilde{S}_1)$ converges to $1_{\widetilde{S}_1}$ as $m \to \infty$.
+\end{enumerate}
+\end{proposition}
+
+The full self-contained proof of Proposition~\ref{prop:slow-dual} (combining Langlands classification, Kraljevi\'c's $K$-type diagram for non-scalar representations of $\widetilde{\SU}(n,1)$, Pfaff's hypergeometric transformation, and Fell-topology convergence) is given in Appendix~\ref{app:slow-dual}. Figure~\ref{fig:cone} visualizes the Family~B slow-representation cone $\mathcal{D}_k$, additive tensor-product transport, and the exact hypergeometric decay separation from the $F_k$-ceiling.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small]
+
+\begin{scope}[shift={(-4.05, 0)}]
+  \node[font=\bfseries\footnotesize] at (0, 5.25) {(a) Slow-representation cone $\mathcal{D}_k$ ($\widetilde{\SU}(n,1)$)};
+  \begin{axis}[
+    width=6.9cm, height=5.7cm,
+    at={(-3.35cm, -0.35cm)},
+    xmin=-0.27, xmax=0.27, ymin=0.0, ymax=0.285,
+    xlabel={central character parameter $\alpha$},
+    ylabel={decay exponent $t$},
+    xtick={-0.2, -0.1, 0, 0.1, 0.2},
+    xticklabels={$-0.2$, $-0.1$, $0$, $0.1$, $0.2$},
+    ytick={0, 0.1, 0.2},
+    yticklabels={$0$, $0.1$, $0.2$},
+    tick label style={font=\scriptsize},
+    label style={font=\footnotesize},
+    axis lines=left,
+    axis on top,
+    clip=false,
+  ]
+    \addplot[draw=none, fill=OpenGrayLight] coordinates {(-0.27,0.20) (0.27,0.20) (0.27,0.28) (-0.27,0.28)} -- cycle;
+    \addplot[draw=none, fill=CurveBlueLight] coordinates {(0,0) (-0.20,0.20) (0.20,0.20)} -- cycle;
+    \draw[black!28, densely dotted] (axis cs:0, 0.0) -- (axis cs:0, 0.28);
+
+    \addplot[CurveBlue, very thick] coordinates {(0,0) (-0.20,0.20)};
+    \addplot[CurveBlue, very thick] coordinates {(0,0) (0.20,0.20)};
+
+    \addplot[ProvedRed, very thick, dashed] coordinates {(-0.27,0.20) (0.27,0.20)};
+    \node[font=\scriptsize\bfseries, text=ProvedRed, anchor=west] at (axis cs:0.04, 0.220) {$t = \delta \in F_k(\widetilde{S}_1)$};
+    \node[font=\scriptsize, text=OpenGray, anchor=west] at (axis cs:0.05, 0.256) {$F_k(\widetilde{S}_1)$ (excised)};
+
+    \addplot[only marks, mark=*, mark size=2.3pt, color=black] coordinates {(0,0)};
+    \node[font=\scriptsize\bfseries, anchor=south west] at (axis cs:0.036, 0.002) {$1_{\widetilde{S}_1}$};
+
+    \node[font=\scriptsize\bfseries, text=CurveBlue, rotate=-43] at (axis cs:-0.175, 0.092) {Wallach $L(s)$};
+    \node[font=\scriptsize\bfseries, text=CurveBlue, rotate=43] at (axis cs:0.175, 0.092) {Wallach $\overline{L(s)}$};
+
+    \addplot[only marks, mark=*, mark size=2.0pt, color=ProvedGreen] coordinates {(-0.005,0.095) (0.035,0.155)};
+    \draw[->, ProvedGreen, very thick] (axis cs:-0.005,0.095) -- (axis cs:0.035,0.155);
+    \node[font=\fontsize{6.0}{6.8}\selectfont\bfseries, text=ProvedGreen, anchor=south] at (axis cs:0.045, 0.162) {$(\alpha_1\!+\!\alpha_2, t_1\!+\!t_2)$};
+    \node[font=\fontsize{6.0}{6.8}\selectfont, text=ProvedGreen, anchor=north] at (axis cs:0.000, 0.084) {$(\alpha_1,t_1)$};
+
+    \addplot[only marks, mark=*, mark size=2.0pt, color=ProvedRed] coordinates {(-0.06,0.11) (-0.10,0.23)};
+    \draw[->, ProvedRed, very thick] (axis cs:-0.06,0.11) -- (axis cs:-0.10,0.23);
+    \node[font=\fontsize{6.2}{7.0}\selectfont\bfseries, text=ProvedRed, anchor=south] at (axis cs:-0.140, 0.236) {$t_1\!+\!t_2 \ge \delta \Rightarrow 0$};
+  \end{axis}
+\end{scope}
+
+\begin{scope}[shift={(4.00, 0)}]
+  \node[font=\bfseries\footnotesize] at (0, 5.25) {(b) Exact spherical decay ($\widetilde{\SU}(2,1)$, $k = 10$, $\delta = 0.20$)};
+  \begin{axis}[
+    width=7.0cm, height=5.7cm,
+    at={(-3.50cm, -0.35cm)},
+    xmin=0, xmax=12.2, ymin=-2.12, ymax=0.12,
+    xlabel={Cartan radius $r$},
+    ylabel={$\ln \phi_{\alpha,t}(a_r)$},
+    xtick={0, 2, 4, 6, 8, 10, 12},
+    ytick={0, -0.5, -1.0, -1.5, -2.0},
+    tick label style={font=\scriptsize},
+    label style={font=\footnotesize},
+    axis lines=left,
+    grid=major,
+    grid style={black!8},
+    clip=false,
+  ]
+    \addplot[draw=none, fill=PriorRed!45] coordinates {
+      (0.0,0.0000) (0.5,-0.0123) (1.0,-0.0465) (1.5,-0.0975) (2.0,-0.1602) (3.0,-0.3079)
+      (4.0,-0.4724) (5.0,-0.6460) (6.0,-0.8252) (7.0,-1.0079) (8.0,-1.1932) (9.0,-1.3803)
+      (10.0,-1.5690) (11.0,-1.7588) (12.0,-1.9495) (12.0,-2.12) (0.0,-2.12)
+    } -- cycle;
+
+    \addplot[ProvedGreen, very thick] coordinates {
+      (0.0,0.0000) (0.5,-0.0071) (1.0,-0.0257) (1.5,-0.0509) (2.0,-0.0790) (3.0,-0.1380)
+      (4.0,-0.1978) (5.0,-0.2578) (6.0,-0.3178) (7.0,-0.3778) (8.0,-0.4378) (9.0,-0.4978)
+      (10.0,-0.5578) (11.0,-0.6178) (12.0,-0.6778)
+    };
+    \node[font=\scriptsize\bfseries, text=ProvedGreen, anchor=west] at (axis cs:6.8, -0.25) {$\phi_{0,\,0.06}$ (slope $-0.06$)};
+
+    \addplot[CurveBlue, very thick] coordinates {
+      (0.0,0.0000) (0.5,-0.0163) (1.0,-0.0592) (1.5,-0.1175) (2.0,-0.1828) (3.0,-0.3203)
+      (4.0,-0.4600) (5.0,-0.5999) (6.0,-0.7399) (7.0,-0.8799) (8.0,-1.0199) (9.0,-1.1599)
+      (10.0,-1.2999) (11.0,-1.4399) (12.0,-1.5799)
+    };
+    \node[font=\fontsize{6.3}{7.2}\selectfont\bfseries, text=CurveBlue, align=left, anchor=west] at (axis cs:7.9, -0.78) {$\phi_{0.04,\,0.14}(a_r)$\\$\ge (\cosh r)^{-0.14}$};
+
+    \addplot[CurveBlue!80, densely dotted, thick] coordinates {
+      (0.0,0.0000) (2.0,-0.2800) (4.0,-0.5600) (6.0,-0.8400) (8.0,-1.1200) (10.0,-1.4000) (12.0,-1.6800)
+    };
+    \node[font=\fontsize{6.2}{7.0}\selectfont, text=CurveBlue!85!black, anchor=west] at (axis cs:0.7, -1.26) {lower bound $e^{-0.14 r}$};
+    \draw[->, CurveBlue!85, thin] (axis cs:2.1, -1.17) -- (axis cs:3.0, -0.45);
+
+    \addplot[ProvedRed, very thick, dashed] coordinates {
+      (0.0,0.0000) (0.5,-0.0123) (1.0,-0.0465) (1.5,-0.0975) (2.0,-0.1602) (3.0,-0.3079)
+      (4.0,-0.4724) (5.0,-0.6460) (6.0,-0.8252) (7.0,-1.0079) (8.0,-1.1932) (9.0,-1.3803)
+      (10.0,-1.5690) (11.0,-1.7588) (12.0,-1.9495)
+    };
+    \node[font=\scriptsize\bfseries, text=ProvedRed, anchor=east] at (axis cs:11.6, -1.96) {$F_{10}$-ceiling $\Xi_{\dot{G}}^{1/10}$ (slope $-0.20$)};
+  \end{axis}
+\end{scope}
+
+\end{tikzpicture}
+\caption{Geometry and decay of the slow unitary dual in Family~B ($\widetilde{\SU}(n,1)$, illustrated for $n = 2$, $\rho = 2$, $k = 10$, $\delta = 0.20$). \textbf{(a)} The slow-representation cone $\mathcal{D}_k = \{(\alpha,t) : |\alpha| \le t < \delta\}$ is bounded by the Wallach rays $L(s)$ and $\overline{L(s)}$ and capped by $t = \delta \in F_k(\widetilde{S}_1)$; under tensor products (Proposition~\ref{prop:additivity}), parameters add as $(\alpha_1+\alpha_2, t_1+t_2)$, either landing at a unique slow point (green arrow) or crossing into the excised ideal $F_k$ (red arrow). \textbf{(b)} Exact hypergeometric spherical functions $\phi_{\alpha,t}(a_r)$ (Proposition~\ref{prop:slow-dual}(2)) stay strictly positive above $e^{-tr}$ and separate exponentially above the uniform $F_{10}$-ceiling $\Xi_{\dot{G}}(a_r)^{1/10}$ (Lemma~\ref{lem:Fk}(3)).}
+\label{fig:cone}
+\end{figure}
+
+\begin{proposition}[Exact tensor-product additivity modulo $F_k(\widetilde{S}_1)$]\label{prop:additivity}
+Fix any integer $k \ge 4\rho + 2$ \textup{(}$\delta := \rho/k < \frac{1}{4}$\textup{)}, and let $\sigma_1 = \sigma_{\alpha_1, t_1}$ and $\sigma_2 = \sigma_{\alpha_2, t_2}$ lie in $\Omega_k = \widehat{\widetilde{S}_1}\setminus F_k(\widetilde{S}_1)$ \textup{(}$t_1, t_2 \in [0,\delta)$\textup{)}. Set $\alpha := \alpha_1 + \alpha_2$ \textup{(}$\alpha = 0$ in Family~A\textup{)}.
+\begin{itemize}
+\item If $t_1 + t_2 \ge \delta$, then $\supp(\sigma_1 \otimes \sigma_2) \subseteq F_k(\widetilde{S}_1)$.
+\item If $t_1 + t_2 < \delta$, then $\supp(\sigma_1 \otimes \sigma_2) \setminus F_k(\widetilde{S}_1) \subseteq \{\sigma_{\alpha, t_1 + t_2}\}$; in particular, every $\tau \in \supp(\sigma_1 \otimes \sigma_2) \setminus F_k(\widetilde{S}_1)$ satisfies $t(\tau) = t_1 + t_2$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+If $t_1 = 0$ or $t_2 = 0$, the claim is trivial. Assume $0 < t_1, t_2 < \delta < \frac{1}{4}$. Every $\tau \in \supp(\sigma_1 \otimes \sigma_2)$ has central character $\chi_{\sigma_1}\chi_{\sigma_2}$ on $Z$ (trivial in Family~A; $e^{\frac{2\pi i \alpha}{n+1}}$ on $z_0$ in Family~B), with $|\alpha| \le |\alpha_1| + |\alpha_2| \le t_1 + t_2 < 2\delta < \frac{1}{2}$. If $|\alpha| \ge \delta$, then automatically $t_1 + t_2 \ge \delta$, and because $\delta \le |\alpha| < \frac{1}{2} < n + 1 - \delta$, the central character $e^{\frac{2\pi i \alpha}{n+1}}$ does not lie in $\{e^{\frac{2\pi i \alpha'}{n+1}} : |\alpha'| < \delta\}$; by Proposition~\ref{prop:slow-dual}(1), no $\tau \in \Omega_k$ carries this central character, so $\supp(\sigma_1 \otimes \sigma_2) \subseteq F_k(\widetilde{S}_1)$.
+
+Assume now $|\alpha| < \delta$. Because $\sigma_1 \otimes \sigma_2$ has fixed central character $\chi_\alpha$ on $Z$, the integral $P_\alpha := \int_{\mathcal{F}_K} \overline{\omega_\alpha(k)}\,(\sigma_1 \otimes \sigma_2)(k)\,dk$ (over a relatively compact Borel fundamental section $\mathcal{F}_K \subset \widetilde{K}_1$ of $K_1 = \widetilde{K}_1/Z$) is the orthogonal projection onto the $\omega_\alpha$-isotypic subspace $P_\alpha(\mathcal{H}_{\sigma_1}\otimes_2 \mathcal{H}_{\sigma_2})$ (writing $\otimes_2$ for the Hilbert-space tensor product) and belongs to $(\sigma_1 \otimes \sigma_2)(\widetilde{S}_1)''$. Let $(\mathcal{H}_{\sigma_j})_{\widetilde{K}_1\text{-fin}}$ be the dense subspace of $\widetilde{K}_1$-finite vectors ($j = 1, 2$), and set
+\[
+\mathcal{W} := \operatorname{span}\bigl\{P_\alpha(\xi_1 \otimes \xi_2) : \xi_1 \in (\mathcal{H}_{\sigma_1})_{\widetilde{K}_1\text{-fin}},\ \xi_2 \in (\mathcal{H}_{\sigma_2})_{\widetilde{K}_1\text{-fin}}\bigr\} \subseteq P_\alpha(\mathcal{H}_{\sigma_1}\otimes_2 \mathcal{H}_{\sigma_2}).
+\]
+Every $w \in \mathcal{W}$ is a finite linear combination of pure tensors of $\widetilde{K}_1$-finite vectors (since $P_\alpha$ preserves finite-dimensional $\widetilde{K}_1$-subspaces). Each $\sigma_j = J(\sigma_{\alpha_j}^{\sph}, \rho - t_j)$---the irreducible Langlands quotient of the scalar spherical principal series induced from $\sigma_{\alpha_j}^{\sph} := \omega_{\alpha_j}|_{\widetilde{M}}$ (see Appendix~\ref{app:slow-dual}, Steps~1 and~3(a))---has $\mathfrak{a}$-exponents in $\{t_j, 2\rho - t_j\}$; by the Casselman--Mili\v{c}i\'c Frobenius-series expansion~\cite[Thm.~5.2]{CM82} (whose regular-singular-point ODE on $A^+$ depends only on admissibility and $\mathcal{Z}(\mathfrak{g})$-finiteness of the $(\mathfrak{g},\widetilde{K}_1)$-module, and thus applies to infinite-center covers $\widetilde{\SU}(n,1)$ as well), every $\widetilde{K}_1$-finite matrix coefficient of $\sigma_j$ expands on $A^+$ with exponents in $(t_j + \ZZ_{\ge 0}) \cup (2\rho - t_j + \ZZ_{\ge 0})$. Because $2\rho \in \ZZ_{\ge 2}$ and $0 < 2t_j < \frac{1}{2}$ force $2\rho - 2t_j \notin \ZZ$, these two progressions are disjoint (so no logarithmic terms arise), and every exponent strictly exceeding $t_j$ is at least $\min(t_j + 1, 2\rho - t_j) = t_j + 1$ (since $2\rho - 2t_j > \frac{3}{2} > 1$). Multiplying matrix coefficients yields, for every $w \in \mathcal{W}$,
+\[
+\psi_w(a_r) := \langle (\sigma_1 \otimes \sigma_2)(a_r) w, w \rangle = C_w\, e^{-(t_1 + t_2)r} + O\!\bigl(e^{-(t_1 + t_2 + 1)r}\bigr).
+\]
+
+Let $\sigma_1 \otimes \sigma_2 = \int_{\widehat{\widetilde{S}_1}}^\oplus \sigma^{\oplus m(\sigma)}\,d\mu(\sigma)$ be the canonical central disintegration of the separable type~I representation $\sigma_1 \otimes \sigma_2$, where $\mu$ is a finite positive Borel measure concentrated on $\Omega_k(\alpha) \cup F_k(\widetilde{S}_1)$ ($\Omega_k(\alpha) := \{\sigma_{\alpha,t} : t \in [|\alpha|, \delta)\}$). For any $w \in \mathcal{W}$, set $d\nu_w(\sigma) := \|w_\sigma\|^2\,d\mu(\sigma) \ge 0$, so that
+\[
+\psi_w(a_r) = \int_{[|\alpha|, \delta)} \phi_{\alpha,t}(a_r)\,d\nu_w(t) + \int_{F_k(\widetilde{S}_1)} \phi_{\alpha,\sigma,w}(a_r)\,d\nu_w(\sigma),
+\]
+where $\phi_{\alpha,\sigma,w}(a_r) := \langle \sigma^{\oplus m(\sigma)}(a_r)\hat{w}_\sigma, \hat{w}_\sigma \rangle$ ($\hat{w}_\sigma := w_\sigma/\|w_\sigma\|$) is a unit-vector matrix coefficient in the $1$-dimensional $\widetilde{K}_1$-type $\omega_\alpha$ (as $P_\alpha \in (\sigma_1\otimes\sigma_2)(\widetilde{S}_1)''$ commutes with the central disintegration). By Lemma~\ref{lem:Fk}(3) (constant-$1$ bound on $1$-dimensional $\widetilde{K}_1$-types), every $\sigma \in F_k(\widetilde{S}_1)$ obeys $|\phi_{\alpha,\sigma,w}(a_r)| \le \Xi_{\dot{G}}(a_r)^{1/k} \le C_0^{1/k}(1 + r)^{1/k} e^{-\delta r}$, so the second integral is uniformly $O((1 + r)^{1/k} e^{-\delta r})$.
+
+Set $E := \emptyset$ if $t_1 + t_2 \ge \delta$, and $E := \{\sigma_{\alpha, t_1+t_2}\} \subset \Omega_k$ if $t_1 + t_2 < \delta$. We show $\nu_w(\Omega_k \setminus E) = 0$ for every $w \in \mathcal{W}$:
+\begin{itemize}
+\item \emph{Case $t_1 + t_2 \ge \delta$ \textup{(}including $t_1 + t_2 = \delta$\textup{)}:} Both $\psi_w(a_r) = O(e^{-\delta r})$ and the $F_k$-integral $= O((1 + r)^{1/k} e^{-\delta r})$ give $\int_{[|\alpha|,\delta)} \phi_{\alpha,t}(a_r)\,d\nu_w(t) = O((1 + r)^{1/k} e^{-\delta r})$. If $\nu_w([|\alpha|,\delta)) > 0$, choose $\varepsilon > 0$ with $\nu_w([|\alpha|,\delta-\varepsilon]) > 0$; Proposition~\ref{prop:slow-dual}(2) ($\phi_{\alpha,t}(a_r) \ge e^{-tr} > 0$) gives
+\[
+\int_{[|\alpha|,\delta)} \phi_{\alpha,t}(a_r)\,d\nu_w(t) \;\ge\; \nu_w([|\alpha|,\delta-\varepsilon])\,e^{-(\delta-\varepsilon)r},
+\]
+contradicting $O((1 + r)^{1/k} e^{-\delta r})$ as $r \to +\infty$. Thus $\nu_w(\Omega_k) = 0$.
+\item \emph{Case $t_1 + t_2 < \delta$:} First, if $\nu_w([|\alpha|, t_1 + t_2)) > 0$, choosing $\varepsilon > 0$ with $\nu_w([|\alpha|, t_1 + t_2 - \varepsilon]) > 0$ contradicts $\psi_w(a_r) - O((1 + r)^{1/k} e^{-\delta r}) = O(e^{-(t_1+t_2)r})$ by positivity $\phi_{\alpha,t}(a_r) \ge e^{-tr}$. Hence $\nu_w([|\alpha|, t_1+t_2)) = 0$. Next, divide $\psi_w(a_r) = \int_{[t_1+t_2,\delta)} \phi_{\alpha,t}(a_r)\,d\nu_w(t) + O((1 + r)^{1/k} e^{-\delta r})$ by $e^{-(t_1+t_2)r}$ and let $r \to +\infty$. Because $t_1 + t_2 < \delta$, the $F_k$-remainder vanishes. On $[t_1+t_2, \delta)$, $(\cosh r)^{-t} e^{(t_1+t_2)r} \le 2^\delta$, while the ${}_2F_1$ factor is uniformly bounded by ${}_2F_1(\frac{\delta}{2}, \frac{\delta+1}{2}; \frac{n}{2}; 1) < \infty$ in Family~A ($\frac{n}{2} - \delta - \frac{1}{2} > \frac{3}{4}$) and by ${}_2F_1(\frac{\delta}{2}, \delta; n; 1) < \infty$ in Family~B ($n - \frac{3}{2}\delta \ge \frac{5}{8} > 0$). By dominated convergence, $C_w = c(\alpha, t_1+t_2)\,\nu_w(\{t_1+t_2\})$, so $a_0 := \nu_w(\{t_1+t_2\}) = C_w/c(\alpha, t_1+t_2)$. Subtracting the single atom $a_0\phi_{\alpha, t_1+t_2}(a_r)$ leaves
+\[
+\int_{(t_1+t_2,\delta)} \phi_{\alpha,t}(a_r)\,d\nu_w(t) = \psi_w(a_r) - a_0\phi_{\alpha,t_1+t_2}(a_r) - \int_{F_k} \phi_{\alpha,\sigma,w}(a_r)\,d\nu_w(\sigma) = O\bigl((1 + r)^{1/k} e^{-\delta r}\bigr)
+\]
+(as $t_1 + t_2 + 1 > \delta$ and $t_1 + t_2 + \gamma > \delta$). Strict positivity $\phi_{\alpha,t}(a_r) \ge e^{-tr} > 0$ repeats the $\varepsilon$-contradiction, forcing $\nu_w((t_1+t_2,\delta)) = 0$. Thus $\nu_w(\Omega_k \setminus E) = 0$.
+\end{itemize}
+
+\emph{Weak-support closure.} Since $\mathcal{H}_{\sigma_1}\otimes_2 \mathcal{H}_{\sigma_2}$ is separable, fix a countable dense subset $\{w_m\}_{m=1}^\infty \subseteq \mathcal{W}$ of $P_\alpha(\mathcal{H}_{\sigma_1}\otimes_2 \mathcal{H}_{\sigma_2})$. Taking the countable union of null sets from $\int_{\Omega_k\setminus E} \|(w_m)_\sigma\|^2\,d\mu(\sigma) = 0$ yields $(w_m)_\sigma = 0$ for all $m \ge 1$ and $\mu$-a.e.\ $\sigma \in \Omega_k\setminus E$. Because $P_\alpha$ commutes with the disintegration, $\{(w_m)_\sigma\}$ is dense in $(P_\alpha\mathcal{H}_\sigma)^{\oplus m(\sigma)}$ for $\mu$-a.e.\ $\sigma$, forcing $P_\alpha\mathcal{H}_\sigma = \{0\}$ for $\mu$-a.e.\ $\sigma \in \Omega_k\setminus E$. Yet $\mu$-a.e.\ $\sigma \in \Omega_k$ has central character $\chi_\alpha$ and hence satisfies $P_\alpha\mathcal{H}_\sigma \neq \{0\}$ by Proposition~\ref{prop:slow-dual}(1). Therefore $\mu(\Omega_k\setminus E) = 0$.
+
+Finally, because $\Omega_k$ is Hausdorff in the relative Fell topology (Proposition~\ref{prop:slow-dual}(3)), the finite set $E \subseteq \Omega_k$ is relatively closed in $\Omega_k$, so $\Omega_k \setminus E$ is open in the open set $\Omega_k = \widehat{\widetilde{S}_1}\setminus F_k(\widetilde{S}_1)$, making $E \cup F_k(\widetilde{S}_1)$ Fell-closed in $\widehat{\widetilde{S}_1}$. Every $x \in \bigcap_{\sigma \in E \cup F_k(\widetilde{S}_1)} \ker(\sigma)$ vanishes $\mu$-a.e.\ and hence satisfies $(\sigma_1 \otimes \sigma_2)(x) = 0$, giving $\sigma_1 \otimes \sigma_2 \prec \bigoplus_{\sigma \in E \cup F_k(\widetilde{S}_1)} \sigma$ and therefore $\supp(\sigma_1 \otimes \sigma_2) \subseteq E \cup F_k(\widetilde{S}_1)$.
+\end{proof}
+
+\subsection{Uniform radical spectral gap, CCR factor descent, and proof of Theorem~\ref{thm:connected}}\label{subsec:descent}
+
+Define the closed normal radical-commutator subgroup of $G$:
+\[
+N_G := \overline{\langle\langle [\tilde\gamma(\widetilde{S}_1),\; \pi_K^{-1}(R)] \rangle\rangle} \trianglelefteq G.
+\]
+The next result isolates a uniform Fell neighborhood of $1_{\widetilde{S}_1}$ away from every irreducible representation of $G$ that acts nontrivially on $N_G$; its full proof (via Furstenberg's lemma, a $6$-line Weil metaplectic decay bound $\omega_{\Weil}^{\otimes 3} \prec \lambda_{\widetilde{\SL}(2,\RR)}$, and nilpotent induction) is given in Appendix~\ref{app:spectral-gap}.
+
+\begin{proposition}[Uniform $\widetilde{S}_1$-spectral gap on non-central radical representations]\label{prop:spectral-gap}
+There exists an open Fell neighborhood $U_0 \subseteq \widehat{\widetilde{S}_1}$ of $1_{\widetilde{S}_1}$ such that for every $\pi \in \widehat{G}$ with $\pi(N_G) \neq \{1\}$, we have $\supp(\pi \circ \tilde\gamma) \cap U_0 = \emptyset$. Consequently, there exists an integer $k_0 = k_0(G) \ge 4\rho + 1$ such that for every $k \ge k_0 + 1$, every $\pi \in \widehat{G} \setminus \widetilde{F}_k$ satisfies $\pi(N_G) = \{1\}$.
+\end{proposition}
+
+\begin{proposition}[Theorem~\ref{thm:connected}, Case~2: rank-one Levi factors]\label{prop:case2}
+Let $G$ be a non-amenable connected locally compact group whose Lie quotient $L = G/K$ has a non-compact simple Levi factor locally isomorphic to $\SO_0(n,1)$ \textup{(}$n \ge 3$\textup{)} or $\SU(n,1)$ \textup{(}$n \ge 1$\textup{)}. Then $B(G)$ is not operator Connes-amenable.
+\end{proposition}
+
+\begin{proof}
+Fix $k := k_0(G) + 1 \ge 4\rho + 2$ ($\delta := \rho/k < \frac{1}{4}$) as in Propositions~\ref{prop:slow-dual}, \ref{prop:additivity}, and~\ref{prop:spectral-gap}, set $J_k := \bigcap_{\pi \in \widetilde{F}_k} \ker(\pi) \trianglelefteq C^*(G)$, and form $Q_k := B(G)/B_{\widetilde{F}_k}(G) \cong J_k^*$. By Lemma~\ref{lem:quotient}, it suffices to construct a nonzero, weak*-continuous, completely bounded derivation $D : Q_k \to Q_k$.
+
+\emph{Step~1 (Commutation in $G$ and CCR factor descent with no type~I assumption on $G$).}
+Let $S' \subseteq L$ be the analytic subgroup corresponding to $\mathfrak{s}'$ (the remaining Levi factors of $L$, commuting with $\gamma_L(\widetilde{S}_1)$ in $L$). We claim that $\tilde\gamma(\widetilde{S}_1)$ commutes elementwise with $\pi_K^{-1}(S')$ already in $G$: for any $g \in \pi_K^{-1}(S')$, the map $\psi_g(x) := \tilde\gamma(x) g \tilde\gamma(x)^{-1} g^{-1}$ takes values in $K$ for all $x \in \widetilde{S}_1$; because $\tilde\gamma(\widetilde{S}_1)$ centralizes $K$ elementwise (Lemma~\ref{lem:levi-lift}),
+\[
+\psi_g(xy) = \tilde\gamma(x)\psi_g(y)\tilde\gamma(x)^{-1}\psi_g(x) = \psi_g(y)\psi_g(x),
+\]
+so $x \mapsto \psi_g(x)^{-1}$ is a continuous homomorphism from the connected non-compact simple Lie group $\widetilde{S}_1$ into the compact group $K = \varprojlim_i \overline{K}_i$, hence trivial (each compact Lie quotient $\overline{K}_i$ receives only the trivial homomorphism from $\widetilde{S}_1$).
+
+Now take any $\pi \in \widehat{G}\setminus \widetilde{F}_k$. By Proposition~\ref{prop:spectral-gap}, $\pi(N_G) = \{1\}$. Because $G = \pi_K^{-1}(R)\cdot \pi_K^{-1}(S')\cdot \tilde\gamma(\widetilde{S}_1)$, and $\tilde\gamma(\widetilde{S}_1)$ commutes with $\pi_K^{-1}(S')$ in $G$ and with $\pi_K^{-1}(R)$ modulo $N_G$, the group $\pi(G)$ is generated by $\pi(\tilde\gamma(\widetilde{S}_1))$ and its centralizer in $\pi(G)$. Therefore the center of the von Neumann algebra $\pi(\tilde\gamma(\widetilde{S}_1))''$ commutes with all of $\pi(G)$ and equals $\CC I$ by irreducibility of $\pi$. Because $\widetilde{S}_1$ is a connected semisimple Lie group (hence type~I and CCR~\cite{HC53}), every factor representation of $\widetilde{S}_1$ is a multiple of a unique irreducible representation $\sigma_\pi \in \widehat{\widetilde{S}_1}\setminus F_k(\widetilde{S}_1) = \Omega_k$:
+\[
+\pi \circ \tilde\gamma \;\cong\; \sigma_\pi^{\oplus m_\pi}.
+\]
+
+\emph{Step~2 (Continuous function $f \in C_b(\Prim(J_k))$ and Dauns--Hofmann derivation).}
+If $\pi_1, \pi_2 \in \widehat{G}\setminus \widetilde{F}_k$ satisfy $\ker(\pi_1|_{J_k}) = \ker(\pi_2|_{J_k})$ in $J_k$, then $\ker\pi_1 = \ker\pi_2$ in $C^*(G)$: for any $a \in \ker\pi_1$ and $b \in J_k$, $ab \in \ker(\pi_1|_{J_k}) = \ker(\pi_2|_{J_k})$ gives $\pi_2(a)\pi_2(b) = 0$, and nondegeneracy of the irreducible representation $\pi_2|_{J_k}$ forces $\pi_2(a) = 0$. Thus $\pi_1 \sim \pi_2$, so $\sigma_{\pi_1} \sim \pi_1 \circ \tilde\gamma \sim \pi_2 \circ \tilde\gamma \sim \sigma_{\pi_2}$, which yields $\sigma_{\pi_1} \cong \sigma_{\pi_2}$ because $\widetilde{S}_1$ is CCR. The map $\Psi : \Prim(J_k) \to \Omega_k$, $\ker(\pi|_{J_k}) \mapsto \sigma_\pi$, is continuous: for any closed subset $C \subseteq \Omega_k$, if $\ker(\pi|_{J_k}) \supseteq \bigcap_{\tau \in \widehat{G}\setminus \widetilde{F}_k:\,\sigma_\tau \in C} \ker(\tau|_{J_k})$, nondegeneracy of $\pi|_{J_k}$ implies $\pi \prec \bigoplus_{\tau \in \widehat{G}\setminus \widetilde{F}_k:\,\sigma_\tau \in C} \tau$, whence $\sigma_\pi \prec \bigoplus_{\sigma_\tau \in C} \sigma_\tau$ and so $\sigma_\pi \in \overline{C} \cap \Omega_k = C$. Composing $\Psi$ with the Fell-continuous exponent map $t : \Omega_k \to [0,\delta)$ (Proposition~\ref{prop:slow-dual}(3)) gives
+\[
+f \in C_b\bigl(\Prim(J_k)\bigr), \qquad f\bigl(\ker(\pi|_{J_k})\bigr) := t(\sigma_\pi) \in [0,\delta).
+\]
+By the Dauns--Hofmann theorem~\cite[Cor.~4.4.8]{Ped79} (valid for every $C^*$-algebra $J_k$, type~I or not), there is a central multiplier $z_f \in Z(M(J_k))$ with $\|z_f\| \le \delta$ such that $\pi(z_f x) = t(\sigma_\pi)\,\pi(x)$ for all $\pi \in \widehat{G}\setminus \widetilde{F}_k$ and $x \in J_k$. Its adjoint $D := (M_{z_f})^* : Q_k \to Q_k$ is weak*-continuous, completely bounded ($\|D\|_{\cb} \le \delta$), and satisfies $D(q(u)) = t(\sigma_\pi)\,q(u)$ for every $u \in A_\pi$ ($\pi \in \widehat{G}\setminus \widetilde{F}_k$).
+
+\emph{Step~3 (Zero-direct-integral derivation identity on $Q_k$).}
+Take any $\pi_1, \pi_2 \in \widehat{G}\setminus \widetilde{F}_k$, $u_1 \in A_{\pi_1}$, and $u_2 \in A_{\pi_2}$, with $t_j := t(\sigma_{\pi_j}) \in [0,\delta)$. Set $\mathcal{I} := \ker((\pi_1 \otimes \pi_2)|_{J_k}) \trianglelefteq J_k$. Every primitive ideal $P \in \Prim(J_k/\mathcal{I})$ has the form $P = \ker(\pi|_{J_k})$ for some $\pi \in \widehat{G}\setminus \widetilde{F}_k$ with $\mathcal{I} \subseteq \ker(\pi|_{J_k})$. By nondegeneracy of $\pi|_{J_k}$ (as in Step~2), $\ker(\pi_1 \otimes \pi_2) \subseteq \ker\pi$, i.e., $\pi \prec \pi_1 \otimes \pi_2$. Pulling back along $\tilde\gamma$ yields $\sigma_\pi \prec (\pi_1 \otimes \pi_2) \circ \tilde\gamma \sim \sigma_{\pi_1} \otimes \sigma_{\pi_2}$. By Proposition~\ref{prop:additivity}:
+\begin{itemize}
+\item if $t_1 + t_2 \ge \delta$, then $\Prim(J_k/\mathcal{I}) = \emptyset$, so $\mathcal{I} = J_k$, whence $q(u_1)q(u_2) = 0$ in $Q_k$ and $D(q(u_1)q(u_2)) = 0 = D(q(u_1))q(u_2) + q(u_1)D(q(u_2))$;
+\item if $t_1 + t_2 < \delta$, then every $P \in \Prim(J_k/\mathcal{I})$ satisfies $f(P) = t(\sigma_\pi) = t_1 + t_2$. Hence for every $x \in J_k$, the image of $(z_f - (t_1 + t_2)\mathbf{1})x$ in $J_k/\mathcal{I}$ lies in every primitive ideal of $J_k/\mathcal{I}$ and therefore vanishes, i.e., $(z_f - (t_1 + t_2)\mathbf{1})x \in \mathcal{I}$, giving
+\[
+\langle x, D(q(u_1 u_2)) \rangle = \langle z_f x, u_1 u_2 \rangle = (t_1 + t_2)\langle x, u_1 u_2 \rangle = \langle x, D(q(u_1))q(u_2) + q(u_1)D(q(u_2)) \rangle.
+\]
+\end{itemize}
+Since $\widehat{G}\setminus \widetilde{F}_k$ separates points of $J_k$, the bipolar theorem implies that $\operatorname{span}\bigcup_{\pi \in \widehat{G}\setminus \widetilde{F}_k} q(A_\pi)$ is weak*-dense in $Q_k = J_k^*$. Weak*-continuity of $D$ and separate weak*-continuity of multiplication in $Q_k$ extend $D(uv) = D(u)v + uD(v)$ to all $u, v \in Q_k$.
+
+\emph{Step~4 (Non-triviality).}
+The canonical quotient chain $G \twoheadrightarrow L \twoheadrightarrow L/R \twoheadrightarrow S_1^{\mathrm{ad}}$ surjects $G$ onto the center-free simple real Lie group $S_1^{\mathrm{ad}} \cong \SO_0(n,1)$ or $\PSU(n,1)$. Pulling back any spherical complementary series representation $\mathcal{C}_t$ ($0 < t < \delta$) of $S_1^{\mathrm{ad}}$ produces $\tilde{\mathcal{C}}_t \in \widehat{G}\setminus \widetilde{F}_k$ with $t(\sigma_{\tilde{\mathcal{C}}_t}) = t > 0$, so $D(q(u)) = t\,q(u) \neq 0$ for any $u \in A_{\tilde{\mathcal{C}}_t}$ with $q(u) \neq 0$. By Lemma~\ref{lem:quotient}(3), $B(G)$ is not operator Connes-amenable.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:connected}]
+If $G$ is amenable, then $B(G)$ is operator Connes-amenable by~\cite{RS04}. Conversely, if $G$ is connected and non-amenable, its connected Lie quotient $L = G/K$ has a non-compact simple Levi ideal $\mathfrak{s}_1$; either $\mathfrak{s}_1$ has property~(T) (Proposition~\ref{prop:case1}) or $\mathfrak{s}_1$ is isomorphic to $\mathfrak{so}(n,1)$ or $\mathfrak{su}(n,1)$ (Proposition~\ref{prop:case2}). In both cases, $B(G)$ is not operator Connes-amenable.
+\end{proof}
+
+\section{Disproof of the discrete \texorpdfstring{$C_{\sigma,w}$}{C\_sigma,w} tensor-product problem}\label{sec:discrete}
+
+For a discrete group $G$, $(B(G)\oph B(G))^* = W^*(G)\vnot W^*(G)$, and the left and right $B(G)$-module actions on $a \in W^*(G)\vnot W^*(G)$ are determined by
+\[
+\langle v_1 \otimes v_2,\; u_2 \cdot a \cdot u_1 \rangle \;=\; \langle (u_1 v_1) \otimes (u_2 v_2),\; a \rangle \qquad (u_1, u_2, v_1, v_2 \in B(G))
+\]
+(see~\cite[\S5]{RSW26}). Writing $\Ra_a(u) := a\cdot u$ and $\La_a(u) := u\cdot a$, an element $a \in W^*(G)\vnot W^*(G)$ belongs to $C_{\sigma,w}(W^*(G)\vnot W^*(G))$ if and only if $\Ra_a^*(\phi), \La_a^*(\phi) \in C^*(G)$ for every $\phi \in (W^*(G)\vnot W^*(G))^*$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small]
+
+\begin{scope}[shift={(-4.35, 0)}]
+  \node[font=\bfseries\footnotesize] at (0, 5.25) {(a) Diagonal witness $a = \sum_{n=1}^\infty z_n \otimes z_n$};
+
+  \begin{scope}[shift={(-2.35, 0.45)}]
+    \draw[black!60, thick] (0,0) rectangle (4.2,4.0);
+    \foreach \i in {0,1,2,3} {
+      \foreach \j in {0,1,2,3} {
+        \fill[OpenGrayLight] (\i*0.95+0.05, 3.95-\j*0.95-0.90) rectangle (\i*0.95+0.90, 3.95-\j*0.95-0.05);
+      }
+    }
+    \foreach \i in {0,1,2,3} {
+      \fill[ProvedRed!88] (\i*0.95+0.05, 3.95-\i*0.95-0.90) rectangle (\i*0.95+0.90, 3.95-\i*0.95-0.05);
+      \node[font=\scriptsize\bfseries, text=white] at (\i*0.95+0.475, 3.95-\i*0.95-0.475) {$1$};
+    }
+    \foreach \i/\j in {0/1, 0/2, 0/3, 1/0, 1/2, 1/3, 2/0, 2/1, 2/3, 3/0, 3/1, 3/2} {
+      \node[font=\scriptsize, text=OpenGray] at (\i*0.95+0.475, 3.95-\j*0.95-0.475) {$0$};
+    }
+    \node[font=\footnotesize\bfseries, text=ProvedRed] at (3.96, 0.22) {$\ddots$};
+
+    \node[font=\scriptsize] at (0.475, 4.22) {$\tau_1$};
+    \node[font=\scriptsize] at (1.425, 4.22) {$\tau_2$};
+    \node[font=\scriptsize] at (2.375, 4.22) {$\tau_3$};
+    \node[font=\scriptsize] at (3.325, 4.22) {$\tau_4$};
+    \node[font=\scriptsize] at (3.96, 4.22) {$\cdots$};
+
+    \node[font=\scriptsize, anchor=east] at (-0.08, 3.475) {$\tau_1$};
+    \node[font=\scriptsize, anchor=east] at (-0.08, 2.525) {$\tau_2$};
+    \node[font=\scriptsize, anchor=east] at (-0.08, 1.575) {$\tau_3$};
+    \node[font=\scriptsize, anchor=east] at (-0.08, 0.625) {$\tau_4$};
+
+    \node[font=\scriptsize, align=center, text=black!85] at (2.10, -0.48) {Diagonal $(\tau_{n_s}\!\otimes\!\tau_{n_s})(a) = 1$ vs.\ off-diag.\ $0$\\$\Longrightarrow\; a \notin C^*(G)\otimes_{\min} C^*(G)$};
+  \end{scope}
+\end{scope}
+
+\begin{scope}[shift={(4.05, 0)}]
+  \node[font=\bfseries\footnotesize] at (0, 5.25) {(b) Schur-orthogonality decay $\|(\Ra_a^*(\phi_{\tail}))_\sigma\| \le \|\phi_{\tail}\| / k_\sigma$};
+  \begin{axis}[
+    width=7.1cm, height=5.1cm,
+    at={(-3.55cm, 0.12cm)},
+    xmin=0, xmax=21, ymin=0, ymax=1.08,
+    xlabel={representation dimension $k_\sigma = \dim\sigma$},
+    ylabel={normalized tail block bound $1/k_\sigma$},
+    xtick={1, 4, 8, 12, 16, 20},
+    ytick={0, 0.25, 0.50, 0.75, 1.00},
+    tick label style={font=\scriptsize},
+    label style={font=\footnotesize},
+    axis lines=left,
+    grid=major,
+    grid style={black!8},
+    clip=false,
+  ]
+    \addplot[draw=none, fill=CurveBlueLight, opacity=0.7] coordinates {
+      (1,1) (2,0.5) (3,0.3333) (4,0.25) (5,0.2) (6,0.1667) (8,0.125) (10,0.1) (12,0.0833) (15,0.0667) (20,0.05) (20,0) (1,0)
+    } -- cycle;
+    \addplot[CurveBlue, very thick] coordinates {
+      (1,1) (2,0.5) (3,0.3333) (4,0.25) (5,0.2) (6,0.1667) (8,0.125) (10,0.1) (12,0.0833) (15,0.0667) (20,0.05)
+    };
+    \addplot[only marks, mark=*, mark size=1.8pt, color=ProvedGreen] coordinates {
+      (1,1) (2,0.5) (3,0.3333) (4,0.25) (6,0.1667) (8,0.125) (12,0.0833) (16,0.0625) (20,0.05)
+    };
+    \node[font=\scriptsize\bfseries, text=CurveBlue, anchor=west] at (axis cs:5.2, 0.62) {$\|z_n \cdot u_\sigma\| \le k_\sigma^{-1}\|u_\sigma\|$};
+    \node[font=\scriptsize, text=black!80, align=left, anchor=west] at (axis cs:5.2, 0.42) {Only finitely many $\sigma \in \widehat{G}_{\fd}$\\with $k_\sigma \le K$ (FAb + Jordan)};
+    \node[font=\scriptsize\bfseries, text=ProvedGreen, anchor=west] at (axis cs:6.3, 0.23) {$\Longrightarrow \Ra_a^*(\phi_{\tail}) \in I_{\fd} \subset C^*(G)$};
+  \end{axis}
+\end{scope}
+
+\end{tikzpicture}
+\caption{Mechanism of Theorem~\ref{thm:discrete} (\cite[Problem~5.5]{RSW26}). \textbf{(a)} Evaluating the tracial states $\tau_n \otimes \tau_m$ on $a = \sum_{n=1}^\infty z_n \otimes z_n$ produces the identity matrix $\delta_{n,m}$; any finite rank approximation in $C^*(G)\odot C^*(G)$ forces diagonal and off-diagonal subsequential limits to coincide, excluding $a$ from $C^*(G)\otimes_{\min} C^*(G)$. \textbf{(b)} Yet for every $\sigma \in \widehat{G}_{\fd}$ and $|G_n| > |\sigma(G)|$, Goursat's lemma makes $\pi_n \otimes \bar\sigma$ irreducible and forces the exact Schur bound $\|z_n \cdot u_\sigma\|_{W^*(G)} \le k_\sigma^{-1}\|u_\sigma\|_{B(G)} \to 0$; combined with the finite-abelianization (FAb) and Jordan finiteness property, this places $\Ra_a^*(\phi_{\tail}) \in I_{\fd} \subseteq C^*(G)$ (for the tail functional $\phi_{\tail}$ vanishing on each diagonal block $e_m(W^*(G)\vnot W^*(G))e_m$) and hence $a \in C_{\sigma,w}(W^*(G)\vnot W^*(G))$.}
+\label{fig:thm2}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:discrete}]
+First note that $G = \SL(d,\ZZ)$ ($d \ge 3$) satisfies all hypotheses: it is finitely generated with Kazhdan's property~(T)~\cite[Thms.~1.4.15 and~1.7.1]{BHV08}, every finite-dimensional unitary representation of $G$ has finite image by Margulis superrigidity~\cite[Ch.~VII]{Mar91} (cf.~\cite{Bek99}), and the congruence quotients $G_n = \PSL(d, p_n)$ for primes $p_1 < p_2 < \dots$ form an infinite sequence of pairwise non-isomorphic finite simple groups. The proof proceeds in four steps (illustrated in Figure~\ref{fig:thm2}).
+
+Recall that $W^*(G)$ is a $B(G)$-module via $\langle v, x\cdot u \rangle = \langle uv, x \rangle$ ($x \in W^*(G)$, $u, v \in B(G)$), and that $A_{\PI}(G) \trianglelefteq B(G)$ denotes the norm-closed ideal spanned by matrix coefficients of purely infinite unitary representations of $G$ (those containing no finite-dimensional subrepresentations; see~\cite[\S3]{RSW26}).
+
+\emph{Step~1 (Construction of $a \in W^*(G)\vnot W^*(G)$).}
+Because $G$ has property~(T), every finite-dimensional irreducible unitary representation $\sigma \in \widehat{G}_{\fd}$ is isolated in $\widehat{G}$~\cite[Thm.~1.2.5]{BHV08}. Consequently, its minimal central projection $z_\sigma \in Z(W^*(G))$ lies in $C^*(G)$ with $z_\sigma C^*(G) \cong M_{k_\sigma}(\CC)$ ($k_\sigma := \dim\sigma$), and the closed two-sided ideal $I_{\fd} := c_0\text{-}\bigoplus_{\sigma \in \widehat{G}_{\fd}} M_{k_\sigma}(\CC)$ sits inside $C^*(G)$ with $I_{\fd}^\perp = A_{\PI}(G)$ (weak*-closed in $B(G)$ by~\cite[Lemma~3.1]{RSW26}). For each $n \ge 1$, pick a nontrivial irreducible unitary representation $\pi_n$ factoring through the finite simple quotient $G_n = G/N_n$, set $z_n := z_{\pi_n} \in C^*(G)$, and form the ultraweakly convergent sum of pairwise orthogonal central projections
+\[
+a \;:=\; \sum_{n=1}^\infty z_n \otimes z_n \;\in\; W^*(G)\vnot W^*(G).
+\]
+
+\emph{Step~2 (Proof that $a \notin C^*(G)\otimes_{\min} C^*(G)$).}
+Let $\tau_n$ be the normalized tracial state on $z_n C^*(G) \cong M_{k_{\pi_n}}(\CC)$ (extended trivially to $C^*(G)$ and $W^*(G)$ via $z_n$), so that $(\tau_n \otimes \tau_m)(a) = \delta_{n,m}$. Suppose for contradiction that $\|a - b\| < \frac{1}{4}$ for some finite sum $b = \sum_{j=1}^r x_j \otimes y_j \in C^*(G)\odot C^*(G)$. By Bolzano--Weierstrass, pass to a subsequence $n_1 < n_2 < \dots$ along which $\tau_{n_s}(x_j) \to \alpha_j$ and $\tau_{n_s}(y_j) \to \beta_j$ for every $1 \le j \le r$. Then both the diagonal limit $\lim_{s\to\infty}(\tau_{n_s}\otimes\tau_{n_s})(b)$ and the off-diagonal limit $\lim_{s\neq t\to\infty}(\tau_{n_s}\otimes\tau_{n_t})(b)$ equal $\sum_{j=1}^r \alpha_j\beta_j$, contradicting $|(\tau_{n_s}\otimes\tau_{n_s})(b) - 1| < \frac{1}{4}$ and $|(\tau_{n_s}\otimes\tau_{n_t})(b)| < \frac{1}{4}$ ($s \neq t$). Hence $a \notin C^*(G)\otimes_{\min} C^*(G)$.
+
+\emph{Step~3 (Exact Schur-orthogonality decay $\|z_n \cdot u_\sigma\|_{W^*(G)} \le k_\sigma^{-1}\|u_\sigma\|_{B(G)}$).}
+Fix any $\sigma \in \widehat{G}_{\fd}$ ($k_\sigma = \dim\sigma$). By hypothesis~(i), $|\sigma(G)| < \infty$. Whenever $n$ is large enough that $|G_n| > |\sigma(G)|$, the finite simple group $G_n$ cannot be a quotient of $\sigma(G)$, so Goursat's lemma gives $G/(N_n \cap \ker\sigma) \cong G_n \times \sigma(G)$. Consequently, $\pi_n \otimes \bar\sigma \cong \pi_n \boxtimes \bar\sigma$ is irreducible. For any $u_\sigma \in A_\sigma$, the element $z_n \cdot u_\sigma \in W^*(G)$ annihilates the ideal $A_{\PI}(G)$ (since $u_\sigma A_{\PI}(G) \subseteq A_{\PI}(G) = I_{\fd}^\perp$ and $z_n \in I_{\fd}$) and satisfies $\langle v, z_n \cdot u_\sigma \rangle = \langle u_\sigma v, z_n \rangle = 0$ for every $\eta \in \widehat{G}_{\fd}$ and $v \in A_\eta$ unless $\Hom_G(\pi_n, \sigma \otimes \eta) \cong \Hom_G(\pi_n \otimes \bar\sigma, \eta) \neq 0$, i.e., $\eta \cong \pi_n \otimes \bar\sigma$. Because $B(G) = A_{\PI}(G) \oplus \ell^1\text{-}\bigoplus_{\eta \in \widehat{G}_{\fd}} A_\eta$, it follows that $z_n \cdot u_\sigma$ lives strictly in the isolated finite-dimensional summand $z_{\pi_n \otimes \bar\sigma} W^*(G) \cong M_{\dim(\pi_n \otimes \bar\sigma)}(\CC)$, where its $W^*(G)$-norm equals the supremum of $|\langle v, z_n \cdot u_\sigma \rangle|$ over rank-$1$ unit-vector matrix coefficients $v = (\pi_n \otimes \bar\sigma)_{\alpha,\beta}$ ($\|\alpha\| = \|\beta\| = 1$).
+
+Now take an extreme rank-$1$ matrix coefficient $u_\sigma = \sigma_{\xi,\zeta}$ ($\|\xi\| = \|\zeta\| = 1$) and $v = (\pi_n \otimes \bar\sigma)_{\alpha,\beta}$ ($\|\alpha\| = \|\beta\| = 1$). Let $\{e_1, \dots, e_{k_\sigma}\}$ be an orthonormal basis of $\mathcal{H}_\sigma$. The unique (up to phase) $G$-equivariant isometric embedding $V : \mathcal{H}_{\pi_n} \hookrightarrow \mathcal{H}_\sigma \otimes \mathcal{H}_{\pi_n} \otimes \mathcal{H}_{\bar\sigma}$ is
+\[
+V(f) = k_\sigma^{-1/2} \sum_{i=1}^{k_\sigma} e_i \otimes f \otimes \bar{e}_i.
+\]
+Writing $\alpha = \sum_{i=1}^{k_\sigma} \alpha_i \otimes \bar{e}_i$ ($\sum \|\alpha_i\|^2 = 1$) and $\xi = \sum_{i=1}^{k_\sigma} \xi_i e_i$ ($\sum |\xi_i|^2 = 1$), Cauchy--Schwarz gives
+\[
+\bigl|\langle V(f),\, \xi \otimes \alpha \rangle\bigr| = k_\sigma^{-1/2}\Bigl|\sum_{i=1}^{k_\sigma} \bar{\xi}_i \langle f, \alpha_i \rangle\Bigr| \;\le\; k_\sigma^{-1/2}\|f\|,
+\]
+so $\|V^*(\xi \otimes \alpha)\| \le k_\sigma^{-1/2}$ and likewise $\|V^*(\zeta \otimes \beta)\| \le k_\sigma^{-1/2}$. Therefore $|\langle u_\sigma v, z_n \rangle| = |\langle V^*(\xi \otimes \alpha), V^*(\zeta \otimes \beta) \rangle| \le k_\sigma^{-1}$. Since every $u_\sigma \in A_\sigma$ is a finite convex combination (scaled by $\|u_\sigma\|_{B(G)}$) of rank-$1$ unit-vector coefficients in $A_\sigma$, we obtain
+\[
+\|z_n \cdot u_\sigma\|_{W^*(G)} \;\le\; \frac{1}{k_\sigma}\|u_\sigma\|_{B(G)} \qquad \bigl(\forall\, n \text{ with } |G_n| > |\sigma(G)|\bigr).
+\]
+
+\emph{Step~4 (Proof that $a \in C_{\sigma,w}(W^*(G)\vnot W^*(G))$).}
+Fix any $\phi \in (W^*(G)\vnot W^*(G))^*$. Let $e_n := 1 \otimes z_n \in Z(W^*(G)\vnot W^*(G))$ (pairwise orthogonal central projections) and define $\phi_n(X) := \phi(e_n X e_n)$. For any $N \ge 1$ and $\varepsilon > 0$, choose $X_1, \dots, X_N$ in the unit ball of $W^*(G)\vnot W^*(G)$ with $\phi_n(X_n) \ge \|\phi_n\| - \varepsilon/N$; centrality gives $\|\sum_{n=1}^N e_n X_n e_n\| = \max_{1 \le n \le N} \|e_n X_n e_n\| \le 1$, so $\sum_{n=1}^N \|\phi_n\| - \varepsilon \le \phi(\sum_{n=1}^N e_n X_n e_n) \le \|\phi\|$. Letting $\varepsilon \to 0^+$ yields $\sum_{n=1}^\infty \|\phi_n\| \le \|\phi\|$. Hence $\phi_{\head} := \sum_{n=1}^\infty \phi_n$ converges in norm in $(W^*(G)\vnot W^*(G))^*$. Because $z_n \otimes z_n \in C^*(G)\otimes_{\min} C^*(G)$ lies in $C_{\sigma,w}(W^*(G)\vnot W^*(G))$ (as $C^*(G)\otimes_{\min} C^*(G) \subseteq C_{\sigma,w}(W^*(G)\vnot W^*(G))$ for discrete $G$~\cite[\S5]{RSW26}), we have $\Ra_{z_n\otimes z_n}^*(\phi_n) \in C^*(G)$, and since $e_n(a\cdot u)e_n = (z_n \cdot u) \otimes z_n$, norm convergence gives $\Ra_a^*(\phi_{\head}) = \sum_{n=1}^\infty \Ra_{z_n\otimes z_n}^*(\phi_n) \in C^*(G)$.
+
+Set $\phi_{\tail} := \phi - \phi_{\head}$, which vanishes on every $e_m(W^*(G)\vnot W^*(G))e_m$. Because $A_{\PI}(G)$ is an ideal annihilated by every $z_n$, we have $a\cdot u = 0$ for all $u \in A_{\PI}(G)$, so $\Ra_a^*(\phi_{\tail}) \in A_{\PI}(G)^\perp = \prod_{\sigma \in \widehat{G}_{\fd}} M_{k_\sigma}(\CC)$. For any $\sigma \in \widehat{G}_{\fd}$ and $u_\sigma \in A_\sigma$ ($\|u_\sigma\|_{B(G)} \le 1$), discarding the finitely many $n$ with $|G_n| \le |\sigma(G)|$ (annihilated by $\phi_{\tail}$) gives
+\[
+\bigl|\langle u_\sigma,\, \Ra_a^*(\phi_{\tail}) \rangle\bigr|
+= \biggl|\phi_{\tail}\!\Bigl(\sum_{|G_n| > |\sigma(G)|} (z_n \cdot u_\sigma) \otimes z_n\Bigr)\biggr|
+\;\le\; \|\phi_{\tail}\|\sup_{|G_n| > |\sigma(G)|} \|z_n \cdot u_\sigma\|_{W^*(G)}
+\;\le\; \frac{\|\phi_{\tail}\|}{k_\sigma}.
+\]
+Because $G$ is finitely generated with property~(T), every finite-index subgroup has finite abelianization (FAb)~\cite[Cor.~1.3.6 and Thm.~1.7.1]{BHV08}. Combined with hypothesis~(i) and Jordan's theorem on finite subgroups of $\Ugrp(k)$, for every $K \ge 1$ each $\sigma \in \widehat{G}_{\fd}$ with $k_\sigma \le K$ maps a normal subgroup $H_\sigma \trianglelefteq G$ of index $\le J(K)$ into an abelian subgroup of $\Ugrp(k_\sigma)$; since $G$ is finitely generated, there are only finitely many subgroups $H \le G$ of index $\le J(K)$, and by FAb the intersection $\bigcap [H,H]$ has finite index in $G$, so all such $\sigma$ factor through a single finite quotient and are therefore finite in number. Hence $\|(\Ra_a^*(\phi_{\tail}))_\sigma\| \le \|\phi_{\tail}\|/k_\sigma \to 0$ as $\sigma \to \infty$, proving $\Ra_a^*(\phi_{\tail}) \in I_{\fd} \subseteq C^*(G)$. Thus $\Ra_a^*(\phi) \in C^*(G)$ for all $\phi$, and by symmetry of $a = \sum z_n \otimes z_n$, $\La_a^*(\phi) \in C^*(G)$ for all $\phi$, proving $a \in C_{\sigma,w}(W^*(G)\vnot W^*(G))$.
+\end{proof}
+
+\section{Operator normal, virtual diagonals and the \texorpdfstring{$K_{\fd}$}{K\_fd}-obstruction for \texorpdfstring{$\SL(3,\ZZ)$}{SL(3,Z)}}\label{sec:companions}
+
+\subsection{Problem~5.8: Proof of Theorem~\ref{thm:vdiag}}\label{subsec:vdiag}
+
+For a completely contractive dual Banach algebra $A = (A_*)^*$, \cite[Thm.~7.1.4]{ER00} identifies $(A\oph A)^* = \CB^2(A,\CC)$ (jointly completely bounded bilinear forms on $A \times A$). Following Runde~\cite[Def.~1.8]{Run04}, \cite[Def.~1.3]{Run06} and~\cite[\S5]{RSW26}, let $\CB^2_\sigma(A,\CC) \subseteq (A\oph A)^*$ denote the closed $A$-submodule of separately weak*-continuous, jointly completely bounded bilinear forms on $A \times A$, with induced multiplication map $\Delta_\sigma : \CB^2_\sigma(A,\CC)^* \to A$ (the adjoint of $m^* : A_* \to \CB^2_\sigma(A,\CC)$). An \emph{operator normal, virtual diagonal} for $A$ is an element $\mathbf{M} \in \CB^2_\sigma(A,\CC)^*$ satisfying $a\cdot \mathbf{M} = \mathbf{M}\cdot a$ and $a(\Delta_\sigma \mathbf{M}) = a$ for all $a \in A$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:vdiag}]
+(1) Under the canonical identification $(B(G)\oph B(G))^* = W^*(G)\vnot W^*(G)$ sending $X$ to the bilinear form $\Phi_X(u, v) = \langle u \otimes v, X \rangle$, the functional $v \mapsto \Phi_X(u, v) = \langle v, S_u^L(X) \rangle$ is weak*-continuous on $B(G) = C^*(G)^*$ if and only if $S_u^L(X) \in C^*(G)$, and symmetrically $u \mapsto \Phi_X(u, v) = \langle u, S_v^R(X) \rangle$ is weak*-continuous if and only if $S_v^R(X) \in C^*(G)$. This is precisely the Tomiyama--Wassermann--Kraus Fubini product $\mathcal{F}(C^*(G), C^*(G); W^*(G)\vnot W^*(G))$~\cite{Tom67,Was76,Kra83}.
+
+(2) \emph{($\Rightarrow$)} Because $m^* : A_* \to \CB^2_\sigma(A,\CC)$ is an $A$-bimodule map, its adjoint $\Delta_\sigma = (m^*)^* : \CB^2_\sigma(A,\CC)^* \to A$ is an $A$-bimodule map. Setting $e_A := \Delta_\sigma \mathbf{M} \in A$, the defining identities $a\cdot \mathbf{M} = \mathbf{M}\cdot a$ and $a(\Delta_\sigma \mathbf{M}) = a$ give, for every $a \in A$,
+\[
+e_A a = (\Delta_\sigma \mathbf{M})a = \Delta_\sigma(\mathbf{M}\cdot a) = \Delta_\sigma(a\cdot \mathbf{M}) = a(\Delta_\sigma \mathbf{M}) = a = a e_A,
+\]
+so $e_A = \Delta_\sigma \mathbf{M}$ is a two-sided identity for $A$ (in particular, $A$ is unital). Now let $E = (E_*)^*$ be any dual, unital operator $A$-bimodule and let $D : A \to E$ be a weak*-continuous, completely bounded derivation. For each fixed $b \in A$, the maps $x \mapsto x\cdot b$ and $x \mapsto b\cdot x$ on $E$ are weak*-continuous (adjoints of $b\cdot -$ and $-\cdot b$ on $E_*$), so $a \mapsto a\cdot D(b) = D(ab) - D(a)\cdot b$ and $a \mapsto D(b)\cdot a = D(ba) - b\cdot D(a)$ are weak*-continuous. For each $\phi \in E_*$, letting $\lambda_E : A\oph E \to E$ denote the completely bounded left module action map, the bilinear form $\theta_\phi(a, b) := \langle \phi, a\cdot D(b) \rangle$ factors as $A\oph A \xrightarrow{\id_A \otimes D} A\oph E \xrightarrow{\lambda_E} E \xrightarrow{\phi} \CC$ (jointly completely bounded with $\|\theta_\phi\|_{\CB^2} \le \|\phi\|_{E_*}\|\lambda_E\|_{\cb}\|D\|_{\cb}$) and is separately weak*-continuous, so $\theta_\phi \in \CB^2_\sigma(A,\CC)$. Define $x \in E = (E_*)^*$ by $\langle \phi, x \rangle := \langle \theta_\phi, \mathbf{M} \rangle$. For any $u \in A$ and $\phi \in E_*$, we have $\theta_{\phi\cdot u} = \theta_\phi \cdot u$ and $u\cdot \theta_\phi = m^*\psi_u + \theta_{u\cdot \phi}$, where $\psi_u(c) := \langle \phi, c\cdot D(u) \rangle$ lies in $A_*$. Using $u\cdot \mathbf{M} = \mathbf{M}\cdot u$, $\Delta_\sigma \mathbf{M} = e_A$, and unitality $e_A \cdot D(u) = D(u)$,
+\[
+\langle \phi, u\cdot x \rangle = \langle \theta_\phi \cdot u, \mathbf{M} \rangle = \langle u\cdot \theta_\phi, \mathbf{M} \rangle = \langle m^*\psi_u, \mathbf{M} \rangle + \langle \theta_{u\cdot\phi}, \mathbf{M} \rangle = \langle \psi_u, e_A \rangle + \langle \phi, x\cdot u \rangle = \langle \phi, D(u) + x\cdot u \rangle,
+\]
+proving $D(u) = u\cdot x - x\cdot u$.
+
+\emph{($\Leftarrow$)} Because $A$ has identity $e_A$, every $\psi \in A_*$ and $a \in A$ satisfy $|\langle a, \psi \rangle| = |\langle a e_A, \psi \rangle| = |\langle a \otimes e_A, m^*\psi \rangle| \le \|m^*\psi\|_{\CB^2}\|a\|\|e_A\|$, hence $\|\psi\|_{A_*} \le \|e_A\|\|m^*\psi\|_{\CB^2}$. Since $A_*$ is complete, $m^*(A_*)$ is a norm-closed $A$-subbimodule of $\CB^2_\sigma(A,\CC)$. Thus the operator space quotient $E_* := \CB^2_\sigma(A,\CC)/m^*(A_*)$ is a unital operator $A$-bimodule, and its dual $E = (E_*)^* = m^*(A_*)^\perp = \ker(\Delta_\sigma) \subseteq \CB^2_\sigma(A,\CC)^*$ is a dual, unital operator $A$-bimodule. The map $S(\Phi) := \Phi(\cdot, e_A) - \Phi(e_A, \cdot)$ maps $\CB^2_\sigma(A,\CC) \to A_*$, is completely bounded (as the restriction to $\CB^2_\sigma$ of the adjoints of $a \mapsto a\otimes e_A$ and $a \mapsto e_A\otimes a$ from $A$ to $A\oph A$), and vanishes on $m^*(A_*)$. Hence $S$ drops to a completely bounded map $\bar{S} : E_* \to A_*$, whose adjoint $D := \bar{S}^* : A \to \ker(\Delta_\sigma)$ is the weak*-continuous, completely bounded derivation $D(a) = a\cdot(e_A \otimes e_A) - (e_A \otimes e_A)\cdot a$. By assumption, $D(a) = a\cdot x - x\cdot a$ for some $x \in \ker(\Delta_\sigma)$; setting $\mathbf{M} := (e_A \otimes e_A) - x \in \CB^2_\sigma(A,\CC)^*$ yields $a\cdot \mathbf{M} = \mathbf{M}\cdot a$ and $\Delta_\sigma \mathbf{M} = e_A$.
+
+(3) \emph{Discrete amenable $G$:} Choose a net $\{\varphi_\iota\} \subset A(G)$ of finitely supported positive-definite functions with $\|\varphi_\iota\|_{A(G)} = \varphi_\iota(e) = 1$ and $\varphi_\iota \to 1$ pointwise (hence $\varphi_\iota \xrightarrow{w^*} 1_G$ in $B(G) = C^*(G)^*$). Define the finite algebraic tensors (with diagonal subgroup $\Delta := \{(s,s) : s \in G\} \le G \times G$)
+\[
+d_\iota := \sum_{s \in \supp(\varphi_\iota)} \varphi_\iota(s)\,(\delta_s \otimes \delta_s) = \mathbf{1}_\Delta \cdot (\varphi_\iota \otimes 1_G) \in A(G)\oph A(G) = A(G\times G).
+\]
+By~\cite[Thm.~7.2.4]{ER00} and complete contractivity of $A(G) \hookrightarrow B(G)$, $\|d_\iota\|_{B(G)\oph B(G)} \le \|d_\iota\|_{A(G\times G)} = \|d_\iota\|_{B(G\times G)} \le \|\mathbf{1}_\Delta\|_{B(G\times G)}\|\varphi_\iota\|_{A(G)} = 1$. For every $u \in B(G)$, $u\cdot d_\iota = \sum_s u(s)\varphi_\iota(s)\,\delta_s \otimes \delta_s = d_\iota \cdot u$ identically in $B(G)\oph B(G)$, and $m(d_\iota) = \varphi_\iota \xrightarrow{w^*} 1_G$. Any weak*-cluster point $\mathbf{M}$ of $\{d_\iota\}$ in the closed unit ball of $\CB^2_\sigma(B(G),\CC)^*$ satisfies $u\cdot \mathbf{M} = \mathbf{M}\cdot u$, $\Delta_\sigma \mathbf{M} = 1_G$, and $1 = \|1_G\| = \|\Delta_\sigma \mathbf{M}\| \le \|\mathbf{M}\| \le 1$, so $\|\mathbf{M}\| = 1$.
+
+\emph{Compact $G$:} Equip $G$ with normalized Haar measure $dt$ and let $\{V\}$ be a neighborhood basis of $e$ consisting of open, symmetric, conjugation-invariant neighborhoods ($gVg^{-1} = V$ for all $g \in G$). Set $f_V := |V|^{-1/2}\mathbf{1}_V \in L^2(G)$ (where $|V|$ denotes the normalized Haar measure of $V$, so $\|f_V\|_2 = 1$), let $(\rho(x,y)f)(t) := f(x^{-1}ty)$ be the unitary left-right translation representation of $G \times G$ on $L^2(G)$, and define the normalized positive-definite function $d_V(x,y) := \langle \rho(x,y)f_V, f_V \rangle_{L^2(G)} \in B(G\times G) = A(G\times G) = B(G)\oph B(G)$ (using $B(G) = A(G)$ for compact $G$ and~\cite[Thm.~7.2.4]{ER00}). Then $\|d_V\|_{B(G)\oph B(G)} = d_V(e,e) = 1$, and conjugation-invariance of $V$ gives $m(d_V)(x) = d_V(x,x) = |V|^{-1}\int_G \mathbf{1}_{xVx^{-1}}(t)\mathbf{1}_V(t)\,dt = 1$ for all $x \in G$. For any $\pi \in \widehat{G}$ and matrix coefficient $u(x) = \langle \pi(x)\xi, \eta \rangle$, on $\mathcal{H}_\pi \otimes L^2(G) \cong L^2(G, \mathcal{H}_\pi)$ the unitary $(V_L F)(t) := \pi(t) F(t)$ intertwines $\Pi(x,y) := \pi(y) \otimes \rho(x,y)$ with $\pi(x) \otimes \rho(x,y) = V_L \Pi(x,y) V_L^*$, so
+\[
+(u\cdot d_V - d_V\cdot u)(x,y) = \bigl\langle \Pi(x,y)\bigl(V_L^*(\xi\otimes f_V) - \xi\otimes f_V\bigr),\, V_L^*(\eta\otimes f_V) \bigr\rangle + \bigl\langle \Pi(x,y)(\xi\otimes f_V),\, V_L^*(\eta\otimes f_V) - \eta\otimes f_V \bigr\rangle,
+\]
+whence $\|u\cdot d_V - d_V\cdot u\|_{B(G)\oph B(G)} \le \|V_L^*(\xi\otimes f_V) - \xi\otimes f_V\|_2\|\eta\| + \|\xi\|\|V_L^*(\eta\otimes f_V) - \eta\otimes f_V\|_2 \to 0$ as $V \downarrow \{e\}$ (since $\|V_L^*(\xi\otimes f_V) - \xi\otimes f_V\|_2 \le \sup_{t \in V}\|\pi(t^{-1})\xi - \xi\| \to 0$). By norm-density of trigonometric polynomials in $A(G) = B(G)$ and $\|d_V\| = 1$, $\|u\cdot d_V - d_V\cdot u\|_{B(G)\oph B(G)} \to 0$ for all $u \in B(G)$; any weak*-cluster point $\mathbf{M}$ of $\{d_V\}$ in the unit ball of $\CB^2_\sigma(B(G),\CC)^*$ is a norm-$1$ operator normal, virtual diagonal for $B(G)$.
+
+\emph{Abelian locally compact $G$:} Under the isometric weak*-homeomorphic Fourier--Stieltjes isomorphism $B(G) \cong M(\widehat{G})$ ($C^*(G) \cong C_0(\widehat{G})$), Runde~\cite{Run03} constructs a Banach normal, virtual diagonal $\mathbf{M}_0 \in \mathcal{B}^2_\sigma(M(\widehat{G}), \CC)^*$ as an ultralimit of probability measures $m_\iota \in M(\widehat{G}\times\widehat{G})$ ($\|m_\iota\| = 1$), so $\|\mathbf{M}_0\| \le 1$. Because the canonical inclusion $\iota : \CB^2_\sigma(B(G),\CC) \hookrightarrow \mathcal{B}^2_\sigma(M(\widehat{G}),\CC)$ is a contractive $B(G)$-bimodule homomorphism ($\|\Phi\|_{\mathcal{B}^2} \le \|\Phi\|_{\CB^2}$), the restriction $\mathbf{M} := \mathbf{M}_0 \circ \iota \in \CB^2_\sigma(B(G),\CC)^*$ is an operator normal, virtual diagonal satisfying $1 = \|1_G\| = \|\Delta_\sigma \mathbf{M}\| \le \|\mathbf{M}\| \le \|\mathbf{M}_0\|\,\|\iota\| \le 1$, hence $\|\mathbf{M}\| = 1$.
+\end{proof}
+
+\subsection{Problem~5.3: Proof of Proposition~\ref{prop:sl3z}}\label{subsec:sl3z}
+
+\begin{proof}[Proof of Proposition~\ref{prop:sl3z}]
+Set $G = \SL(3,\ZZ)$, $\Gamma(\ell) = \ker(\SL(3,\ZZ)\twoheadrightarrow \SL(3,\ZZ/\ell\ZZ))$ with coset transversal $\{g_1, \dots, g_{|G/\Gamma(\ell)|}\}$, $K_{\fd} = \ker(\pi_{\fd}) \trianglelefteq C^*(G)$ (nonzero by~\cite{Bek99}), and $B_{\fd} := K_{\fd}^\perp \subsetneq B(G)$. Note that each $d_\ell = \sum_{r=1}^{|G/\Gamma(\ell)|} \mathbf{1}_{g_r\Gamma(\ell)} \otimes \mathbf{1}_{g_r\Gamma(\ell)}$ is the pullback along $G \twoheadrightarrow G/\Gamma(\ell)$ of the norm-$1$ diagonal indicator $\mathbf{1}_{\Delta_{G/\Gamma(\ell)}} \in A(G/\Gamma(\ell)\times G/\Gamma(\ell))$, so $\|d_\ell\|_{B(G)\oph B(G)} = 1$ and $m(d_\ell) = 1_G$. Direct $\NN$ by divisibility ($\ell_1 \preceq \ell_2 \iff \ell_1 \mid \ell_2$), so that for every $\ell_0 \ge 1$ the tail $\{\ell \in \NN : \ell_0 \mid \ell\}$ is cofinal.
+
+Fix $a \in C_{\sigma,w}(W^*(G)\vnot W^*(G))$. For every $v \in B(G)$, $S^R_v(a) = \Ra_a^*(1_G \otimes v) \in C^*(G)$ and $S^L_v(a) = \La_a^*(v \otimes 1_G) \in C^*(G)$; since $C^*(G)$ is a $B(G)$-module, $X_\ell(a), Y_\ell(a) \in C^*(G)$. For every $u \in B(G)$, using $\langle v_1 \otimes v_2, u_2\cdot a\cdot u_1 \rangle = \langle (u_1 v_1)\otimes(u_2 v_2), a \rangle$,
+\[
+\langle u, X_\ell(a) \rangle = \sum_{r=1}^{|G/\Gamma(\ell)|} \langle (u\cdot \mathbf{1}_{g_r\Gamma(\ell)})\otimes \mathbf{1}_{g_r\Gamma(\ell)},\, a \rangle = d_\ell(a\cdot u) = (u\cdot d_\ell)(a),
+\]
+and similarly $\langle u, Y_\ell(a) \rangle = d_\ell(u\cdot a) = (d_\ell \cdot u)(a)$, giving $\|X_\ell(a)\|, \|Y_\ell(a)\| \le \|d_\ell\|\|a\| = \|a\|$. Along the divisibility subnet $\{d_{\ell_\iota}\}$ defining $\bm{D}_{\fd}$,
+\[
+\langle u, X_{\ell_\iota}(a) - Y_{\ell_\iota}(a) \rangle = d_{\ell_\iota}(a\cdot u - u\cdot a) \longrightarrow \bm{D}_{\fd}(a\cdot u - u\cdot a) = \langle u, \Ra_a^*(\bm{D}_{\fd}) - \La_a^*(\bm{D}_{\fd}) \rangle = \langle u, z(a) \rangle,
+\]
+where $z(a) := \Ra_a^*(\bm{D}_{\fd}) - \La_a^*(\bm{D}_{\fd}) \in C^*(G)$ because $a \in C_{\sigma,w}(W^*(G)\vnot W^*(G))$.
+
+By Margulis superrigidity~\cite[Ch.~VII]{Mar91} (cf.~\cite{Bek99}), every irreducible $\sigma \in \widehat{G}_{\fd}$ has finite image (hence finite-index kernel), and by the Bass--Milnor--Serre congruence subgroup property~\cite{BMS67}, $\ker\sigma$ contains a principal congruence subgroup $\Gamma(\ell_\sigma)$ for some $\ell_\sigma \ge 1$. Consequently, every finite linear combination $u \in \mathcal{A}_{\fd} := \operatorname{span}\bigcup_{\sigma \in \widehat{G}_{\fd}} A_\sigma$ factors through $G/\Gamma(\ell_0)$ for a single $\ell_0 \ge 1$ (taking the $\lcm$ of the congruence levels of its finitely many summands). For every $\ell \in \NN$ with $\ell_0 \mid \ell$, we have $\Gamma(\ell) \subseteq \Gamma(\ell_0)$, so $u$ is constant on each coset $g_r\Gamma(\ell)$, i.e., $u\cdot \mathbf{1}_{g_r\Gamma(\ell)} = u(g_r)\,\mathbf{1}_{g_r\Gamma(\ell)}$, whence $u\cdot d_\ell = d_\ell\cdot u$ identically in $B(G)\oph B(G)$ and $d_\ell(a\cdot u - u\cdot a) = (u\cdot d_\ell - d_\ell\cdot u)(a) = 0$. Because $\{\ell \in \NN : \ell_0 \mid \ell\}$ is cofinal in $(\NN,\mid)$, the subnet $\{d_{\ell_\iota}\}$ eventually satisfies $\ell_0 \mid \ell_\iota$, yielding $\langle u, z(a) \rangle = 0$ for all $u \in \mathcal{A}_{\fd}$. Any $x \in C^*(G)$ annihilating $\mathcal{A}_{\fd}$ satisfies $\sigma(x) = 0$ for all $\sigma \in \widehat{G}_{\fd}$, so $x \in \ker\pi_{\fd} = K_{\fd}$; by the bipolar theorem, $\mathcal{A}_{\fd}$ is weak*-dense in $B_{\fd} = K_{\fd}^\perp$. Since $z(a) \in C^*(G)$ is weak*-continuous on $B(G) = C^*(G)^*$, we conclude $\langle u, z(a) \rangle = 0$ for all $u \in B_{\fd}$, hence $z(a) \in C^*(G) \cap (B_{\fd})_\perp = K_{\fd}$. Finally, since $d_\ell(m^*(x)) = \langle x, m(d_\ell) \rangle = \langle x, 1_G \rangle$ for all $\ell \in \NN$ and $x \in C^*(G)$, we have $\bm{D}_{\fd}(m^*(x)) = \langle x, 1_G \rangle$, making the final equivalence immediate.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+Theorem~\ref{thm:connected} completes the picture of operator Connes-amenability across all connected locally compact groups: on the connected side, the Fourier--Stieltjes algebra $B(G)$ behaves identically to the measure algebra $M(G)$, being operator Connes-amenable if and only if $G$ is amenable. Conceptually, the proof reveals why the free-group phenomenon of~\cite{RS04} cannot occur in a connected group: every non-amenable connected locally compact group contains a non-compact simple real Lie Levi factor $\widetilde{S}_1$ whose unitary dual exhibits either Kazhdan isolation (yielding a clopen ideal splitting in Proposition~\ref{prop:case1}) or a continuous, additive cone of slow non-tempered representations $\mathcal{D}_k$ (yielding a Dauns--Hofmann quotient derivation in Proposition~\ref{prop:case2}). Neither obstruction requires type~I structure, finite center, trivial radical, or finite almost periodic compactification.
+
+On the discrete side, the landscape remains genuinely richer and three central problems of~\cite[\S5]{RSW26} stay open: whether $B(\SL(3,\ZZ))$ is operator Connes-amenable (Problem~5.3), whether Kirchberg's factorization property characterizes operator Connes-amenability of $B(G)$ for discrete groups (Problem~5.4), and whether operator Connes-amenability of $B(G)$ is always equivalent to the existence of an operator normal, virtual diagonal (Problem~5.8, notably for $B(\FF_2)$). Theorem~\ref{thm:discrete} shows that the direct $C_{\sigma,w} = C^*\otimes_{\min} C^*$ route proposed in~\cite[Remark~5.6]{RSW26} fails already for $\SL(d,\ZZ)$ ($d \ge 3$), while Proposition~\ref{prop:sl3z} sharpens Problem~5.3 to testing the vanishing of the $K_{\fd}$-valued obstruction $z(a) = \Ra_a^*(\bm{D}_{\fd}) - \La_a^*(\bm{D}_{\fd})$ on $C_{\sigma,w}(W^*(\SL(3,\ZZ))\vnot W^*(\SL(3,\ZZ)))$.
+
+Motivated by~\cite[Prop.~5.7]{RSW26}---whose proof relies on a finitely supported weak*-approximate identity in $A(G)$, a property equivalent to amenability---and by the strict inclusion of Theorem~\ref{thm:discrete}, we suspect that the equality in Problem~5.5 characterizes amenability among discrete groups.
+
+\begin{conjecture}\label{conj:csigmaw}
+Let $G$ be a discrete group. Then $C_{\sigma,w}(W^*(G)\vnot W^*(G)) = C^*(G)\otimes_{\min} C^*(G)$ if and only if $G$ is amenable. In particular, the inclusion $C^*(G)\otimes_{\min} C^*(G) \subsetneq C_{\sigma,w}(W^*(G)\vnot W^*(G))$ is strict already for $G = \FF_2$.
+\end{conjecture}
+
+For Problem~5.8, Theorem~\ref{thm:vdiag}(3) provides norm-$1$ operator normal, virtual diagonals for discrete amenable, compact, and abelian locally compact groups; a natural next step before tackling $B(\FF_2)$ is to determine whether $B(G)$ admits a norm-$1$ operator normal, virtual diagonal for every amenable locally compact group $G$, beginning with non-compact connected solvable Lie groups such as the $ax + b$ group.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
+
+\appendix
+
+\section{Slow unitary representations of \texorpdfstring{$\Spin(n,1)$}{Spin(n,1)} and \texorpdfstring{$\widetilde{\SU}(n,1)$}{SU(n,1)\textasciitilde}}\label{app:slow-dual}
+
+This appendix supplies the complete, self-contained proof of Proposition~\ref{prop:slow-dual}. Throughout, $k \ge 4\rho + 2$ is fixed, $\delta := \rho/k < \frac{1}{4}$, and we retain all notation of Section~\ref{sec:case2}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:slow-dual}]
+We prove Parts~(1)--(3) in five steps.
+
+\emph{Step~1 (Reduction via Langlands classification and Lemma~\ref{lem:Fk}(4)).}
+Let $\tau \in \widehat{\widetilde{S}_1}$. If $\tau$ is tempered, then $\tau \prec \lambda_{\widetilde{S}_1}$, so $\tau \in F_1(\widetilde{S}_1) \subseteq F_k(\widetilde{S}_1)$. Assume $\tau$ is non-tempered. By the Langlands classification for connected real-rank-one simple Lie groups (valid for both finite-center and infinite-center covers~\cite[Ch.~5]{Col85}), $\tau$ is the unique irreducible Langlands quotient $J(\sigma, \nu)$ of a normalized parabolically induced principal series $I(\sigma, \nu) := \Ind_{\widetilde{M} A U}^{\widetilde{S}_1}(\sigma \otimes e^\nu \otimes 1_U)$ with $\sigma \in \widehat{\widetilde{M}}$ and $\nu \in \mathfrak{a}^*_\CC$, $\operatorname{Re}\nu > 0$ (identifying $\mathfrak{a}^* \cong \RR$ via $\beta_0(H) = 1$, so the unitary principal series sits at $\nu \in i\RR$). Hermitianness of $\tau$ forces $\nu \in \RR_{>0}$, and every $\widetilde{K}_1$-finite matrix coefficient of $J(\sigma,\nu)$ satisfies the leading $A^+$-bound $O((1 + r)^d e^{-t(\tau)r})$ with leading exponent $t(\tau) := \rho - \nu$~\cite[Thm.~5.2]{CM82}. If $t(\tau) > \delta$ (i.e., $\nu < \rho - \delta$), then every $\widetilde{K}_1$-finite matrix coefficient is $O(e^{-t'r})$ with $t' := \frac{t(\tau) + \delta}{2} > \delta$, so $\tau \in F_k(\widetilde{S}_1)$ by Lemma~\ref{lem:Fk}(4). Hence every $\tau \in \Omega_k$ is a unitary Langlands quotient $J(\sigma, \nu)$ with $t(\tau) = \rho - \nu \le \delta < \frac{1}{4}$ ($\nu \ge \rho - \delta > \rho - \frac{1}{4}$).
+
+\emph{Step~2 (Family~A: $\widetilde{S}_1 = \Spin(n,1)$, $n \ge 3$, $\rho = \frac{n-1}{2} \ge 1$).}
+Here $\widetilde{M} = \Spin(n - 1)$ is compact of rank $\ell := \lfloor \frac{n-1}{2} \rfloor \ge 1$. Parameterize $\sigma \in \widehat{\widetilde{M}}$ by its highest weight $\mu = (\mu_1, \dots, \mu_\ell)$ ($\mu_1 \ge \dots \ge \mu_{\ell-1} \ge |\mu_\ell|$ if $n - 1 = 2\ell$; $\mu_1 \ge \dots \ge \mu_\ell \ge 0$ if $n - 1 = 2\ell + 1$; all $\mu_j \in \ZZ$ or all $\mu_j \in \ZZ + \frac{1}{2}$). By the classification of the unitary dual of $\Spin(n,1)$~\cite{Hir62,Kos69,Thi74,Cow79,BSB83,Col85}:
+\begin{itemize}
+\item If $\sigma = \mathbf{1}_{\widetilde{M}}$ ($\mu = 0$): $I(\mathbf{1}, \nu)$ is irreducible and unitary (spherical complementary series $\mathcal{C}_t$, $t = \rho - \nu$) for $0 < \nu < \rho$; at $\nu = \rho$ its Langlands quotient is $J(\mathbf{1},\rho) = 1_{\widetilde{S}_1}$ ($t = 0$); for $\nu > \rho$ no quotient is unitary. By Frobenius reciprocity, $\dim \mathcal{H}_\tau^{K_0} = \dim \Hom_{\widetilde{M}}(\mathbf{1}_{\widetilde{M}}, \mathbf{1}_{\widetilde{M}}) = 1$ for every $\tau \in \{1_{\widetilde{S}_1}\} \cup \{\mathcal{C}_t : 0 < t < \rho\}$.
+\item If $\sigma \neq \mathbf{1}_{\widetilde{M}}$ ($\mu_1 > 0$): when $\mu$ is integral with $p \ge 1$ nonzero entries, unitarity of $J(\sigma,\nu)$ requires $\nu \le \rho - p \le \rho - 1$ (equality occurring for $\Lambda^p(\RR^{n-1})$), giving $t(\tau) = \rho - \nu \ge p \ge 1 > \delta$; when $\mu$ is half-integral (spinor), $I(\sigma,\nu)$ has no non-tempered unitary quotients for odd $n$ (for $n = 3$, $\Spin(3,1) \cong \SL(2,\CC)$ has no non-spherical non-tempered unitary irreps), and for even $n = 2\ell + 2$ ($\rho = \ell + \frac{1}{2}$) unitarity requires $\nu \le \frac{1}{2}$, giving $t(\tau) = \rho - \nu \ge \ell \ge 1 > \delta$.
+\end{itemize}
+Thus every non-$K_0$-spherical unitary irrep of $\Spin(n,1)$ lies in $F_k(\widetilde{S}_1)$, leaving only $\{1_{\widetilde{S}_1}\} \cup \{\mathcal{C}_t : 0 < t \le \delta\}$ with $t \le \delta$.
+
+\emph{Step~3 (Family~B: $\widetilde{S}_1 = \widetilde{\SU}(n,1)$, $n \ge 1$, $\rho = n \ge 1$).}
+First treat $n = 1$ ($\widetilde{\SU}(1,1) \cong \widetilde{\SL}(2,\RR)$, $\rho = 1$, $K_0 = \{1\}$, $\widetilde{M} = Z = \langle (1,\pi) \rangle \cong \ZZ$). Index $\widehat{\widetilde{M}}$ by $\alpha \in (-1, 1]$ via $\sigma_\alpha(z_0) = e^{i\pi\alpha}$. By Puk\'anszky~\cite{Puk64} and Sally~\cite[Ch.~1--2]{Sal67}, the non-tempered irreducible unitary representations with central character $\sigma_\alpha$ are exhaustively: for $\alpha = 0$, $1_{\widetilde{S}_1}$ ($t = 0$) and $\mathcal{C}_{0,t} = I(\sigma_0, 1 - t)$ ($0 < t < 1$); for $\alpha \in (-1,1)\setminus\{0\}$, $\mathcal{C}_{\alpha,t} = I(\sigma_\alpha, 1 - t)$ ($|\alpha| < t < 1$) together with the unique irreducible Langlands quotient at the first reducibility point $\nu = 1 - |\alpha|$ ($t = |\alpha|$), namely the scalar holomorphic Wallach representation $L(s)$ on $\alpha = -s \in (-1,0)$ and its conjugate $\overline{L(s)}$ on $\alpha = +s \in (0,1)$ (the other composition factor is a tempered discrete series $\mathcal{D}_{2-|\alpha|}^\pm$); for $\alpha = 1$, none ($I(\sigma_1, 0) = \mathcal{D}_1^+ \oplus \mathcal{D}_1^-$ is tempered). Every candidate with $t \le \delta < \frac{1}{4}$ satisfies $|\alpha| \le t \le \delta$ and has a $1$-dimensional $\chi_\alpha$-isotypic subspace.
+
+For all $n \ge 1$ and $s > 0$, the Bergman reproducing kernel $K_s(z, w) := (1 - \langle z, w \rangle)^{-s}$ on the unit ball $\mathbb{B}^n \subset \CC^n$ is positive-definite, realizing $L(s)$ on $\mathcal{H}_s \subset \mathcal{O}(\mathbb{B}^n)$ via $(L(s)(g)f)(z) = (c'^* z + d')^{-s} f((A'z + b')(c'^* z + d')^{-1})$ for $g^{-1} = \bigl(\begin{smallmatrix} A' & b' \\ c'^* & d' \end{smallmatrix}\bigr)$ (lifted continuously from $e$ to $\widetilde{\SU}(n,1)$). On the unit constant $e_0 \equiv 1$: $\langle L(s)(a_r) e_0, e_0 \rangle = (\cosh r)^{-s}$ (matching ${}_2F_1(0, s; n; \tanh^2 r) \equiv 1$); $L(s)(u,\theta) e_0 = e^{-is\theta} e_0$, giving $z_0$-eigenvalue $e^{-\frac{2\pi i s}{n+1}}$ and placing $L(s)$ on the ray $(\alpha, t) = (-s, s)$; its conjugate $\overline{L(s)}$ sits on $(\alpha, t) = (+s, s)$ with the same spherical function $(\cosh r)^{-s}$.
+
+Now treat $n \ge 2$ ($\rho = n \ge 2$, $\widetilde{M} \cong \SU(n-1) \times \RR$).
+\begin{enumerate}
+\item[(a)] \emph{Scalar $\widetilde{M}$-parameters ($\sigma = \sigma_\alpha^{\sph} := \omega_\alpha|_{\widetilde{M}}$):} By Gelfand--Tsetlin branching ($\SU(n)\downarrow \mathrm{S}(\Ugrp(n-1)\times\Ugrp(1))$) and Frobenius reciprocity, a principal series $I(\sigma,\nu)$ contains $\omega_\alpha$ if and only if $\sigma = \sigma_\alpha^{\sph}$, with multiplicity~$1$, and full $\widetilde{K}_1$-spectrum $\bigoplus_{p,q\ge 0}(\mathcal{H}^{p,q}(\CC^n)\boxtimes \chi_{\alpha + \frac{n+1}{n}(p-q)})$, where $\mathcal{H}^{p,q}$ is the irreducible $\SU(n)$-module of harmonic polynomials of bidegree $(p,q)$ on $S^{2n-1}$. By Kraljevi\'c~\cite{Kra73} (cf.~\cite{JW77} for $\alpha = 0$), the normalized invariant Hermitian form of $I(\sigma_\alpha^{\sph}, \nu)$ ($t := n - \nu$) on the $(p,q)$-type relative to $(0,0)$ is
+\[
+c_{p,q}(\alpha, \nu) \;=\; \frac{\bigl(\frac{t+\alpha}{2}\bigr)_p}{\bigl(\frac{2n-t+\alpha}{2}\bigr)_p}\cdot\frac{\bigl(\frac{t-\alpha}{2}\bigr)_q}{\bigl(\frac{2n-t-\alpha}{2}\bigr)_q}.
+\]
+Restricting to $t = n - \nu \in [0,\delta]$ ($\delta < \frac{1}{4}$):
+\begin{itemize}
+\item For $|\alpha| < t \le \delta$: $c_{p,q} > 0$ for all $p,q \ge 0$, giving the unitary quasi-spherical complementary series $\mathcal{C}_{\alpha,t}$.
+\item For $|\alpha| = t \in (0,\delta]$: $\alpha = -s < 0$ yields $L(s)$ (supported on $(0,q)$), $\alpha = +s > 0$ yields $\overline{L(s)}$ (supported on $(p,0)$), and $(0,0)$ yields $1_{\widetilde{S}_1}$.
+\item For $t < |\alpha| < 2n - t$: one of $c_{1,0}, c_{0,1}$ is strictly negative while $(0,0)$ and that type survive in $J(\sigma_\alpha^{\sph}, \nu)$, forcing non-unitarity.
+\item For $|\alpha| \ge 2n - t$: write $2\nu = (2n - t - |\alpha| + 2j) - (t - |\alpha| + 2j) > 2n - \frac{1}{2} \ge \frac{7}{2} > 2$, and split into two subcases:
+\begin{itemize}
+\item \emph{Pole subcase} ($|\alpha| = 2n - t + 2m$ for some $m \in \ZZ_{\ge 0}$): the $(m+1)$-th denominator factor vanishes while all $m+1$ preceding numerator factors in $(-\nu - m)_{m+1}$ are $\le -\nu < 0$. This shifts the minimal surviving $\widetilde{K}_1$-type in $J(\sigma_\alpha^{\sph},\nu)$ to $(m+1, 0)$ or $(0, m+1)$ (and even at $t = 0$, $\nu = n \ge 2$ gives $m + n \ge m + 2$, so the next type $(m+2, 0)$ or $(0, m+2)$ also survives), where the renormalized Hermitian-form ratio to the next type equals $(-\nu - m + m + 1)/1 = 1 - \nu < -\frac{3}{4} < 0$, forcing indefiniteness.
+\item \emph{Non-pole subcase} ($|\alpha| - (2n - t) \notin 2\ZZ_{\ge 0}$): at the first index $j_0 \ge 1$ where the denominator factor $2n - t - |\alpha| + 2j_0 \in (0,2)$ turns positive, the corresponding numerator factor satisfies $t - |\alpha| + 2j_0 < 2 - 2\nu < -\frac{3}{2} < 0$ (with no earlier vanishing), again forcing indefiniteness.
+\end{itemize}
+\end{itemize}
+Hence no unitary Langlands quotient with $t \le \delta$ exists for $|\alpha| > t$.
+
+\item[(b)] \emph{Non-scalar $\widetilde{M}$-parameters ($\sigma \in \widehat{\widetilde{M}}$ nontrivial on $\SU(n-1)$, possible only for $n \ge 3$):} We prove that unitarity of $\tau = J(\sigma, \nu)$ ($\nu > 0$, forced real by Hermitianness since the longest Weyl element $w_0 = \diag(I_{n-2}, -1, -1, 1) \in K_{\SU}$ fixes $\widehat{\widetilde{M}}$ pointwise) forces $\nu \le n - 1$, i.e., $t(\tau) = n - \nu \ge 1 > \delta$, uniformly across irreducible, reducible, singular, and nonintegral parameters (illustrated in Figure~\ref{fig:kraljevic}).
+
+Following Kraljevi\'c~\cite[pp.~45, 48--50, Thm.~8.7, pp.~60--61, Prop.~11.4(i)--(iii)]{Kra73}, parameterize $\sigma = \sigma_p \in \widehat{\widetilde{M}}$ by $p = (p_1, \dots, p_{n-1}) \in \RR^{n-1}$ with $p_1 \ge \dots \ge p_{n-1}$ and $p_i - p_j \in \ZZ$ for all $i,j$ (non-scalar iff $p_r - p_{r+1} \ge 1$ for some $1 \le r \le n - 2$). By Gelfand--Tsetlin branching, the $\widetilde{K}_1$-types of $I(p,\nu)$ are multiplicity-free and indexed by the interlacing box
+\[
+B(p) := \bigl\{q = (q_1, \dots, q_n) \in (p_1 + \ZZ)^n : q_1 \ge p_1 \ge q_2 \ge p_2 \ge \dots \ge p_{n-1} \ge q_n\bigr\}.
+\]
+Set $s(p) := n + \sum_{j=1}^{n-1} p_j$, $s_j := 2p_j - 2j + s(p)$ ($1 \le j \le n - 1$), $\mathcal{L} := s_1 + 2\ZZ$, and $S_{\mathrm{del}} := \{s_1, \dots, s_{n-1}\} \subset \mathcal{L}$ (with $s_1 > s_2 > \dots > s_{n-1}$). For each coordinate $\ell \in \{1, \dots, n\}$ and valid edge $q \leftrightarrow q + e_\ell$ in $B(p)$ ($q_1 \ge p_1$ for $\ell = 1$; $p_\ell \le q_\ell \le p_{\ell-1} - 1$ for $2 \le \ell \le n - 1$; $q_n \le p_{n-1} - 1$ for $\ell = n$), define the edge coordinate
+\[
+a_\ell(q_\ell) := 2q_\ell - 2(\ell - 1) + s(p) = \bigl(\Omega_{\Ugrp(n)}(q + e_\ell) - \Omega_{\Ugrp(n)}(q)\bigr) + \sum_{j=1}^{n-1} p_j \;\in\; \Lambda := \mathcal{L} \setminus S_{\mathrm{del}},
+\]
+where $\Omega_{\Ugrp(n)}(q) := \sum_{i=1}^n q_i(q_i + n + 1 - 2i)$ is the $\Ugrp(n)$ Casimir eigenvalue. As $q_\ell$ sweeps its allowed edges in $B(p)$, $a_\ell(q_\ell)$ sweeps strictly increasingly in steps of $+2$ across $\Lambda_1 = (s_1, +\infty)\cap\mathcal{L}$, $\Lambda_\ell = (s_\ell, s_{\ell-1})\cap\mathcal{L}$ ($2 \le \ell \le n - 1$), and $\Lambda_n = (-\infty, s_{n-1})\cap\mathcal{L}$, partitioning $\Lambda = \bigsqcup_{\ell=1}^n \Lambda_\ell$ into pairwise disjoint intervals separated by $S_{\mathrm{del}}$.
+
+In Kraljevi\'c's $K$-type diagram for $I(p,\nu)$~\cite[Thm.~8.7, pp.~60--61]{Kra73}, the upward arrow $q \to q + e_\ell$ vanishes iff $a_\ell(q_\ell) + \nu = 0$ (making $\{q_\ell \ge c + 1\}$ the quotient side at $a_\ell(c) = -\nu$), and the downward arrow $q + e_\ell \to q$ vanishes iff $a_\ell(q_\ell) - \nu = 0$ (making $\{q_\ell \le c\}$ the quotient side at $a_\ell(c) = +\nu$; at singular $\pm\nu \in S_{\mathrm{del}}$ no edge lies at $\pm\nu$ and no cut occurs). Since $\Lambda_1, \dots, \Lambda_n$ are disjoint and $\nu > 0$, at most one $+\nu$-cut ($a_{\ell_+}(c_+) = +\nu$) and one $-\nu$-cut ($a_{\ell_-}(c_-) = -\nu$) occur across $B(p)$, decomposing $B(p)$ into at most $4$ rectangular components, with the Langlands quotient $\tau = J(p,\nu)$ supported on the unique quotient-side box
+\[
+C_{\LQ} = \bigl\{q \in B(p) : q_{\ell_+} \le c_+ \text{ (if } +\nu \in \Lambda\text{) and } q_{\ell_-} \ge c_- + 1 \text{ (if } -\nu \in \Lambda\text{)}\bigr\},
+\]
+which is a nonempty Cartesian product $I_1 \times \dots \times I_n$ (if $\ell_+ = \ell_- =: \ell$, then $2(c_+ - c_-) = 2\nu > 0 \implies c_- + 1 \le c_+$). Every undeleted site $a = a_\ell(c) \in \Lambda \cap (-\nu, +\nu)$ survives as an uncut edge inside $C_{\LQ}$: $a_\ell(c) < +\nu$ forces $c, c + 1 \le c_+$ when $\ell = \ell_+$, and $a_\ell(c) > -\nu$ forces $c, c + 1 \ge c_- + 1$ when $\ell = \ell_-$. Along every uncut edge $q \leftrightarrow q + e_\ell$ inside $C_{\LQ}$, $\mathfrak{su}(n,1)$-invariance of the diagonal Hermitian form $h(q)\langle\cdot,\cdot\rangle_{L^2}$ yields~\cite[Prop.~11.4(i)--(iii)]{Kra73}
+\[
+h(q + e_\ell)\bigl(a_\ell(q_\ell) + \nu\bigr) = h(q)\bigl(a_\ell(q_\ell) - \nu\bigr).
+\]
+Any $a \in \Lambda \cap (-\nu, +\nu)$ would force $h(q + e_\ell)/h(q) = (a - \nu)/(a + \nu) < 0$ inside $C_{\LQ}$, making $J(p,\nu)$ non-unitary.
+
+Therefore unitarity of $\tau = J(p,\nu)$ forces $\Lambda \cap (-\nu, +\nu) = \emptyset$, i.e., $(-\nu, +\nu) \cap \mathcal{L} \subseteq S_{\mathrm{del}}$. Because $p$ is non-scalar ($p_r - p_{r+1} \ge 1$ for some $1 \le r \le n - 2$), we have $s_r - s_{r+1} = 2(p_r - p_{r+1}) + 2 \ge 4$, so the undeleted site $s_r - 2 \in \Lambda$ separates $S_{\mathrm{del}}$ into $S_{\high} = \{s_1, \dots, s_r\}$ and $S_{\low} = \{s_{r+1}, \dots, s_{n-1}\}$, each of size at most $n - 2$. Since $(-\nu, +\nu) \cap \mathcal{L}$ is a contiguous block of $\mathcal{L}$ inside $S_{\mathrm{del}}$, it cannot straddle $s_r - 2$, giving $|(-\nu, +\nu) \cap \mathcal{L}| \le n - 2$. Letting $x_0$ be the largest element of $\mathcal{L}$ with $x_0 \le -\nu$, the $(n - 1)$-th step $x_0 + 2(n - 1) \in \mathcal{L}$ must satisfy $x_0 + 2(n - 1) \ge +\nu$, whence $2\nu \le 2(n - 1)$ and $\nu \le n - 1$, i.e., $t(\tau) = n - \nu \ge 1 > \delta$ (cf.~\cite{Cow79,BSB83,EHW83,Col85}). Thus $\tau \in F_k(\widetilde{S}_1)$ by Step~1.
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small]
+  \node[font=\bfseries\footnotesize] at (0.55, 2.38) {Kraljevi\'c step-$2$ edge lattice $\mathcal{L} = 2\ZZ + 1$ for $\widetilde{\SU}(4,1)$ at non-scalar $p = (\tfrac{9}{5}, -\tfrac{1}{5}, -\tfrac{1}{5})$ ($s_1 = 7$, $s_2 = 1$, $s_3 = -1$)};
+  \def\xscale{0.65}
+  \def\xoff{-0.65}
+
+  \draw[black!60, thick, <->] (-5.85, 0) -- (7.10, 0);
+  \node[font=\scriptsize, anchor=west] at (7.15, 0) {$a \in \mathcal{L} = 2\ZZ + 1$};
+
+  \fill[PriorGreen!70] ({-3*\xscale+\xoff}, 0.56) rectangle ({3*\xscale+\xoff}, 0.94);
+  \draw[ProvedGreen, thick] ({-3*\xscale+\xoff}, 0.56) rectangle ({3*\xscale+\xoff}, 0.94);
+  \node[font=\scriptsize\bfseries, text=ProvedGreen!85!black] at ({0*\xscale+\xoff}, 0.75) {$(-3, +3)$ ($\nu = n - 1$)};
+  \node[font=\scriptsize\bfseries, text=ProvedGreen!85!black] at ({0*\xscale+\xoff}, 1.18) {Max unitary window ($0$ uncut sites)};
+  \draw[ProvedGreen, densely dotted] ({-3*\xscale+\xoff}, 0.56) -- ({-3*\xscale+\xoff}, 0);
+  \draw[ProvedGreen, densely dotted] ({3*\xscale+\xoff}, 0.56) -- ({3*\xscale+\xoff}, 0);
+
+  \fill[PriorRed!65] ({-3.7*\xscale+\xoff}, -0.96) rectangle ({3.7*\xscale+\xoff}, -0.58);
+  \draw[ProvedRed, thick, dashed] ({-3.7*\xscale+\xoff}, -0.96) rectangle ({3.7*\xscale+\xoff}, -0.58);
+  \node[font=\scriptsize\bfseries, text=ProvedRed!90!black] at ({0*\xscale+\xoff}, -0.77) {Forbidden: $\nu > 3$};
+  \node[font=\scriptsize\bfseries, text=ProvedRed!90!black] at ({0*\xscale+\xoff}, -1.24) {Catches uncut sites $a = \pm 3 \in \Lambda \;\Longrightarrow\; h(q+e_\ell)/h(q) < 0$};
+  \draw[ProvedRed, densely dotted] ({-3.7*\xscale+\xoff}, -0.58) -- ({-3.7*\xscale+\xoff}, 0);
+  \draw[ProvedRed, densely dotted] ({3.7*\xscale+\xoff}, -0.58) -- ({3.7*\xscale+\xoff}, 0);
+
+  \foreach \a in {-7, -5, -3, 3, 5, 9, 11} {
+    \fill[CurveBlue] ({\a*\xscale+\xoff}, 0) circle (3.0pt);
+    \node[font=\scriptsize, anchor=north] at ({\a*\xscale+\xoff}, -0.14) {$\a$};
+  }
+  \draw[ProvedRed, very thick] ({-3*\xscale+\xoff}, 0) circle (5.2pt);
+  \draw[ProvedRed, very thick] ({3*\xscale+\xoff}, 0) circle (5.2pt);
+  \draw[AccentGold, very thick] ({5*\xscale+\xoff}, 0) circle (5.2pt);
+
+  \foreach \a/\lbl in {-1/$s_3$, 1/$s_2$, 7/$s_1$} {
+    \fill[white] ({\a*\xscale+\xoff}, 0) circle (3.6pt);
+    \draw[black, very thick] ({\a*\xscale+\xoff}, 0) circle (3.6pt);
+    \node[font=\scriptsize, anchor=north] at ({\a*\xscale+\xoff}, -0.14) {$\a$};
+    \node[font=\scriptsize\bfseries, anchor=south] at ({\a*\xscale+\xoff}, 0.14) {\lbl};
+  }
+
+  \node[font=\scriptsize\bfseries, text=AccentGold, align=center] at ({8.4*\xscale+\xoff}, 1.54) {Non-scalar gap $s_1 - s_2 = 6 \ge 4$\\inserts undeleted $s_1 - 2 = 5 \in \Lambda_2$};
+  \draw[->, AccentGold, thick] ({7.0*\xscale+\xoff}, 1.16) -- ({5.15*\xscale+\xoff}, 0.24);
+
+  \node[font=\scriptsize, text=CurveBlue!90!black] at ({-5.0*\xscale+\xoff}, 0.34) {$\Lambda_4$};
+  \node[font=\scriptsize, text=CurveBlue!90!black] at ({4.0*\xscale+\xoff}, 0.34) {$\Lambda_2$};
+  \node[font=\scriptsize, text=CurveBlue!90!black] at ({10.0*\xscale+\xoff}, 0.34) {$\Lambda_1$};
+  \node[font=\scriptsize, text=black!80] at ({0.0*\xscale+\xoff}, -1.68) {$S_{\low} = \{s_3, s_2\} = \{-1, 1\}$ (size $2 = n - 2$)};
+  \node[font=\scriptsize, text=black!80] at ({8.2*\xscale+\xoff}, -1.68) {$S_{\high} = \{s_1\} = \{7\}$ (size $1$)};
+\end{tikzpicture}
+\caption{Kraljevi\'c's step-$2$ edge lattice $\mathcal{L} = s_1 + 2\ZZ$ for the non-scalar, nonintegral $\widetilde{M}$-parameter $p = (\frac{9}{5}, -\frac{1}{5}, -\frac{1}{5})$ of $\widetilde{\SU}(4,1)$ ($n = 4$, $\rho = 4$, $s(p) = \frac{27}{5}$). Hollow circles mark the $n - 1 = 3$ deleted sites $S_{\mathrm{del}} = \{s_1, s_2, s_3\} = \{7, 1, -1\}$ inside $\mathcal{L} = 2\ZZ + 1$; filled blue circles mark the undeleted edge coordinates $\Lambda = \mathcal{L}\setminus S_{\mathrm{del}}$. Because $p$ is non-scalar ($p_1 - p_2 = 2 \ge 1$), the gap $s_1 - s_2 = 6 \ge 4$ inserts the undeleted site $s_1 - 2 = 5 \in \Lambda_2$ (alongside $3 \in \Lambda_2$), separating $S_{\mathrm{del}}$ into $S_{\high}$ and $S_{\low}$, each of size $\le n - 2 = 2$. At the maximum unitary radius $\nu = n - 1 = 3$, the open window $(-3, +3)$ meets $\mathcal{L}$ strictly inside $S_{\low} = \{-1, +1\}$ (zero uncut sites); any $\nu > 3$ captures the uncut edge sites $a = \pm 3 \in \Lambda$, flipping the sign of the invariant Hermitian form inside $C_{\LQ}$ and forcing $t(\tau) = n - \nu \ge 1 > \delta$.}
+\label{fig:kraljevic}
+\end{figure}
+
+\emph{Step~4 (Proof of Part~(2) and boundary inclusion $t = \delta \in F_k(\widetilde{S}_1)$).}
+For every $(\alpha,t)$ with $|\alpha| \le t \le \rho$ ($\alpha = 0$ in Family~A), $\omega_\alpha$-bi-equivariance of $e_{\alpha,t}$ yields $\phi_{\alpha,t}(k_1 a_r k_2) = \omega_\alpha(k_1)\phi_{\alpha,t}(a_r)\omega_\alpha(k_2)$ ($k_1, k_2 \in \widetilde{K}_1$). On $A^+$, $\phi_{\alpha,t}(a_r)$ is the unique real-analytic even solution with $\phi_{\alpha,t}(a_0) = 1$ of the radial Casimir Jacobi differential equation (eigenvalue $t(t - 2\rho) + c_n\alpha^2$, where $c_n = 0$ in Family~A and at $n = 1$ in Family~B, and $c_n = \frac{n-1}{n+1}$ for $n \ge 2$ in Family~B), which by Pfaff's transformation~\cite[\S2]{Koo84}, \cite{Kra73} gives the exact ${}_2F_1$ formulas of Part~(2). Since all parameters of ${}_2F_1$ are $\ge 0$ (and $n/2, n > 0$), every Taylor coefficient is $\ge 0$ with constant term~$1$, giving $\phi_{\alpha,t}(a_r) \ge (\cosh r)^{-t} \ge e^{-tr} > 0$ for all $r \ge 0$. Because $c - a - b = \rho - t > \frac{3}{4} > 0$ for $t \le \delta < \frac{1}{4} < 1 \le \rho$, Gauss's summation formula gives $\phi_{\alpha,t}(a_r) = c(\alpha,t)e^{-tr} + O(e^{-(t+\gamma)r})$ with $c(\alpha,t) > 0$ and $\gamma = \min(2, 2\rho - 2\delta) > 1 > \delta$ (noting $2\rho - 2t \notin \ZZ$ for $0 < t \le \delta$, while $\phi_{0,0} \equiv 1$).
+
+Exact membership in $F_k(\widetilde{S}_1)$ on $\{|\alpha| \le t \le \delta\}$ now follows:
+\begin{itemize}
+\item For $|\alpha| \le t < \delta$: $\phi_{\alpha,t}(a_r) = c(\alpha,t)e^{-tr} + o(e^{-tr})$ ($c(\alpha,t) > 0$) with $t < \delta$ forces $\sigma_{\alpha,t} \notin F_k(\widetilde{S}_1)$ by Lemma~\ref{lem:Fk}(4).
+\item For $t = \delta$ ($|\alpha| \le \delta$): for every $\varepsilon \in (0,\frac{1}{2})$, $|\alpha| \le \delta < \delta + \varepsilon < \frac{3}{4} < 1 \le \rho$, so $\sigma_{\alpha,\delta+\varepsilon} = \mathcal{C}_{\alpha,\delta+\varepsilon}$ is unitary with leading exponent $\delta + \varepsilon > \delta$, whence $\sigma_{\alpha,\delta+\varepsilon} \in F_k(\widetilde{S}_1)$ by Lemma~\ref{lem:Fk}(4). By the ${}_2F_1$ power series, $\phi_{\alpha,\delta+\varepsilon} \to \phi_{\alpha,\delta}$ uniformly on compacta of $\widetilde{S}_1 = \widetilde{K}_1 A^+ \widetilde{K}_1$ as $\varepsilon \downarrow 0$, placing $\sigma_{\alpha,\delta}$ in $\overline{F_k(\widetilde{S}_1)} = F_k(\widetilde{S}_1)$ (Lemma~\ref{lem:Fk}(1)).
+\end{itemize}
+This completes Parts~(1) and~(2).
+
+\emph{Step~5 (Proof of Part~(3): relative Fell homeomorphism).}
+\emph{Continuity of $\Phi : \mathcal{D}_k \to \Omega_k$:} For any compact set $C \subset \widetilde{S}_1$, every $g \in C$ decomposes in $\widetilde{K}_1 A^+ \widetilde{K}_1$ as $g = k_1 a_r k_2$ with $k_1 \in \overline{\mathcal{F}_K}$ (compact) and $r \in [0, R_C]$ (since $q_Z(C) \subset \dot{G}$ is compact, where $q_Z : \widetilde{S}_1 \twoheadrightarrow \dot{G} = \widetilde{S}_1/Z$ is the quotient map), forcing $k_2 = a_r^{-1} k_1^{-1} g$ to stay in the compact set $A_{[0,R_C]}^{-1} \overline{\mathcal{F}_K}^{-1} C \cap \widetilde{K}_1$. Hence as $(\alpha_\iota, t_\iota) \to (\alpha, t)$ in $\mathcal{D}_k$, uniform convergence of ${}_2F_1$ on $[0, R_C]$ and of $\omega_{\alpha_\iota} \to \omega_\alpha$ on compacta of $\widetilde{K}_1$ gives $\phi_{\alpha_\iota, t_\iota} \to \phi_{\alpha, t}$ uniformly on $C$, proving $\sigma_{\alpha_\iota, t_\iota} \to \sigma_{\alpha, t}$ in $\Omega_k$.
+
+\emph{Continuity of $\Phi^{-1} : \Omega_k \to \mathcal{D}_k$:} Let $\tau_\iota = \sigma_{\alpha_\iota, t_\iota} \to \tau = \sigma_{\alpha, t}$ in $\Omega_k$. Choose finite sums of positive-definite functions $u_\iota(g) = \sum_{j=1}^{N_\iota} \langle \tau_\iota(g)\xi_{\iota,j}, \xi_{\iota,j} \rangle$ ($\sum_j \|\xi_{\iota,j}\|^2 = 1$) converging uniformly on compacta of $\widetilde{S}_1$ to $\phi_{\alpha,t}(g)$.
+\begin{enumerate}
+\item Evaluating at $g = z_0 \in Z$ in Family~B gives $e^{\frac{2\pi i \alpha_\iota}{n+1}} = u_\iota(z_0) \to e^{\frac{2\pi i \alpha}{n+1}}$, forcing $\alpha_\iota \to \alpha$ because $\alpha_\iota, \alpha \in (-\delta, \delta) \subset (-\frac{1}{4}, \frac{1}{4})$ (and $\alpha_\iota = \alpha = 0$ in Family~A).
+\item Letting $P_{\alpha_\iota} := \int_{\mathcal{F}_K} \overline{\omega_{\alpha_\iota}(k)}\,\tau_\iota(k)\,dk$ be the rank-$1$ orthogonal projection onto $\CC e_{\alpha_\iota, t_\iota}$, uniform convergence $\omega_{\alpha_\iota} \to \omega_\alpha$ on $\overline{\mathcal{F}_K}$ and $u_\iota \to \phi_{\alpha,t}$ on compacta yields
+\[
+c_\iota\,\phi_{\alpha_\iota, t_\iota}(g) = \iint_{\mathcal{F}_K \times \mathcal{F}_K} \omega_{\alpha_\iota}(k_1)\overline{\omega_{\alpha_\iota}(k_2)}\,u_\iota(k_1^{-1} g k_2)\,dk_1\,dk_2 \longrightarrow \phi_{\alpha,t}(g),
+\]
+where $c_\iota := \sum_j \|P_{\alpha_\iota}\xi_{\iota,j}\|^2 \to \phi_{\alpha,t}(e) = 1$. Dividing by $c_\iota$ gives $\phi_{\alpha_\iota, t_\iota}(a_r) \to \phi_{\alpha,t}(a_r)$ for every $r \ge 0$.
+\item Let $t_* \in [|\alpha|, \delta]$ be any cluster point of $(t_\iota)$ along a subnet $t_{\iota'} \to t_*$. Joint continuity of the ${}_2F_1$ formula gives $\phi_{\alpha, t_*}(a_r) = \phi_{\alpha, t}(a_r)$ for all $r \ge 0$, and comparing leading asymptotics $c(\alpha, s) e^{-sr}$ as $r \to +\infty$ forces $t_* = t$ (excluding $t_* = \delta$ since $t < \delta$). Hence $t_\iota \to t$.
+\end{enumerate}
+Thus $\Phi : \mathcal{D}_k \xrightarrow{\sim} \Omega_k$ is a homeomorphism. Finally, any net $\tau_m \in \widehat{\widetilde{S}_1}\setminus F_m(\widetilde{S}_1)$ ($m \ge 4\rho + 2$) lies in $\Omega_{4\rho+2}$ with $t(\tau_m) < \rho/m \to 0$, hence $|\alpha(\tau_m)| \le t(\tau_m) \to 0$ and $\tau_m \to 1_{\widetilde{S}_1}$.
+\end{proof}
+
+\section{Uniform spectral gap on solvable radicals}\label{app:spectral-gap}
+
+This appendix supplies the complete, self-contained proof of Proposition~\ref{prop:spectral-gap}. Let $\mathfrak{n}_1 \trianglelefteq \Lie(L)$ be the smallest ideal of $\Lie(L)$ containing $[\mathfrak{s}_1, \Lie(R)]$, and recall $N_G = \overline{\langle\langle [\tilde\gamma(\widetilde{S}_1), \pi_K^{-1}(R)] \rangle\rangle} \trianglelefteq G$.
+
+\begin{lemma}[Nilpotency and zero-fixed-abelianization of $\mathfrak{n}_1$]\label{lem:n1}
+The ideal $\mathfrak{n}_1 \trianglelefteq \Lie(L)$ is nilpotent and satisfies $\mathfrak{n}_1 = [\mathfrak{s}_1, \mathfrak{n}_1] + [\mathfrak{n}_1, \mathfrak{n}_1]$ \textup{(}that is, $(\mathfrak{n}_1/[\mathfrak{n}_1, \mathfrak{n}_1])^{\mathfrak{s}_1} = \{0\}$\textup{)}.
+\end{lemma}
+
+\begin{proof}
+By Lie's theorem, $[\Lie(L), \Lie(R)]$ lies in $\nilrad(\Lie(R))$, so $\mathfrak{n}_1$ is nilpotent. Set $\mathfrak{j} := [\mathfrak{s}_1, \mathfrak{n}_1] + [\mathfrak{n}_1, \mathfrak{n}_1] \subseteq \mathfrak{n}_1$. Then $\mathfrak{j}$ is an ideal of $\Lie(L) = \Lie(R) + \Lie(S)$: $[\mathfrak{n}_1, \mathfrak{j}] \subseteq [\mathfrak{n}_1, \mathfrak{n}_1] \subseteq \mathfrak{j}$; for $r \in \Lie(R), x \in \mathfrak{s}_1, u \in \mathfrak{n}_1$, Jacobi gives $[r, [x, u]] = [[r, x], u] + [x, [r, u]] \in [\mathfrak{n}_1, \mathfrak{n}_1] + [\mathfrak{s}_1, \mathfrak{n}_1] = \mathfrak{j}$; and $\ad(\Lie(S))$ preserves $\mathfrak{s}_1$ and $\mathfrak{n}_1$. Since $\mathfrak{s}_1$ is semisimple, $[\mathfrak{s}_1, \Lie(R)] = [\mathfrak{s}_1, [\mathfrak{s}_1, \Lie(R)]] \subseteq [\mathfrak{s}_1, \mathfrak{n}_1] \subseteq \mathfrak{j}$, so minimality of $\mathfrak{n}_1$ gives $\mathfrak{n}_1 = \mathfrak{j}$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:spectral-gap}]
+Let $\mathcal{V}(\mathfrak{n}_1)$ be the finite set of isomorphism classes of nontrivial irreducible $\mathfrak{s}_1$-subquotients of $\mathfrak{n}_1$. If $\mathcal{V}(\mathfrak{n}_1) = \emptyset$, then $[\mathfrak{s}_1, \mathfrak{n}_1] = \{0\}$, so Lemma~\ref{lem:n1} gives $\mathfrak{n}_1 = [\mathfrak{n}_1, \mathfrak{n}_1]$, forcing $\mathfrak{n}_1 = \{0\}$ by nilpotency and hence $[\mathfrak{s}_1, \Lie(R)] = \{0\}$. Then $\gamma_L(\widetilde{S}_1)$ commutes with the connected subgroup $R$ in $L = G/K$; for every $g \in \pi_K^{-1}(R)$, the map $\psi_g(x) := \tilde\gamma(x) g \tilde\gamma(x)^{-1} g^{-1} \in K$ ($x \in \widetilde{S}_1$) satisfies $\psi_g(xy) = \psi_g(y)\psi_g(x)$ by Lemma~\ref{lem:levi-lift}, so $x \mapsto \psi_g(x)^{-1}$ is a continuous homomorphism from $\widetilde{S}_1$ into $K = \varprojlim_i \overline{K}_i$, hence trivial. Thus $N_G = \{e_G\}$, and Proposition~\ref{prop:spectral-gap} holds vacuously with any $U_0$ and $k_0 := 4\rho + 1$. Assume henceforth $\mathcal{V}(\mathfrak{n}_1) \neq \emptyset$.
+
+\emph{Step~1 (Lie quotient $G_\pi$, simply connected nilpotent $\widetilde{M}_\pi$, and $\pi$-independent $\mathcal{V}(\mathfrak{n}_1)$).}
+Fix any $\pi \in \widehat{G}$ with $\pi(N_G) \neq \{1\}$. Since $K \trianglelefteq G$ is compact normal, $\widehat{K}$ is discrete and $G$ is connected, so conjugation by $G$ acts trivially on $\widehat{K}$. By irreducibility of $\pi$, $\pi|_K$ is a multiple of a single finite-dimensional $\tau \in \widehat{K}$. Thus $K_\pi := \ker(\pi|_K) = \ker\tau \trianglelefteq G$ is compact normal with $K_\pi' := K/K_\pi \cong \tau(K) \subseteq \Ugrp(\dim\tau)$ a compact Lie group, so $G_\pi := G/K_\pi$ is a connected Lie group through which $\pi$ factors (let $q_\pi : G \twoheadrightarrow G_\pi$). Decompose $\Lie(K_\pi') = \mathfrak{z}_\pi \oplus \mathfrak{k}_{\pi,\sspart}$ (compact center $\oplus$ compact semisimple ideal). Then $\mathfrak{g}_\pi := \Lie(G_\pi) = \mathfrak{k}_{\pi,\sspart} \oplus \mathfrak{g}'_\pi$ splits as a direct sum of ideals with $\mathfrak{s}_1 \subseteq \mathfrak{g}'_\pi$ (by Lemma~\ref{lem:levi-lift}). Let $\mathfrak{m}_\pi \trianglelefteq \mathfrak{g}'_\pi$ be the smallest ideal of $\mathfrak{g}'_\pi$ containing $[\mathfrak{s}_1, \rad(\mathfrak{g}'_\pi)]$. By the proof of Lemma~\ref{lem:n1}, $\mathfrak{m}_\pi \subseteq \nilrad(\mathfrak{g}'_\pi)$ is nilpotent and satisfies $\mathfrak{m}_\pi = [\mathfrak{s}_1, \mathfrak{m}_\pi] + [\mathfrak{m}_\pi, \mathfrak{m}_\pi]$. Because $\mathfrak{m}_\pi \cap \mathfrak{z}_\pi$ is $\mathfrak{s}_1$-trivial and $\mathfrak{m}_\pi/(\mathfrak{m}_\pi\cap\mathfrak{z}_\pi) \cong \mathfrak{n}_1$, Weyl's complete reducibility ensures that the set of nontrivial irreducible $\mathfrak{s}_1$-subquotients of $\mathfrak{m}_\pi$ equals the $\pi$-independent finite set $\mathcal{V}(\mathfrak{n}_1)$.
+
+Let $\widetilde{M}_\pi$ be the simply connected nilpotent Lie group with Lie algebra $\mathfrak{m}_\pi$ (acted upon by $\widetilde{S}_1$ via $\Ad$), and let $\iota_\pi : \widetilde{M}_\pi \to M_\pi \subseteq G_\pi$ be the canonical homomorphism onto the connected analytic normal subgroup $M_\pi \trianglelefteq G_\pi$ with Lie algebra $\mathfrak{m}_\pi$. Note that $\overline{M_\pi} = \overline{q_\pi(N_G)}$ even when $K_\pi'$ is disconnected: indeed, since $K_\pi'$ is normal in $G_\pi$, we have $q_\pi(\pi_K^{-1}(R)) = (q_\pi(\pi_K^{-1}(R)))^\circ \cdot K_\pi'$, Lemma~\ref{lem:levi-lift} ensures that $q_\pi(\tilde\gamma(\widetilde{S}_1))$ commutes elementwise with all components of $K_\pi'$, so $q_\pi([\tilde\gamma(\widetilde{S}_1), \pi_K^{-1}(R)]) = [q_\pi(\tilde\gamma(\widetilde{S}_1)), (q_\pi(\pi_K^{-1}(R)))^\circ] \subseteq M_\pi$, and normality of $M_\pi$ in the connected group $G_\pi$ yields $\overline{q_\pi(N_G)} = \overline{M_\pi}$. Because $\pi(N_G) \neq \{1\}$ and $\pi$ is continuous and irreducible on $G_\pi$, we have $\pi(M_\pi) \neq \{1\}$, hence $\mathcal{H}_\pi^{M_\pi} = \{0\}$. Pulling $\pi$ back along $\widetilde{S}_1 \ltimes \widetilde{M}_\pi \to G_\pi$, $(s, m) \mapsto q_\pi(\tilde\gamma(s))\iota_\pi(m)$, yields a unitary representation $\rho_\pi$ of $\widetilde{S}_1 \ltimes \widetilde{M}_\pi$ with $\mathcal{H}_{\rho_\pi}^{\widetilde{M}_\pi} = \{0\}$ and $\rho_\pi|_{\widetilde{S}_1} = \pi \circ \tilde\gamma$.
+
+\emph{Step~2 (Exact-additive quadratic form $\Phi_\nu$ and universal base gaps).}
+Fix a root $\mathfrak{sl}_2$-triple embedding $\mathfrak{sl}_2(\RR) \hookrightarrow \mathfrak{s}_1$ and let $\iota_0 : \widetilde{\SL}(2,\RR) \to \widetilde{S}_1$ be the unique continuous homomorphism integrating it. Fix compact symmetric generating neighborhoods $B_0 \subset \widetilde{\SL}(2,\RR)$ and $B_1 \subset \widetilde{S}_1$ of the identity with normalized Haar probability measures $\nu_0$ and $\nu_1$, set $\tilde\nu_0 := (\iota_0)_*(\nu_0)$ and $\nu := \frac{1}{2}(\tilde\nu_0 + \nu_1)$, and define
+\[
+\Phi_\nu(\rho, \xi) := \int_{\widetilde{S}_1} \|\rho(h)\xi - \xi\|^2\,d\nu(h) = \frac{1}{2}\int_{\widetilde{\SL}(2,\RR)} \|(\rho \circ \iota_0)(g)\xi - \xi\|^2\,d\nu_0(g) + \frac{1}{2}\int_{\widetilde{S}_1} \|\rho(h)\xi - \xi\|^2\,d\nu_1(h).
+\]
+Observe that (a) for any class $\mathcal{C} \subseteq \Sigma_{\widetilde{S}_1}$ with $1_{\widetilde{S}_1} \not\prec \bigoplus_{\rho \in \mathcal{C}} \rho$, we have $\inf_{\rho \in \mathcal{C},\, \|\xi\|=1} \int \|\rho(h)\xi - \xi\|^2\,d\nu_1(h) > 0$ (averaging the triangle inequality over $h \in B_1 \cap u^{-1}B_1$ upgrades $L^2(\nu_1)$-convergence to uniform convergence on $B_1^\circ B_1^\circ$, hence on all compacta of the connected group $\widetilde{S}_1$; identically for $\nu_0$ on $\widetilde{\SL}(2,\RR)$), and (b) $\Phi_\nu$ is strictly additive under orthogonal direct sums and direct integrals with zero constant degradation.
+
+Now isolate the two base spectral gaps:
+\begin{enumerate}
+\item \emph{Weil/metaplectic gap:} Since $1_{\widetilde{\SL}(2,\RR)} \not\prec \lambda_{\widetilde{\SL}(2,\RR)}$, there exists $\varepsilon_{\Weil} > 0$ such that every $\eta \in \Sigma_{\widetilde{\SL}(2,\RR)}$ with $\eta^{\otimes 3} \prec \lambda_{\widetilde{\SL}(2,\RR)}$ obeys $\int \|\eta(g)\xi - \xi\|^2\,d\nu_0(g) \ge \varepsilon_{\Weil}^2 \|\xi\|^2$ (otherwise almost-invariant unit vectors $\xi_m$ give $\xi_m^{\otimes 3}$ almost-invariant for $\eta_m^{\otimes 3} \prec \lambda$).
+\item \emph{Furstenberg abelian gap:} For each $V \in \mathcal{V}(\mathfrak{n}_1)$ ($V^{\mathfrak{s}_1} = \{0\}$), let $\Pi_V$ be the direct sum of a set of representatives of all cyclic unitary representations $\rho$ of $\widetilde{S}_1 \ltimes V$ with $\mathcal{H}_\rho^V = \{0\}$ (so every unitary representation of $\widetilde{S}_1 \ltimes V$ with no nonzero $V$-invariant vectors is a direct sum of copies of summands of $\Pi_V$). Then $1_{\widetilde{S}_1} \not\prec \Pi_V|_{\widetilde{S}_1}$: if unit vectors $\xi_m$ satisfied $\|\Pi_V(g)\xi_m - \xi_m\| \to 0$ uniformly on compacta of $\widetilde{S}_1$, pushing forward the spectral probability measures $\mu_m(A) = \langle E_V(A)\xi_m, \xi_m \rangle$ on $\widehat{V}\setminus\{0\}$ to the compact projective space $\mathbb{P}(\widehat{V})$ would yield an $\widetilde{S}_1$-invariant probability measure on $\mathbb{P}(\widehat{V})$; because $\widetilde{S}_1$ is non-compact simple and acts nontrivially on $\widehat{V}$, its image in $\SL(\widehat{V})$ is non-precompact, so Furstenberg's lemma~\cite[Cor.~3.2.2]{Zim84} and connectedness of $\widetilde{S}_1$ produce a proper nonzero $\widetilde{S}_1$-invariant subspace $W_0 \subsetneq \widehat{V}$ ($\dim\widehat{V} \ge 2$ since $\widetilde{S}_1 = [\widetilde{S}_1, \widetilde{S}_1]$), contradicting irreducibility of $\widehat{V}$. Hence there exists $\varepsilon_V > 0$ such that every $\rho \in \Sigma_{\widetilde{S}_1 \ltimes V}$ with $\mathcal{H}_\rho^V = \{0\}$ obeys $\int \|\rho(h)\xi - \xi\|^2\,d\nu_1(h) \ge \varepsilon_V^2 \|\xi\|^2$.
+\end{enumerate}
+Set $\varepsilon_0^2 := \frac{1}{2}\min\bigl(\varepsilon_{\Weil}^2,\, \min_{V \in \mathcal{V}(\mathfrak{n}_1)} \varepsilon_V^2\bigr) > 0$.
+
+\emph{Step~3 (Induction on $\dim M$ for simply connected nilpotent $M$).}
+We prove by induction on $\dim M$ that for every simply connected nilpotent Lie group $M$ acted upon by $\widetilde{S}_1$ with $(\mathfrak{m}/[\mathfrak{m},\mathfrak{m}])^{\mathfrak{s}_1} = \{0\}$ whose nontrivial irreducible $\mathfrak{s}_1$-subquotients all lie in $\mathcal{V}(\mathfrak{n}_1)$, and every unitary representation $\rho$ of $\widetilde{S}_1 \ltimes M$ with $\mathcal{H}_\rho^M = \{0\}$,
+\begin{equation}\label{eq:gap-ind}
+\Phi_\nu(\rho, \xi) \;\ge\; \varepsilon_0^2 \|\xi\|^2 \qquad (\forall\, \xi \in \mathcal{H}_\rho).
+\end{equation}
+Replace $M$ by $M' := M/(\ker\rho|_M)^\circ$ (still simply connected nilpotent with $(\mathfrak{m}'/[\mathfrak{m}',\mathfrak{m}'])^{\mathfrak{s}_1} = \{0\}$ and $\mathcal{H}_\rho^{M'} = \{0\}$), and set $Z_1 := Z(M')$, $\mathfrak{z}_1 := \Lie(Z_1)$.
+
+\emph{Subcase~3a ($[\mathfrak{s}_1, \mathfrak{z}_1] \neq \{0\}$).} Pick an irreducible $\mathfrak{s}_1$-submodule $V \subseteq [\mathfrak{s}_1, \mathfrak{z}_1]$ ($V \in \mathcal{V}(\mathfrak{n}_1)$). Since $V$ is central in $M'$ and $\widetilde{S}_1$-invariant, $\mathcal{H}_\rho = \mathcal{H}_\rho^V \oplus (\mathcal{H}_\rho^V)^\perp$ is $(\widetilde{S}_1\ltimes M')$-invariant; on $(\mathcal{H}_\rho^V)^\perp$, $\Phi_\nu \ge \frac{1}{2}\varepsilon_V^2 \ge \varepsilon_0^2$, while on $\mathcal{H}_\rho^V$, $\rho$ factors through the strictly smaller simply connected nilpotent quotient $M'/\exp(V)$, giving~\eqref{eq:gap-ind} by induction and additivity of $\Phi_\nu$.
+
+\emph{Subcase~3b ($[\mathfrak{s}_1, \mathfrak{z}_1] = \{0\}$).} Then $M'$ is non-abelian (as $(\mathfrak{m}'/[\mathfrak{m}',\mathfrak{m}'])^{\mathfrak{s}_1} = \{0\}$), so the second center $\mathfrak{z}_2 := \{x \in \mathfrak{m}' : [x, \mathfrak{m}'] \subseteq \mathfrak{z}_1\}$ strictly contains $\mathfrak{z}_1$. We must have $[\mathfrak{s}_1, \mathfrak{z}_2] \neq \{0\}$: otherwise for all $z \in \mathfrak{z}_2, x \in \mathfrak{s}_1, y \in \mathfrak{m}'$, $[z, [x, y]] = [[z,x], y] + [x, [z,y]] = 0$, and since $\mathfrak{m}' = [\mathfrak{s}_1, \mathfrak{m}'] + [\mathfrak{m}', \mathfrak{m}']$ is nilpotent, $[\mathfrak{s}_1, \mathfrak{m}']$ generates $\mathfrak{m}'$, forcing $z \in \mathfrak{z}_1$, a contradiction.
+
+Set $W := [\mathfrak{s}_1, \mathfrak{z}_2] \neq \{0\}$ ($W^{\mathfrak{s}_1} = \{0\}$, $[W, W] \subseteq \mathfrak{z}_1$). Fix any $\xi \in \mathcal{H}_\rho$, restrict $\rho$ to the separable cyclic $(\widetilde{S}_1 \ltimes M')$-subrepresentation generated by $\xi$, and disintegrate over the central subgroup $Z_1$: $\rho = \int_{\widehat{Z_1}}^\oplus \rho_\chi\,d\mu(\chi)$, writing each character $\chi \in \widehat{Z_1}$ as $\chi(\exp(z)) = e^{i\,d\chi(z)}$ with real-valued differential $d\chi : \mathfrak{z}_1 \to \RR$. By exact additivity of $\Phi_\nu$, it suffices to verify $\Phi_\nu(\rho_\chi, \xi_\chi) \ge \varepsilon_0^2\|\xi_\chi\|^2$ for $\mu$-a.e.\ $\chi$ (with $\mathcal{H}_{\rho_\chi}^{M'} = \{0\}$):
+\begin{itemize}
+\item \emph{Fiber with $d\chi([W,W]) \neq 0$:} Then $\omega_\chi(u,v) := d\chi([u,v])$ is a nonzero $\widetilde{S}_1$-invariant skew form on $W$. Pick an $\widetilde{S}_1$-invariant complement $W_0 \subseteq W$ to $\ker(\omega_\chi)$; then $(W_0, \omega_\chi|_{W_0}) \cong \RR^{2m}$ ($m \ge 1$) is a nontrivial symplectic $\mathfrak{s}_1$-module, hence nontrivial on $d\iota_0(\mathfrak{sl}_2(\RR))$ by simplicity of $\mathfrak{s}_1$. Pulling back $\rho_\chi$ along $\iota_0 \times \id$ on the Heisenberg semidirect product and lifting $\widetilde{\SL}(2,\RR) \to \Sp(2m,\RR)$ uniquely to $\Mp(2m,\RR)$, Stone--von Neumann gives a genuine unitary decomposition $\rho_\chi \circ \iota_0 \cong \omega_{\Weil} \otimes \sigma$ on $\widetilde{\SL}(2,\RR)$.
+
+We verify in six lines that $\omega_{\Weil}^{\otimes 3} \prec \lambda_{\widetilde{\SL}(2,\RR)}$ for every nontrivial symplectic $\widetilde{\SL}(2,\RR)$-module. Decompose $\RR^{2m}$ symplectically orthogonally into irreducible even-dimensional symplectic blocks $\Sym^{2d-1}(\RR^2)$ ($d \ge 1$), dual pairs $U \oplus U^*$ ($U \cong \Sym^{2e}(\RR^2)$, $e \ge 1$), and trivial summands, so $\omega_{\Weil}$ contains a nontrivial tensor factor $\omega_1$. Normalize $a_r = \exp(rH) \in \widetilde{\SL}(2,\RR)$ with $H = \diag(\frac{1}{2}, -\frac{1}{2})$ ($\rho_{\SL_2} = \frac{1}{2}$, Haar density $\sinh r\,dr \asymp e^r\,dr$):
+\begin{itemize}
+\item On $\Sym^{2d-1}(\RR^2)$ ($d \ge 1$): on the maximal Lagrangian $L_+ \cong \RR^d$ of positive $H$-weights $w_j = \frac{2j-1}{2}$ ($j = 1, \dots, d$, sum $W_d = \frac{d^2}{2}$), in the Schr\"odinger model $L^2(L_+)$ we have $(\omega_1(a_r)f)(x) = e^{-\frac{1}{2} W_d r} f(e^{-w_1 r} x_1, \dots, e^{-w_d r} x_d)$, so for all $f_1, f_2 \in \mathcal{S}(\RR^d)$ and $r \ge 0$,
+\[
+\bigl|\langle \omega_1(a_r) f_1, f_2 \rangle\bigr| \;\le\; e^{-\frac{d^2}{4} r}\|f_1\|_\infty \|f_2\|_1 \;\le\; e^{-\frac{1}{4} r}\|f_1\|_\infty \|f_2\|_1.
+\]
+For $\widetilde{K}_{\SL_2}$-finite (Hermite) vectors $f_1, f_2 \in \mathcal{S}(\RR^d)$ (where $\widetilde{K}_{\SL_2} \cong \RR$ is the maximal compact cover of $\widetilde{\SL}(2,\RR)$), their $\widetilde{K}_{\SL_2}$-orbits lie in compact $L^2$-spheres of finite-dimensional subspaces of $\mathcal{S}(\RR^d)$, giving $|\langle \omega_1(k_1 a_r k_2) f_1, f_2 \rangle| \le C(f_1, f_2) e^{-\frac{1}{4}r}$ uniformly in $k_1, k_2 \in \widetilde{K}_{\SL_2}$. Splitting $\omega_1 = \omega_1^+ \oplus \omega_1^-$ into even/odd Hermite subspaces (each having a single central character on $Z(\widetilde{\SL}(2,\RR))$), on every one of the $8$ parity summands $\omega_1^{\epsilon_1} \otimes \omega_1^{\epsilon_2} \otimes \omega_1^{\epsilon_3}$ all finite Hermite-tensor sums have matrix coefficients $O(e^{-\frac{3}{4}r}) \in L^2(\widetilde{\SL}(2,\RR)/Z)$ (since $2\cdot\frac{3}{4} = \frac{3}{2} > 1$).
+\item On $U \oplus U^*$ ($U \cong \Sym^{2e}(\RR^2)$, $e \ge 1$): in $L^2(U)$ with $(\omega_1(g)f)(u) = f(g^{-1}u)$ (trivial central character), split $U = U_+ \oplus U_0 \oplus U_-$ into positive $H$-weights $w_j = j$ ($1 \le j \le e$, sum $W_e = \frac{e(e+1)}{2} \ge 1$), weight~$0$, and negative weights $-w_j$. Substituting $y_{-j} = e^{+w_j r} x_{-j}$ on $U_-$ ($dx_- = e^{-W_e r}\,dy_-$) and bounding by the $\SO(2)$-invariant Schwartz seminorm $C_N(f) := \sup_{u \in U}(1 + |u|^2)^N |f(u)|$ ($N := e + 2$) gives $|\langle \omega_1(k_1 a_r k_2) f_1, f_2 \rangle| \le C'(e) C_N(f_1) C_N(f_2) e^{-W_e r} \le C(f_1, f_2) e^{-r}$ uniformly in $k_1, k_2 \in \widetilde{K}_{\SL_2}$, already in $L^2(\widetilde{\SL}(2,\RR)/Z)$.
+\end{itemize}
+By Lemma~\ref{lem:Fk}(2) (Godement mod~$Z$), $\omega_1^{\otimes 3} \prec \lambda_{\widetilde{\SL}(2,\RR)}$, so $(\rho_\chi \circ \iota_0)^{\otimes 3} \prec \lambda_{\widetilde{\SL}(2,\RR)}$ by Fell absorption, whence $\Phi_\nu(\rho_\chi, \xi_\chi) \ge \frac{1}{2}\varepsilon_{\Weil}^2 \|\xi_\chi\|^2 \ge \varepsilon_0^2 \|\xi_\chi\|^2$.
+
+\item \emph{Fiber with $d\chi([W,W]) = 0$:} Here $\rho_\chi(\exp(W))$ is abelian. Split $\mathcal{H}_{\rho_\chi} = \mathcal{H}_0^W \oplus (\mathcal{H}_0^W)^\perp$, where $\mathcal{H}_0^W := \{\eta \in \mathcal{H}_{\rho_\chi} : \rho_\chi(\exp(W))\eta = \eta\}$ is the $\exp(W)$-invariant subspace. If $\mathcal{H}_0^W \neq \{0\}$, then $d\chi([W, \mathfrak{m}']) = 0$: if $d\chi([w, y]) \neq 0$ for some $w \in W, y \in \mathfrak{m}'$ and $0 \neq \eta \in \mathcal{H}_0^W$, then $\rho_\chi(\exp(ty))\eta$ ($t \in \RR$) would be eigenvectors of $\rho_\chi(\exp(sw))$ with distinct eigenvalues $e^{ist\,d\chi([w,y])}$, hence pairwise orthogonal, contradicting strong continuity at $t = 0$. Thus $\mathcal{H}_0^W$ is $(\widetilde{S}_1\ltimes M')$-invariant. On $(\mathcal{H}_0^W)^\perp$, decomposing $W = V_1 \oplus \dots \oplus V_r$ ($V_j \in \mathcal{V}(\mathfrak{n}_1)$) produces commuting $\widetilde{S}_1$-equivariant projections $P_j$ onto $((\mathcal{H}_0^W)^\perp)^{V_j}$ with $P_1\cdots P_r = 0$, decomposing $(\mathcal{H}_0^W)^\perp = \bigoplus_{j=1}^r \im(P_1\cdots P_{j-1}(I - P_j))$ on which $\Phi_\nu \ge \frac{1}{2}\varepsilon_{V_j}^2 \ge \varepsilon_0^2$. On $\mathcal{H}_0^W$ (when nonzero), $\mathfrak{h}_W := W + [W, \mathfrak{m}']$ is a nonzero $\widetilde{S}_1$-invariant ideal of $\mathfrak{m}'$ (as $[W,\mathfrak{m}'] \subseteq \mathfrak{z}_1$), so $H_W := \exp(\mathfrak{h}_W) \trianglelefteq M'$ is a closed, connected, simply connected, $\widetilde{S}_1$-invariant normal subgroup acting trivially on $\mathcal{H}_0^W$; thus $\rho_\chi|_{\mathcal{H}_0^W}$ factors through $M'/H_W$ of strictly smaller dimension, giving $\Phi_\nu \ge \varepsilon_0^2$ by induction.
+\end{itemize}
+This proves~\eqref{eq:gap-ind}.
+
+\emph{Step~4 (Passing from $U_0$ to $\widetilde{F}_k$ with $k \ge k_0 + 1$).}
+Applying~\eqref{eq:gap-ind} to $\rho_\pi$ on $\widetilde{S}_1 \ltimes \widetilde{M}_\pi$ for every $\pi \in \widehat{G}$ with $\pi(N_G) \neq \{1\}$ shows $\supp(\pi \circ \tilde\gamma) \cap U_0 = \emptyset$ for the open Fell neighborhood $U_0 := \{\tau \in \widehat{\widetilde{S}_1} : \exists\,\|\xi\|=1,\ \Phi_\nu(\tau,\xi) < \varepsilon_0^2\}$ of $1_{\widetilde{S}_1}$. By Proposition~\ref{prop:slow-dual}(3), every net $\tau_m \in \widehat{\widetilde{S}_1}\setminus F_m(\widetilde{S}_1)$ converges to $1_{\widetilde{S}_1}$ as $m \to \infty$, so there exists $k_0 = k_0(G) \ge 4\rho + 1$ with $\widehat{\widetilde{S}_1}\setminus F_{k_0}(\widetilde{S}_1) \subseteq U_0$. Now let $k \ge k_0 + 1$ and suppose $\pi \in \widehat{G}$ satisfies $\pi(N_G) \neq \{1\}$. Then $\supp(\pi \circ \tilde\gamma) \subseteq F_{k_0}(\widetilde{S}_1)$, so
+\[
+(\pi \circ \tilde\gamma)^{\otimes k} \;\prec\; \bigoplus_{\tau_1, \dots, \tau_k \in F_{k_0}(\widetilde{S}_1)} (\tau_1 \otimes \dots \otimes \tau_k).
+\]
+For any $\tau_1, \dots, \tau_k \in F_{k_0}(\widetilde{S}_1)$ and any finite sum $w$ of pure tensors of $\widetilde{K}_1$-finite vectors in $\mathcal{H}_{\tau_1}\otimes_2\dots\otimes_2\mathcal{H}_{\tau_k}$, Lemma~\ref{lem:Fk}(3) bounds $|\langle (\tau_1\otimes\dots\otimes\tau_k)(g)w, w \rangle| \le C(w)\,\Xi_{\dot{G}}(gZ)^{k/k_0}$ uniformly for all $g \in \widetilde{S}_1$, which belongs to $L^2(\dot{G})$ because $2\frac{k}{k_0}\rho > 2\rho$. By Lemma~\ref{lem:Fk}(2) on this dense subspace, $\tau_1 \otimes \dots \otimes \tau_k \prec \lambda_{\widetilde{S}_1}$, whence $(\pi \circ \tilde\gamma)^{\otimes k} \prec \lambda_{\widetilde{S}_1}$, i.e., $\pi \in \widetilde{F}_k$. Equivalently, every $\pi \in \widehat{G}\setminus \widetilde{F}_k$ satisfies $\pi(N_G) = \{1\}$.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{BSB83}
+M.~W.~Baldoni-Silva and D.~Barbasch, \emph{The unitary spectrum for real rank one groups}, Invent.\ Math.\ \textbf{72} (1983), 27--55.
+
+\bibitem{Bar47}
+V.~Bargmann, \emph{Irreducible unitary representations of the Lorentz group}, Ann.\ of Math.\ (2) \textbf{48} (1947), 568--640.
+
+\bibitem{BMS67}
+H.~Bass, J.~Milnor, and J.-P.~Serre, \emph{Solution of the congruence subgroup problem for $\mathrm{SL}_n$ ($n \ge 3$) and $\mathrm{Sp}_{2n}$ ($n \ge 2$)}, Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{33} (1967), 59--137.
+
+\bibitem{Bek99}
+M.~B.~Bekka, \emph{On the full $C^*$-algebras of arithmetic groups and the congruence subgroup problem}, Forum Math.\ \textbf{11} (1999), 705--715.
+
+\bibitem{BHV08}
+B.~Bekka, P.~de la Harpe, and A.~Valette, \emph{Kazhdan's Property (T)}, New Math.\ Monogr.~\textbf{11}, Cambridge Univ.\ Press, Cambridge, 2008.
+
+\bibitem{CM82}
+W.~Casselman and D.~Mili\v{c}i\'c, \emph{Asymptotic behavior of matrix coefficients of admissible representations}, Duke Math.\ J.\ \textbf{49} (1982), 869--930.
+
+\bibitem{Col85}
+D.~H.~Collingwood, \emph{Representations of Rank One Lie Groups}, Pitman Res.\ Notes Math.~\textbf{137}, Pitman, Boston, 1985.
+
+\bibitem{Con78}
+A.~Connes, \emph{On the cohomology of operator algebras}, J.\ Funct.\ Anal.\ \textbf{28} (1978), 248--253.
+
+\bibitem{Cow79}
+M.~Cowling, \emph{Sur les coefficients des repr\'esentations unitaires des groupes de Lie simples}, in \emph{Analyse Harmonique sur les Groupes de Lie II}, Lecture Notes in Math.~\textbf{739}, Springer, Berlin, 1979, pp.~132--178.
+
+\bibitem{CHH88}
+M.~Cowling, U.~Haagerup, and R.~Howe, \emph{Almost $L^2$ matrix coefficients}, J.\ Reine Angew.\ Math.\ \textbf{387} (1988), 97--110.
+
+\bibitem{Dal04}
+H.~G.~Dales, MathSciNet review MR2055055 of Runde and Spronk (2004).
+
+\bibitem{Dix77}
+J.~Dixmier, \emph{$C^*$-Algebras}, North-Holland, Amsterdam, 1977.
+
+\bibitem{ER00}
+E.~G.~Effros and Z.-J.~Ruan, \emph{Operator Spaces}, London Math.\ Soc.\ Monogr.\ (N.S.)~\textbf{23}, Oxford Univ.\ Press, New York, 2000.
+
+\bibitem{EHW83}
+T.~J.~Enright, R.~Howe, and N.~R.~Wallach, \emph{A classification of unitary highest weight modules}, in \emph{Representation Theory of Reductive Groups}, Progr.\ Math.~\textbf{40}, Birkh\"auser, Boston, 1983, pp.~97--143.
+
+\bibitem{Eym64}
+P.~Eymard, \emph{L'alg\`ebre de Fourier d'un groupe localement compact}, Bull.\ Soc.\ Math.\ France \textbf{92} (1964), 181--236.
+
+\bibitem{FR05}
+B.~E.~Forrest and V.~Runde, \emph{Amenability and weak amenability of the Fourier algebra}, Math.\ Z.\ \textbf{250} (2005), 731--744.
+
+\bibitem{HC53}
+Harish-Chandra, \emph{Representations of a semisimple Lie group on a Banach space.~I}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{75} (1953), 185--243.
+
+\bibitem{Hir62}
+T.~Hirai, \emph{On irreducible representations of the Lorentz group of $n$-th order}, Proc.\ Japan Acad.\ \textbf{38} (1962), 258--262.
+
+\bibitem{Iwa49}
+K.~Iwasawa, \emph{On some types of topological groups}, Ann.\ of Math.\ (2) \textbf{50} (1949), 507--558.
+
+\bibitem{Joh72}
+B.~E.~Johnson, \emph{Cohomology in Banach Algebras}, Mem.\ Amer.\ Math.\ Soc.~\textbf{127}, Amer.\ Math.\ Soc., Providence, RI, 1972.
+
+\bibitem{Joh94}
+B.~E.~Johnson, \emph{Non-amenability of the Fourier algebra of a compact group}, J.\ London Math.\ Soc.\ (2) \textbf{50} (1994), 361--374.
+
+\bibitem{JW77}
+K.~D.~Johnson and N.~R.~Wallach, \emph{Composition series and intertwining operators for the spherical principal series.~I}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{229} (1977), 137--173.
+
+\bibitem{KL18}
+E.~Kaniuth and A.~T.-M.~Lau, \emph{Fourier and Fourier--Stieltjes Algebras on Locally Compact Groups}, Math.\ Surveys Monogr.~\textbf{231}, Amer.\ Math.\ Soc., Providence, RI, 2018.
+
+\bibitem{Koo84}
+T.~H.~Koornwinder, \emph{Jacobi functions and analysis on noncompact semisimple Lie groups}, in \emph{Special Functions: Group Theoretical Aspects and Applications}, Reidel, Dordrecht, 1984, pp.~1--85.
+
+\bibitem{Kos69}
+B.~Kostant, \emph{On the existence and irreducibility of certain series of representations}, Bull.\ Amer.\ Math.\ Soc.\ \textbf{75} (1969), 627--642.
+
+\bibitem{Kra73}
+H.~Kraljevi\'c, \emph{Representations of the universal covering group of the group $\mathrm{SU}(n,1)$}, Glasnik Mat.\ Ser.~III \textbf{8}(28) (1973), 23--72.
+
+\bibitem{Kra83}
+J.~Kraus, \emph{The slice map problem for $\sigma$-weakly closed subspaces of von Neumann algebras}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{279} (1983), 357--376.
+
+\bibitem{Mar91}
+G.~A.~Margulis, \emph{Discrete Subgroups of Semisimple Lie Groups}, Ergeb.\ Math.\ Grenzgeb.\ (3)~\textbf{17}, Springer, Berlin, 1991.
+
+\bibitem{MZ55}
+D.~Montgomery and L.~Zippin, \emph{Topological Transformation Groups}, Interscience, New York, 1955.
+
+\bibitem{Ped79}
+G.~K.~Pedersen, \emph{$C^*$-Algebras and Their Automorphism Groups}, London Math.\ Soc.\ Monogr.~\textbf{14}, Academic Press, London, 1979.
+
+\bibitem{Puk64}
+L.~Puk\'anszky, \emph{The Plancherel formula for the universal covering group of $\mathrm{SL}(\mathbb{R},2)$}, Math.\ Ann.\ \textbf{156} (1964), 96--143.
+
+\bibitem{Rep78}
+J.~Repka, \emph{Tensor products of unitary representations of $\mathrm{SL}_2(\mathbb{R})$}, Amer.\ J.\ Math.\ \textbf{100} (1978), 747--774.
+
+\bibitem{Rua95}
+Z.-J.~Ruan, \emph{The operator amenability of $A(G)$}, Amer.\ J.\ Math.\ \textbf{117} (1995), 1449--1474.
+
+\bibitem{Run01}
+V.~Runde, \emph{Amenability for dual Banach algebras}, Studia Math.\ \textbf{148} (2001), 47--66.
+
+\bibitem{Run03}
+V.~Runde, \emph{Connes-amenability and normal, virtual diagonals for measure algebras.~II}, Bull.\ Austral.\ Math.\ Soc.\ \textbf{68} (2003), 325--328.
+
+\bibitem{Run04}
+V.~Runde, \emph{Dual Banach algebras: Connes-amenability, normal, virtual diagonals, and injectivity of the predual bimodule}, Math.\ Scand.\ \textbf{95} (2004), 124--144.
+
+\bibitem{Run06}
+V.~Runde, \emph{A Connes-amenable, dual Banach algebra need not have a normal, virtual diagonal}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{358} (2006), 391--402.
+
+\bibitem{Run20}
+V.~Runde, \emph{Amenable Banach Algebras: A Panorama}, Springer Monogr.\ Math., Springer, New York, 2020.
+
+\bibitem{RS04}
+V.~Runde and N.~Spronk, \emph{Operator amenability of Fourier--Stieltjes algebras}, Math.\ Proc.\ Cambridge Philos.\ Soc.\ \textbf{136} (2004), 675--686.
+
+\bibitem{RSW26}
+V.~Runde, N.~Spronk, and M.~Wiersma, \emph{On operator Connes-amenability of the Fourier--Stieltjes algebra}, Proc.\ Amer.\ Math.\ Soc.\ (2026), DOI~10.1090/proc/17816,\newline \url{https://arxiv.org/abs/2512.13464}
+
+\bibitem{RU15}
+V.~Runde and F.~Uygul, \emph{Connes-amenability of Fourier--Stieltjes algebras}, Bull.\ Lond.\ Math.\ Soc.\ \textbf{47} (2015), 555--564.
+
+\bibitem{Sal67}
+P.~J.~Sally, Jr., \emph{Analytic continuation of the irreducible unitary representations of the universal covering group of $\mathrm{SL}(2,\mathbb{R})$}, Mem.\ Amer.\ Math.\ Soc.~\textbf{69}, Amer.\ Math.\ Soc., Providence, RI, 1967.
+
+\bibitem{Spr20}
+N.~Spronk, \emph{On operator amenability of Fourier--Stieltjes algebras}, Bull.\ Sci.\ Math.\ \textbf{158} (2020), 102823, 16~pp.
+
+\bibitem{Thi74}
+E.~Thieleker, \emph{The unitary representations of the generalized Lorentz groups}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{199} (1974), 327--367.
+
+\bibitem{Tom67}
+J.~Tomiyama, \emph{Applications of Fubini type theorem to the tensor products of $C^*$-algebras}, T\^ohoku Math.\ J.\ (2) \textbf{19} (1967), 213--226.
+
+\bibitem{Was76}
+S.~Wassermann, \emph{The slice map problem for $C^*$-algebras}, Proc.\ London Math.\ Soc.\ (3) \textbf{32} (1976), 537--559.
+
+\bibitem{Zim84}
+R.~J.~Zimmer, \emph{Ergodic Theory and Semisimple Groups}, Monogr.\ Math.~\textbf{81}, Birkh\"auser, Basel, 1984.
+
+\end{thebibliography}
+
+\end{document}
