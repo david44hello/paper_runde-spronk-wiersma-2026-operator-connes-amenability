@@ -6,9 +6,9 @@ A concise reader's map of the Lean 4 formalization of *Runde, Spronk, and Wiersm
 
 | File | Role |
 |---|---|
-| [`RegistryChallenge.lean`](RegistryChallenge.lean) | Standalone Mathlib-only 7-theorem challenge (`272` lines, pure term-mode, zero library imports, `7` open `sorry` placeholders) |
+| [`RegistryChallenge.lean`](RegistryChallenge.lean) | Standalone Mathlib-only 1-theorem Palomar challenge (`57` lines, pure term-mode, zero custom definitions, zero library imports, `1` open `sorry` placeholder for `Rsw084Registry.thm_measure_tensor_additivity`, sole declaration selected by `lean/comparator.json`) |
 | [`RegistrySolution.lean`](RegistrySolution.lean) | Proved standalone solution matching `RegistryChallenge.lean` verbatim (`0` `sorry`) |
-| [`PrintAxioms.lean`](PrintAxioms.lean) | Quick public `#check` and `#print axioms` verification for the 7 headline theorems |
+| [`PrintAxioms.lean`](PrintAxioms.lean) | Quick public `#check` and `#print axioms` verification for 7 companion library declarations in `Rsw084` (outside `lean/comparator.json`) |
 | [`Rsw084/Paper/Statements.lean`](Rsw084/Paper/Statements.lean) | All 15 numbered paper results plus 5 structure non-vacuity witnesses (`0` `sorry`) |
 | [`../comparator/Challenge.lean`](../comparator/Challenge.lean) | Full 20-declaration minimal-mode comparator challenge |
 | [`CLAIM_MAP.tsv`](CLAIM_MAP.tsv) | Paper-claim to Lean-declaration mapping with exact TeX line numbers |
@@ -38,8 +38,10 @@ All proofs inside `Rsw084/` and `RegistrySolution.lean` rely strictly on Mathlib
 
 ## 5. How This Release Was Checked
 
-- **Cold build & axiom audit:** `bash scripts/check.sh` on Lean `v4.35.0` (`2,872` jobs, `0` errors, `0` warnings, `AUDIT.md` exact match); `lake env lean PrintAxioms.lean` confirms all 7 flagship theorems depend strictly on `[propext, Classical.choice, Quot.sound]`.
+- **Cold build & axiom audit:** `bash scripts/check.sh` on Lean `v4.35.0` (`2,872` jobs, `0` errors, `0` warnings, `AUDIT.md` exact match); `lake env lean PrintAxioms.lean` confirms the 7 inspected companion declarations in `Rsw084` (and `Rsw084Registry.thm_measure_tensor_additivity`) depend strictly on `[propext, Classical.choice, Quot.sound]`.
 - **Independent whole-library kernel replay (`7/7`):** `scripts/kernel_replay.sh` (`36,965` exported records, `420/420` safe names, `0` skipped) accepted by `leanchecker --from-export`, `leanchecker-paranoid --from-export`, `lean4lean --import` (`36,962`), toolchain `nanoda` (`38,739`), `con-leche --verified` (`36,965`), `con-ron --verified` (`36,965`), plus standalone `nanoda 0.4.32` (`38,739` declarations, `0` errors).
-- **Sandboxed `lake comparator` (`7/7`):** Both the 7-theorem standalone pair (`RegistryChallenge` vs `RegistrySolution`, `lean/comparator.json`) and the full 20-declaration pair (`comparator/Challenge.lean` vs `Rsw084`, `comparator/comparator.json`) passed in standard mode, external `nanoda 0.4.32` mode, and `--paranoid` mode (all 6 kernels), alongside a mutated-definition negative control rejected with exit `1`.
+- **Sandboxed `lake comparator`:**
+  - **`lean/comparator.json` (sole target `Rsw084Registry.thm_measure_tensor_additivity`, `RegistryChallenge` vs `RegistrySolution`):** Verified on `palomar/v2.03` (`76784734`) and carried over with `0`-byte non-comment diff (hosted `palomar-preflight` run `48106239423` + `con-ron` + `nanoda` `pass`).
+  - **`comparator/comparator.json` (separate 20-declaration companion check, `comparator/Challenge.lean` vs `Rsw084`):** Verified separately on `palomar/v2.01` (`d3ba984`, identical under `0`-byte diff across `lean/Rsw084/` and `comparator/` through `v2.03` `7678473`) in standard mode, external `nanoda 0.4.32` mode, and `--paranoid` mode (all 6 kernels), alongside a mutated-definition negative control rejected with exit `1`.
 
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.

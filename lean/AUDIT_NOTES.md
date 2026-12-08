@@ -12,8 +12,10 @@ Fourier–Stieltjes algebras `B(G) = C*(G)*`, Effros–Ruan operator space proje
 or deep structure/classification theorems of semisimple Lie groups and arithmetic lattices, the
 formalization is structured into two transparent layers:
 
-1. **Unconditional pure-Mathlib core engines** (all seven flagship targets of `RegistryChallenge.lean`
-   and the concrete components of `Rsw084/Paper/Statements.lean`):
+1. **Unconditional pure-Mathlib core engines** (the sole target
+   `Rsw084Registry.thm_measure_tensor_additivity` selected by `lean/comparator.json` in
+   `RegistryChallenge.lean`, together with the concrete companion library components of
+   `Rsw084/Paper/Statements.lean` checked separately via `comparator/comparator.json`):
    - Bolzano–Weierstrass diagonal exclusion (`dist ≥ 1/2`), Goursat's isomorphism for finite simple
      quotients `|G/N| > |G/K|`, exact Hilbert-space Schur-orthogonality `1/k` decay, orthogonal
      central-projection `ℓ¹`-summability, and finite-multiplicity `c_0`-vanishing (Theorem 2, Steps 2–4);

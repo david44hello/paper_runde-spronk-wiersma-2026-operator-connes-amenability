@@ -12,17 +12,19 @@ project:
     analysis and measure-concentration theorem proved in lean/Rsw084/ and
     lean/RegistrySolution.lean from Lean's three standard axioms (propext, Classical.choice,
     Quot.sound) alone, with zero custom Lean axioms, zero native_decide, and zero proof holes:
-    given k > 0, 0 <= a < delta < 1, t_1, t_2 > 0, gamma > delta, a finite Borel measure nu on R,
-    a measurable kernel phi(t, r) on [a, delta) satisfying e^{-tr} <= phi(t, r) <= M e^{-tr},
-    lim_{r -> infinity} e^{tr} phi(t, r) = c(t) > 0, and
-    |phi(t, r) - c(t) e^{-tr}| <= C_1 e^{-(t + gamma) r}, a remainder
-    |R(r)| <= B (1 + r)^{1/k} e^{-delta r}, and
-    psi(r) = int_{[a, delta)} phi(t, r) dnu(t) + R(r) satisfying
+    given a positive integer k > 0, real parameters 0 <= a < delta < 1, t_1, t_2 > 0,
+    gamma > delta, B, D, M >= 0, a finite Borel measure nu on R, a kernel phi(t, r) that is
+    measurable in t for each fixed r >= 0 and satisfies on [a, delta) for all r >= 0:
+    e^{-tr} <= phi(t, r) <= M e^{-tr}, lim_{r -> infinity} e^{tr} phi(t, r) = c(t) > 0, and
+    |phi(t, r) - c(t) e^{-tr}| <= C_1(t) e^{-(t + gamma) r} with a nonnegative constant C_1(t)
+    that may depend on t, a remainder |R(r)| <= B (1 + r)^{1/k} e^{-delta r} for all r >= 0,
+    and psi(r) = int_{[a, delta)} phi(t, r) dnu(t) + R(r) satisfying
     |psi(r) - C_w e^{-(t_1 + t_2) r}| <= D e^{-(t_1 + t_2 + 1) r} for all r >= 0:
-    (1) when t_1 + t_2 >= delta, the measure vanishes on the whole strip, nu([a, delta)) = 0; and
-    (2) when a <= t_1 + t_2 < delta, nu vanishes on both [a, t_1 + t_2) and (t_1 + t_2, delta),
-    and concentrates entirely on the single atom {t_1 + t_2} with exact mass
-    nu({t_1 + t_2}) = C_w / c(t_1 + t_2).
+    (1) when t_1 + t_2 >= delta, the restriction of nu to [a, delta) vanishes, nu([a, delta)) = 0;
+    and (2) when a <= t_1 + t_2 < delta, the restriction of nu to [a, delta) vanishes on both
+    [a, t_1 + t_2) and (t_1 + t_2, delta) and is supported on {t_1 + t_2} with exact mass
+    nu({t_1 + t_2}) = C_w / c(t_1 + t_2) (which is a single atom when C_w > 0, and the
+    restricted measure is zero when C_w = 0).
     In the paper, this measure-concentration theorem is combined with classical external
     locally-compact-group, Fourier-Stieltjes algebra B(G), Effros-Ruan operator-space, semisimple
     Lie-group, and arithmetic-lattice theorems (all outside the Lean development) to deduce
@@ -235,11 +237,15 @@ fidelity:
     The single compared theorem in lean/RegistryChallenge.lean (thm_measure_tensor_additivity,
     Proposition 4.3) is stated and proved 100% unconditionally in pure Mathlib types with zero
     custom definitions and zero external hypotheses, matching the paper's Proposition 4.3
-    verbatim (strip [a, delta) with 0 <= a < delta < 1, finite Borel measure nu, exponentially
-    decaying kernel phi(t, r) ~ c(t) e^{-t r} with error O(e^{-(t + gamma) r}) for gamma > delta,
-    remainder O((1 + r)^{1/k} e^{-delta r}), and target asymptotics C_w e^{-(t_1 + t_2) r} +
-    O(e^{-(t_1 + t_2 + 1) r}) forcing either nu([a, delta)) = 0 when t_1 + t_2 >= delta or atomic
-    concentration on {t_1 + t_2} with mass C_w / c(t_1 + t_2) when a <= t_1 + t_2 < delta).
+    verbatim (positive integer k > 0, strip [a, delta) with 0 <= a < delta < 1, finite Borel
+    measure nu on R, kernel phi(t, r) measurable in t for each fixed r >= 0 with
+    phi(t, r) ~ c(t) e^{-t r} and error |phi(t, r) - c(t) e^{-t r}| <= C_1(t) e^{-(t + gamma) r}
+    for all r >= 0 with t-dependent constant C_1(t) >= 0 and gamma > delta, remainder
+    O((1 + r)^{1/k} e^{-delta r}), and target asymptotics C_w e^{-(t_1 + t_2) r} +
+    O(e^{-(t_1 + t_2 + 1) r}) forcing the restriction of nu to [a, delta) either to vanish when
+    t_1 + t_2 >= delta or to be supported on {t_1 + t_2} with mass C_w / c(t_1 + t_2) when
+    a <= t_1 + t_2 < delta, giving a single atom when C_w > 0 and the zero restricted measure
+    when C_w = 0).
     Because Mathlib v4.35.0 does not yet formalize locally compact group C*-algebras,
     Fourier-Stieltjes algebras B(G), Effros-Ruan operator-space projective tensor products, or
     semisimple Lie-group spherical harmonic analysis, the paper's external bridges applying
@@ -268,13 +274,15 @@ alignment:
   namespace: Rsw084Registry
   statements:
   - source: >-
-      Proposition 4.3: Measure-theoretic tensor-product additivity for k > 0, 0 <= a < delta < 1,
-      t_1, t_2 > 0, gamma > delta, finite Borel measure nu on R, measurable kernel phi on [a, delta)
-      with e^{-tr} <= phi(t, r) <= M e^{-tr} and |phi(t, r) - c(t) e^{-tr}| <= C_1 e^{-(t+gamma)r}
-      (c(t) > 0), remainder |R(r)| <= B (1+r)^{1/k} e^{-delta r}, and
-      |psi(r) - C_w e^{-(t_1+t_2)r}| <= D e^{-(t_1+t_2+1)r}: nu([a, delta)) = 0 when
-      t_1 + t_2 >= delta, and atomic concentration on {t_1 + t_2} with mass C_w / c(t_1 + t_2)
-      when a <= t_1 + t_2 < delta
+      Proposition 4.3: Measure-theoretic tensor-product additivity for positive integer k > 0,
+      0 <= a < delta < 1, t_1, t_2 > 0, gamma > delta, finite Borel measure nu on R, kernel
+      phi(t, r) measurable in t for each fixed r >= 0 with e^{-tr} <= phi(t, r) <= M e^{-tr} and
+      |phi(t, r) - c(t) e^{-tr}| <= C_1(t) e^{-(t+gamma)r} for all r >= 0 with t-dependent
+      C_1(t) >= 0 (c(t) > 0), remainder |R(r)| <= B (1+r)^{1/k} e^{-delta r}, and
+      |psi(r) - C_w e^{-(t_1+t_2)r}| <= D e^{-(t_1+t_2+1)r}: the restriction of nu to [a, delta)
+      vanishes when t_1 + t_2 >= delta, and when a <= t_1 + t_2 < delta it is supported on
+      {t_1 + t_2} with mass C_w / c(t_1 + t_2) (a single atom when C_w > 0, and zero when
+      C_w = 0)
     lean: Rsw084Registry.thm_measure_tensor_additivity
     module: RegistryChallenge
     status: proved

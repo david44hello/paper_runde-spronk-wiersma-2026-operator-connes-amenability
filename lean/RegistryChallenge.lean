@@ -25,11 +25,11 @@ analytical and algebraic engines of the paper live in `Rsw084/` (not selected in
 namespace Rsw084Registry
 open MeasureTheory
 
-/-- Proposition 4.3 (`prop:additivity`): Exact measure-theoretic tensor-product additivity modulo
-`O((1 + r)^{1/k} e^{-δ r})` for finite Borel measures `ν` on `[a, δ)` integrated against
-exponentially decaying kernels `φ(t, r) ~ c(t) e^{-t r}` with error `O(e^{-(t + γ) r})` (`γ > δ`).
-When `t₁ + t₂ ≥ δ`, `ν([a, δ)) = 0`; when `a ≤ t₁ + t₂ < δ`, `ν` vanishes on `[a, t₁ + t₂)` and
-`(t₁ + t₂, δ)` and concentrates on the single atom `{t₁ + t₂}` with mass `Cw / c(t₁ + t₂)`. -/
+/-- Proposition 4.3 (`prop:additivity`): Exact measure-theoretic tensor-product additivity for
+positive integer `k > 0`, finite Borel measure `ν` on `ℝ`, and kernel `φ(t, r)` measurable in `t`
+for each fixed `r ≥ 0` with `|φ(t, r) - c(t) e^{-t r}| ≤ C₁(t) e^{-(t + γ) r}` (`γ > δ`).
+When `t₁ + t₂ ≥ δ`, `ν([a, δ)) = 0`; when `a ≤ t₁ + t₂ < δ`, the restriction of `ν` to `[a, δ)`
+is supported on `{t₁ + t₂}` with mass `Cw / c(t₁ + t₂)` (atom if `Cw > 0`, zero if `Cw = 0`). -/
 theorem thm_measure_tensor_additivity
     (k : ℕ) (hk : 0 < k) (a δ t₁ t₂ Cw B D M γ : ℝ)
     (hδ : 0 < δ) (hδ1 : δ < 1) (ha : 0 ≤ a) (haδ : a < δ)
