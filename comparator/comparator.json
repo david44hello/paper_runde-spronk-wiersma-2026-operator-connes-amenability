@@ -1,0 +1,32 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Rsw084",
+  "theorem_names": [
+    "Rsw084.lem_2_1_quotient",
+    "Rsw084.prop_2_2_sl2r",
+    "Rsw084.lem_3_1_levi_lift",
+    "Rsw084.lem_3_2_mautner",
+    "Rsw084.prop_3_3_case1",
+    "Rsw084.lem_4_1_Fk",
+    "Rsw084.prop_4_2_slow_dual",
+    "Rsw084.prop_4_3_additivity",
+    "Rsw084.lem_b_1_n1",
+    "Rsw084.prop_4_4_spectral_gap",
+    "Rsw084.prop_4_5_case2",
+    "Rsw084.thm_1_connected",
+    "Rsw084.thm_2_discrete",
+    "Rsw084.thm_3_vdiag",
+    "Rsw084.prop_4_sl3z",
+    "Rsw084.discreteCswSystem_nonempty",
+    "Rsw084.sl3zObstructionSystem_nonempty",
+    "Rsw084.connectedIdealSplitting_nonempty",
+    "Rsw084.additiveQuotientData_nonempty",
+    "Rsw084.dualBanachAlg_nonempty"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

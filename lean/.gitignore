@@ -1,0 +1,10 @@
+.lake/
+*.olean
+*.ilean
+*.c
+*.o
+*.trace
+__pycache__/
+*.pyc
+audit_output.log
+FROZEN_STATEMENTS_SHA256SUMS

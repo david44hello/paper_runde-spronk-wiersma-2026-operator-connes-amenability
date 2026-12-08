@@ -1,0 +1,19 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "Rsw084Registry.thm_discrete_diagonal_and_goursat_schur",
+    "Rsw084Registry.thm_discrete_orth_l1_and_c0",
+    "Rsw084Registry.thm_kraljevic_nonscalar_and_scalar_gap",
+    "Rsw084Registry.thm_hypergeometric_positivity_and_asymptotics",
+    "Rsw084Registry.thm_measure_tensor_additivity",
+    "Rsw084Registry.thm_connected_derivation_and_radical_ideal",
+    "Rsw084Registry.thm_fubini_and_sl3z_congruence"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
